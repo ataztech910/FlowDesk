@@ -1,0 +1,71 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.dashboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashboard__header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.dashboard__action {
+  border: 0;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dashboard__action:hover {
+  background: #1e40af;
+}
+
+.dashboard__action:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    'statistics statistics'
+    'recentTasks activity';
+  gap: 1.5rem;
+}
+
+.dashboard__section--statistics {
+  grid-area: statistics;
+}
+
+.dashboard__section--recent-tasks {
+  grid-area: recentTasks;
+}
+
+.dashboard__section--activity {
+  grid-area: activity;
+}
+
+@media (max-width: 640px) {
+  .dashboard__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'statistics'
+      'recentTasks'
+      'activity';
+  }
+}

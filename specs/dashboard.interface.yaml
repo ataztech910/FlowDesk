@@ -1,0 +1,24 @@
+interface:
+  id: dashboard
+  title: Dashboard
+
+  route: /
+
+  layout:
+    type: grid
+
+  sections:
+    - id: statistics
+      component: statistics-cards
+
+    - id: recentTasks
+      component: task-list
+
+    - id: activity
+      component: activity-feed
+
+  actions:
+    - id: createTask
+      label: New Task
+      variant: primary
+

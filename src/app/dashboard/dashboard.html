@@ -1,0 +1,14 @@
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <header class="dashboard__header">
+    <h1 id="dashboard-title">{{ title }}</h1>
+    <button type="button" class="dashboard__action" (click)="createTask.emit()">
+      New Task
+    </button>
+  </header>
+
+  <div class="dashboard__grid">
+    <app-statistics-cards class="dashboard__section dashboard__section--statistics" />
+    <app-task-list class="dashboard__section dashboard__section--recent-tasks" />
+    <app-activity-feed class="dashboard__section dashboard__section--activity" />
+  </div>
+</section>
