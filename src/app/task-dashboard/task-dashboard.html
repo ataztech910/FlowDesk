@@ -1,0 +1,25 @@
+<section class="task-dashboard" aria-labelledby="task-dashboard-title">
+  <header class="task-dashboard__header">
+    <h1 id="task-dashboard-title">Tasks</h1>
+  </header>
+
+  <app-task-toolbar
+    class="task-dashboard__toolbar"
+    [refreshing]="state() === 'loading'"
+    (refresh)="refresh()"
+    (startTaskCreation)="startTaskCreation.emit()"
+  />
+
+  @switch (state()) {
+    @case ('ready') {
+      <app-task-list
+        class="task-dashboard__list"
+        [tasks]="tasks()"
+        (openTask)="openTask.emit($event)"
+      />
+    }
+    @default {
+      <app-task-status class="task-dashboard__status" [state]="state()" (retry)="refresh()" />
+    }
+  }
+</section>

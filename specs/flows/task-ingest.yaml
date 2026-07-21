@@ -1,0 +1,30 @@
+flow:
+  id: task-ingest
+  description: Validate, classify, and create a new task.
+
+  inputs:
+    - taskDraft
+
+  outputs:
+    - task
+
+  steps:
+    - id: validate-task
+      requires:
+        - taskDraft
+      provides:
+        - validatedTask
+      critical: true
+      onError: fail
+
+    - id: classify-task
+      requires:
+        - validatedTask
+      provides:
+        - classifiedTask
+
+    - id: create-task
+      requires:
+        - classifiedTask
+      provides:
+        - task

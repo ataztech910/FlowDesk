@@ -1,0 +1,40 @@
+interface:
+  id: task-dashboard
+  title: Task Dashboard
+
+  route:
+    path: /tasks
+
+  states:
+    - id: loading
+    - id: ready
+    - id: empty
+    - id: error
+
+  actions:
+    - id: refresh
+
+    - id: start-task-creation
+
+    - id: open-task
+      parameters:
+        - name: taskId
+          type: string
+          required: true
+
+  components:
+    - id: task-dashboard
+      children:
+        - task-toolbar
+        - task-list
+        - task-status
+
+    - id: task-toolbar
+
+    - id: task-list
+
+    - id: task-status
+
+  triggers:
+    - action: refresh
+      flow: load-tasks
