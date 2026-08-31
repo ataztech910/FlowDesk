@@ -1,0 +1,33 @@
+behavior:
+  id: task-ingest-validation
+  description: Verify task ingest validation behavior.
+  version: 0.1.0
+  covers:
+    - kind: flow
+      ref: task-ingest
+    - kind: service
+      ref: TaskIngest.ingest
+  scenarios:
+    - id: rejects-empty-title
+      title: Task ingest rejects a task draft with an empty title.
+      tags:
+        - unit
+        - edge-case
+      given:
+        - type: data
+          value: task draft title is empty
+      when: task draft is ingested
+      then:
+        - type: error
+          value: taskDraft.title must not be empty.
+    - id: classifies-bug-task
+      title: Task ingest classifies bug tasks from the task title.
+      tags:
+        - unit
+      given:
+        - type: data
+          value: task draft title contains bug
+      when: task draft is ingested
+      then:
+        - type: expectation
+          value: task category is bug

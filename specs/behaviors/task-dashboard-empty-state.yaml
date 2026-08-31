@@ -1,0 +1,27 @@
+behavior:
+  id: task-dashboard-empty-state
+  description: Verify the task dashboard empty state.
+  version: 0.1.0
+  covers:
+    - kind: interface
+      ref: task-dashboard
+    - kind: route
+      ref: /tasks
+    - kind: service
+      ref: TaskDashboardData.loadTasks
+  scenarios:
+    - id: shows-empty-state
+      title: The task dashboard shows an empty state when no tasks exist.
+      tags:
+        - unit
+        - e2e
+        - edge-case
+      given:
+        - type: data
+          value: task list is empty
+      when: user opens the task dashboard
+      then:
+        - type: expectation
+          value: empty state is visible
+        - type: expectation
+          value: task list is not visible
