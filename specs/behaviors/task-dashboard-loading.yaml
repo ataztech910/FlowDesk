@@ -1,0 +1,70 @@
+behavior:
+  id: task-dashboard-loading
+  description: Verify dashboard loading, refresh, failures, and recovery.
+  version: 0.1.0
+  covers:
+    - kind: interface
+      ref: task-dashboard
+    - kind: flow
+      ref: load-tasks
+    - kind: service
+      ref: TaskDashboardData.loadTasks
+    - kind: route
+      ref: /tasks
+  scenarios:
+    - id: shows-pending-load
+      title: A pending load displays loading feedback and prevents repeated refresh.
+      tags: [unit, e2e]
+      given:
+        - type: service
+          value: task loading has not resolved
+      when: user opens the dashboard
+      then:
+        - type: expectation
+          value: loading feedback is visible and the task list is not visible
+        - type: expectation
+          value: refresh is disabled until the request settles
+    - id: shows-loaded-tasks
+      title: A successful load displays the returned tasks.
+      tags: [unit, e2e]
+      given:
+        - type: data
+          value: the source contains valid tasks
+      when: user opens the dashboard
+      then:
+        - type: expectation
+          value: returned tasks are visible and loading feedback is absent
+    - id: refreshes-current-tasks
+      title: Refresh reads the source again and replaces the previous list.
+      tags: [unit, e2e]
+      given:
+        - type: state
+          value: the dashboard displays tasks from an earlier load
+        - type: data
+          value: the source now contains a different task collection
+      when: user activates refresh
+      then:
+        - type: expectation
+          value: the new collection replaces the previous list after loading
+    - id: rejects-invalid-response
+      title: Invalid task data fails the load.
+      tags: [unit, e2e]
+      given:
+        - type: data
+          value: the source response violates the task collection contract
+      when: user opens the dashboard
+      then:
+        - type: expectation
+          value: an error is shown instead of a task list or empty success
+    - id: retries-failed-load
+      title: Retry recovers from a failed load.
+      tags: [unit, e2e]
+      given:
+        - type: state
+          value: a failed source request has produced an error with a retry action
+        - type: service
+          value: the source is available again
+      when: user activates retry
+      then:
+        - type: expectation
+          value: a new load begins and successful tasks replace the error

@@ -1,7 +1,7 @@
 workspace:
   id: flowdesk-angular-workspace
   description: Generated Angular file map for the FlowDesk application.
-  version: 0.1.0
+  version: 0.2.0
   structure:
     - path: src/app/task-dashboard/task-dashboard.ts
       generated_from:
@@ -87,11 +87,46 @@ workspace:
 
     - path: src/app/task-dashboard/task-dashboard-data.ts
       generated_from:
+        kind: flow
+        ref: specs/flows/load-tasks.yaml
+      generate_with: angular-service
+      status: current
+      description: Read and validate the local task collection for load-tasks.
+
+    - path: src/app/task-dashboard/task-dashboard-cache.ts
+      generated_from:
         kind: policy
         ref: specs/policies/cache-task-dashboard-data.yaml
       generate_with: angular-service
+      status: planned
+      description: Reserved cache policy output; caching is deferred in chapter 10.
+
+    - path: src/app/app.config.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/load-tasks.yaml
+      generate_with: angular-service
       status: current
-      description: Data boundary where task dashboard caching policy can be materialized.
+      description: Register HttpClient for load-tasks while preserving existing providers.
+
+    - path: public/tasks.json
+      generated_from:
+        kind: flow
+        ref: specs/flows/load-tasks.yaml
+      generate_with: angular-fixture
+      status: current
+      description: Local educational task collection, not a persistent backend.
+
+    - path: src/app/task-dashboard/task-dashboard-loading.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/task-dashboard-loading.yaml
+      generate_with: angular-unit-test
+      status: current
+      description: Loading, refresh, invalid data, and retry behavior through the real data service.
+      depends_on:
+        - src/app/task-dashboard/task-dashboard.ts
+        - src/app/task-dashboard/task-dashboard-data.ts
 
     - path: src/app/auth/require-task-dashboard-auth.guard.ts
       generated_from:

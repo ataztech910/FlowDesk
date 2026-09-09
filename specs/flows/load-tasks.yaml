@@ -1,0 +1,23 @@
+flow:
+  id: load-tasks
+  description: >-
+    Read the current task collection from the configured source and validate
+    the returned data. Return an empty collection unchanged. Source failures
+    or invalid data fail the operation; they must not become empty success.
+  inputs: []
+  outputs:
+    - tasks
+  steps:
+    - id: read-task-collection
+      requires: []
+      provides:
+        - taskPayload
+      critical: true
+      onError: fail
+    - id: validate-task-collection
+      requires:
+        - taskPayload
+      provides:
+        - tasks
+      critical: true
+      onError: fail

@@ -1,18 +1,32 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 
 import { Task } from '../task-ingest/task-ingest';
 
-const MOCK_TASKS: readonly Task[] = [
-  { id: 't1', title: 'Review pull request', category: 'general' },
-  { id: 't2', title: 'Fix login redirect bug', category: 'bug' },
-  { id: 't3', title: 'Sync with design team', category: 'general' },
-];
+function isTask(value: unknown): value is Task {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'id' in value &&
+    typeof value.id === 'string' &&
+    'title' in value &&
+    typeof value.title === 'string' &&
+    'category' in value &&
+    typeof value.category === 'string' &&
+    (!('description' in value) || typeof value.description === 'string')
+  );
+}
 
 @Injectable({ providedIn: 'root' })
 export class TaskDashboardData {
-  // Placeholder source for the `load-tasks` flow: specs/flows/load-tasks.yaml
-  // does not exist yet, so there is no flow spec to bind this to.
+  private readonly http = inject(HttpClient);
+
   async loadTasks(): Promise<readonly Task[]> {
-    return MOCK_TASKS;
+    const taskPayload = await firstValueFrom(this.http.get<unknown>('tasks.json'));
+    if (!Array.isArray(taskPayload) || !taskPayload.every(isTask)) {
+      throw new Error('The task source returned an invalid task collection.');
+    }
+    return taskPayload;
   }
 }
