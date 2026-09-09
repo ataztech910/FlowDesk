@@ -1,0 +1,132 @@
+workspace:
+  id: flowdesk-angular-workspace
+  description: Generated Angular file map for the FlowDesk application.
+  version: 0.1.0
+  structure:
+    - path: src/app/task-dashboard/task-dashboard.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-component
+      status: current
+      description: Primary task dashboard component.
+      depends_on:
+        - src/app/task-dashboard/task-dashboard.html
+        - src/app/task-dashboard/task-dashboard.scss
+        - src/app/task-dashboard/task-list/task-list.ts
+        - src/app/task-dashboard/task-status/task-status.ts
+        - src/app/task-dashboard/task-toolbar/task-toolbar.ts
+
+    - path: src/app/task-dashboard/task-dashboard.html
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-template
+      status: current
+      description: Task dashboard template.
+
+    - path: src/app/task-dashboard/task-dashboard.scss
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-style
+      status: current
+      description: Task dashboard styles.
+
+    - path: src/app/task-dashboard/task-list/task-list.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-component
+      status: current
+      description: Task list child component declared by the dashboard interface.
+
+    - path: src/app/task-dashboard/task-status/task-status.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-component
+      status: current
+      description: Task status child component for loading, empty, and error states.
+
+    - path: src/app/task-dashboard/task-toolbar/task-toolbar.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-component
+      status: current
+      description: Task dashboard toolbar child component.
+
+    - path: src/app/app.routes.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/task-dashboard.yaml
+      generate_with: angular-route
+      status: current
+      description: Route entry that exposes the task dashboard at /tasks.
+      depends_on:
+        - src/app/task-dashboard/task-dashboard.ts
+
+    - path: src/app/task-ingest/task-ingest.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/task-ingest.yaml
+      generate_with: angular-service
+      status: current
+      description: Service boundary that materializes task ingest behavior.
+      depends_on:
+        - src/app/task-ingest/task-id-generator.ts
+
+    - path: src/app/task-ingest/task-id-generator.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/task-ingest.yaml
+      generate_with: angular-service
+      status: current
+      description: Supporting service used by the task ingest materialization.
+
+    - path: src/app/task-dashboard/task-dashboard-data.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-task-dashboard-data.yaml
+      generate_with: angular-service
+      status: current
+      description: Data boundary where task dashboard caching policy can be materialized.
+
+    - path: src/app/auth/require-task-dashboard-auth.guard.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-task-dashboard-auth.yaml
+      generate_with: angular-guard
+      status: planned
+      description: Route guard output for the task dashboard auth policy.
+
+    - path: src/app/task-ingest/task-ingest-rate-limit.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/rate-limit-task-ingest.yaml
+      generate_with: angular-service
+      status: planned
+      description: Service-boundary output for task ingest rate limiting.
+
+    - path: src/app/task-dashboard/task-dashboard.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/task-dashboard-empty-state.yaml
+      generate_with: angular-unit-test
+      status: current
+      description: Unit tests for task dashboard empty-state behavior.
+      depends_on:
+        - src/app/task-dashboard/task-dashboard.ts
+        - src/app/task-dashboard/task-dashboard-data.ts
+
+    - path: src/app/task-ingest/task-ingest.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/task-ingest-validation.yaml
+      generate_with: angular-unit-test
+      status: current
+      description: Unit tests for task ingest validation behavior.
+      depends_on:
+        - src/app/task-ingest/task-ingest.ts
+        - src/app/task-ingest/task-id-generator.ts
