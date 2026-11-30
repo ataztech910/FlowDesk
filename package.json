@@ -6,27 +6,57 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "node scripts/test-angular.mjs",
+    "server:start": "node server/server.mjs",
+    "server:test": "node --test --test-concurrency=1 server/*.test.mjs",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "playwright test",
+    "verify:ci": "node scripts/verify-ci.mjs",
+    "verify:adk:live": "node scripts/verify-adk-live.mjs",
+    "desktop:serve": "node scripts/serve-desktop.mjs",
+    "verify:pwa:shell": "node scripts/verify-desktop-shell.mjs",
+    "verify:pwa:local": "node scripts/verify-desktop-local.mjs",
+    "verify:pwa:update": "node scripts/verify-desktop-update.mjs",
+    "verify:specs": "node scripts/validate-specs.mjs",
+    "test:specs": "node --test --test-concurrency=1 scripts/spec-validation.test.mjs scripts/ci-specification-gate.test.mjs scripts/angular-delivery.test.mjs scripts/release-contract.test.mjs",
+    "verify:delivery": "node scripts/verify-angular-delivery.mjs",
+    "hosting:rehearse": "node scripts/angular-delivery.mjs",
+    "release:qualify": "node scripts/qualify-release.mjs"
   },
   "private": true,
-  "packageManager": "npm@11.6.2",
+  "packageManager": "npm@11.19.0",
   "dependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/compiler": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@angular/forms": "^21.2.0",
-    "@angular/platform-browser": "^21.2.0",
-    "@angular/router": "^21.2.0",
+    "@angular/common": "^21.2.24",
+    "@angular/compiler": "^21.2.24",
+    "@angular/core": "^21.2.24",
+    "@angular/forms": "^21.2.24",
+    "@angular/platform-browser": "^21.2.24",
+    "@angular/router": "^21.2.24",
+    "@angular/service-worker": "21.2.24",
+    "@google/adk": "2.3.0",
+    "@google/genai": "2.29.1",
+    "@kitana-sdk/adk": "0.1.11",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zod": "4.6.5"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.18",
-    "@angular/cli": "^21.2.18",
-    "@angular/compiler-cli": "^21.2.0",
+    "@angular/build": "^21.2.24",
+    "@angular/cli": "^21.2.24",
+    "@angular/compiler-cli": "^21.2.24",
+    "@angular/pwa": "21.2.24",
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.10.1",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "yaml": "2.8.3"
+  },
+  "overrides": {
+    "@kitana-sdk/core": "0.1.8"
+  },
+  "engines": {
+    "node": ">=26.8.1 <27"
   }
 }

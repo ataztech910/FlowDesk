@@ -1,0 +1,11 @@
+policy:
+  id: preserve-angular-delivery-boundaries
+  description: Preserve route delivery, API response meaning and explicit runtime dependencies in
+    deployment configuration.
+  version: 1.0.0
+  applies_to:
+    kind: operation
+    name: angular-release-delivery
+  action:
+    type: preserve-delivery-boundaries
+    profile: flowdesk-angular-delivery-v1

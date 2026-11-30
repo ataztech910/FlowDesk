@@ -1,0 +1,68 @@
+:host {
+  display: block;
+  font-size: 14px;
+}
+h3 {
+  margin-top: 0;
+}
+p {
+  line-height: 1.5;
+  color: #53665d;
+}
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 700;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #718078;
+  border-radius: 0;
+  background: #fffef9;
+  color: #213631;
+  font: inherit;
+}
+textarea {
+  resize: vertical;
+}
+.error,
+[role='alert'] {
+  color: #9c281f;
+}
+.error {
+  margin: 4px 0;
+}
+[aria-invalid='true'] {
+  border-color: #9c281f;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+button {
+  padding: 10px;
+  border: 1px solid #185b4d;
+  background: #185b4d;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+button[type='button'] {
+  background: transparent;
+  color: #185b4d;
+}
+:is(input, textarea, button):focus-visible {
+  outline: 3px solid #a94d16;
+  outline-offset: 3px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}

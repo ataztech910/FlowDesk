@@ -1,0 +1,113 @@
+behavior:
+  id: workflow-response-feedback
+  version: 1.0.0
+  description: Response non-storage, retained-value boundaries and actionable
+    service feedback.
+  covers:
+    - kind: policy
+      ref: prevent-workflow-response-storage
+    - kind: policy
+      ref: isolate-workflow-access-context
+    - kind: flow
+      ref: classify-workflow-service-feedback
+    - kind: artifact
+      ref: editor-service-feedback
+    - kind: interface
+      ref: workflow-editor
+  scenarios:
+    - id: no-store
+      title: Every API success and rejection carries no-store, including
+        401/403/422/429/409/500.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: Every API success and rejection carries no-store, including
+            401/403/422/429/409/500.
+    - id: fresh-library
+      title: Every explicit library load reaches the API and receives current
+        validated data.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: Every explicit library load reaches the API and receives current
+            validated data.
+    - id: failed-refresh
+      title: A failed refresh retains previously validated same-scope values with
+        visible failure; it does not claim freshness.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: A failed refresh retains previously validated same-scope values with
+            visible failure; it does not claim freshness.
+    - id: forbidden-edit
+      title: A controlled 403 preserves the active draft, history and local recovery
+        and shows operator-access guidance.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: A controlled 403 preserves the active draft, history and local recovery
+            and shows operator-access guidance.
+    - id: retrieval-failure
+      title: A failed GET remains an unknown retrieval outcome, never a fabricated
+        terminal execution failure.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: A failed GET remains an unknown retrieval outcome, never a fabricated
+            terminal execution failure.
+    - id: malformed-confirmation
+      title: An invalid confirmation is categorized without bypassing the existing
+        same-identity retry budget.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: An invalid confirmation is categorized without bypassing the existing
+            same-identity retry budget.
+    - id: access-transition
+      title: Lock and access loss remove old editor values; another principal loads
+        its own fresh context and old completions cannot populate it.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: Lock and access loss remove old editor values; another principal loads
+            its own fresh context and old completions cannot populate it.
+    - id: recorded-failure
+      title: An actual stored execution/provider failure is labeled as a recorded
+        outcome and remains distinct from service availability.
+      given:
+        - type: state
+          value: A configured isolated workspace and verified grant; controlled faults are
+            explicitly identified.
+      when: The declared response or feedback boundary is exercised.
+      then:
+        - type: expectation
+          value: An actual stored execution/provider failure is labeled as a recorded
+            outcome and remains distinct from service availability.

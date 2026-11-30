@@ -1,0 +1,36 @@
+flow:
+  id: reconnect-desktop-local-draft
+  description: Verify the original scope and present current library differences without saving.
+  inputs:
+    - request
+  outputs:
+    - reconnectionOutcome
+  steps:
+    - id: verify-fresh-access
+      requires:
+        - request
+      provides:
+        - verifiedRequest
+      critical: true
+      onError: fail
+    - id: require-matching-record-scope
+      requires:
+        - verifiedRequest
+      provides:
+        - scopedRequest
+      critical: true
+      onError: fail
+    - id: load-and-validate-current-library
+      requires:
+        - scopedRequest
+      provides:
+        - currentContext
+      critical: true
+      onError: fail
+    - id: compare-remembered-saved-definition
+      requires:
+        - currentContext
+      provides:
+        - reconnectionOutcome
+      critical: true
+      onError: fail

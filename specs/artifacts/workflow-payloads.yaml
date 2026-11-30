@@ -1,0 +1,28 @@
+artifact:
+  id: workflow-payloads
+  description: Payload shapes used by the product-plan example.
+  version: 0.1.0
+  fields:
+    - { name: idea, type: string, required: true }
+    - name: plan
+      type: object
+      required: true
+      fields:
+        - name: steps
+          type: array
+          required: true
+          items: { type: string }
+    - name: review
+      type: object
+      required: true
+      fields:
+        - { name: approved, type: boolean, required: true }
+        - { name: feedback, type: string, required: true }
+        - name: plan
+          type: object
+          required: true
+          fields:
+            - name: steps
+              type: array
+              required: true
+              items: { type: string }

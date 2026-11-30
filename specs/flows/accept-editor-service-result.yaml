@@ -1,0 +1,21 @@
+flow:
+  id: accept-editor-service-result
+  description: Assess an asynchronous outcome before updating editor state.
+  inputs: [editorState, requestContext, serviceOutcome]
+  outputs: [completionDecision]
+  steps:
+    - id: compare-active-context
+      requires: [editorState, requestContext]
+      provides: [contextAssessment]
+      critical: true
+      onError: fail
+    - id: assess-outcome-identity
+      requires: [contextAssessment, serviceOutcome]
+      provides: [assessedOutcome]
+      critical: true
+      onError: fail
+    - id: resolve-completion
+      requires: [editorState, assessedOutcome]
+      provides: [completionDecision]
+      critical: true
+      onError: fail

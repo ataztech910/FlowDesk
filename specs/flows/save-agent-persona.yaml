@@ -1,0 +1,16 @@
+flow:
+  id: save-agent-persona
+  description: Validate and persist an agent persona.
+  inputs: [persona]
+  outputs: [savedPersona]
+  steps:
+    - id: validate-persona
+      requires: [persona]
+      provides: [validatedPersona]
+      critical: true
+      onError: fail
+    - id: persist-persona
+      requires: [validatedPersona]
+      provides: [savedPersona]
+      critical: true
+      onError: fail

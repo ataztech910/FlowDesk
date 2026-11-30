@@ -1,0 +1,21 @@
+artifact:
+  id: workflow-run-request
+  description: Frozen normalized request with required UUID submissionId; retry
+    never replaces this identity.
+  version: 1.0.0
+  fields:
+    - name: submissionId
+      type: string
+      required: true
+    - name: workflowId
+      type: reference
+      required: true
+      references:
+        artifact: workflow-draft
+        field: id
+    - name: workflowRevision
+      type: string
+      required: true
+    - name: idea
+      type: string
+      required: true

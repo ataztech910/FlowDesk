@@ -1,0 +1,29 @@
+flow:
+  id: verify-specification-ci-evidence
+  description: Admit a fresh bounded validation report only when captured source and report evidence agree.
+  inputs:
+    - validationEvidence
+  outputs:
+    - validationAdmission
+  steps:
+    - id: read-current-command-report
+      requires:
+        - validationEvidence
+      provides:
+        - reportedValidation
+      critical: true
+      onError: fail
+    - id: compare-source-snapshot-and-fresh-validation
+      requires:
+        - reportedValidation
+      provides:
+        - matchedValidation
+      critical: true
+      onError: fail
+    - id: confirm-source-stability-and-record-admission
+      requires:
+        - matchedValidation
+      provides:
+        - validationAdmission
+      critical: true
+      onError: fail

@@ -1,0 +1,137 @@
+behavior:
+  id: workflow-execution-boundaries
+  version: 1.0.0
+  description: Execution and bounded explicit recovery under the Chapter 14
+    infrastructure contract.
+  covers:
+    - kind: policy
+      ref: bound-workflow-execution
+    - kind: policy
+      ref: deduplicate-workflow-submission
+    - kind: policy
+      ref: bound-workflow-submission-retry
+    - kind: policy
+      ref: bound-workflow-result-retry
+    - kind: policy
+      ref: exclude-workflow-runtime-secrets
+    - kind: flow
+      ref: submit-workflow-run
+    - kind: flow
+      ref: get-workflow-run
+    - kind: interface
+      ref: workflow-editor
+  scenarios:
+    - id: admission
+      title: Oversize and occupied capacity reject before registration.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Oversize and occupied capacity reject before registration.
+    - id: worker-deadline
+      title: A CPU-bound worker is terminated and exits before timeout persistence and
+        capacity release.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: A CPU-bound worker is terminated and exits before timeout persistence and
+            capacity release.
+    - id: worker-secrets
+      title: Worker environment is empty and untrusted errors never echo configured
+        secrets.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Worker environment is empty and untrusted errors never echo configured
+            secrets.
+    - id: duplicate-terminal
+      title: A terminal duplicate replays HTTP 200 after library changes and restart
+        without execution.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: A terminal duplicate replays HTTP 200 after library changes and restart
+            without execution.
+    - id: duplicate-active
+      title: An active duplicate returns submission-pending and known runId without
+        redispatch.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: An active duplicate returns submission-pending and known runId without
+            redispatch.
+    - id: conflict
+      title: Changed normalized payload under the same scoped identity returns
+        submission-conflict.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Changed normalized payload under the same scoped identity returns
+            submission-conflict.
+    - id: durability
+      title: Initial registration is durable before dispatch; interrupted startup
+        never reexecutes.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Initial registration is durable before dispatch; interrupted startup
+            never reexecutes.
+    - id: post-recovery
+      title: A lost response permits one explicit identical recovery; no automatic
+        POST.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: A lost response permits one explicit identical recovery; no automatic
+            POST.
+    - id: get-budget
+      title: Three explicit GET attempts retain the same run ID and expectations.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Three explicit GET attempts retain the same run ID and expectations.
+    - id: historical
+      title: Historical run records without binding metadata remain valid.
+      given:
+        - type: state
+          value: An isolated configured workspace and verified grant; controlled faults
+            are identified.
+      when: The named infrastructure boundary is exercised.
+      then:
+        - type: expectation
+          value: Historical run records without binding metadata remain valid.

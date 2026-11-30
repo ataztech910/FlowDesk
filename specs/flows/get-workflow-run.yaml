@@ -1,0 +1,24 @@
+flow:
+  id: get-workflow-run
+  description: Retrieve and validate the recorded result for a run identifier.
+    Each inspection allows three explicit GET attempts with a 5000 ms wait, no
+    automatic retry; retain submission expectations.
+  inputs:
+    - runId
+  outputs:
+    - runRecord
+  steps:
+    - id: read-run
+      requires:
+        - runId
+      provides:
+        - storedRun
+      critical: true
+      onError: fail
+    - id: validate-run-record
+      requires:
+        - storedRun
+      provides:
+        - runRecord
+      critical: true
+      onError: fail

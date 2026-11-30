@@ -1,0 +1,121 @@
+behavior:
+  id: workflow-regression-acceptance
+  description: >-
+    Observable desktop acceptance of saved educational execution, rejected edits,
+    and deliberate scoped recovery using the contracts established in Chapters 11–14.
+  version: 0.1.0
+  covers:
+    - { kind: interface, ref: workflow-editor }
+    - { kind: interface, ref: workspace-access }
+    - { kind: flow, ref: save-agent-persona }
+    - { kind: flow, ref: save-workflow-definition }
+    - { kind: flow, ref: submit-workflow-run }
+    - { kind: flow, ref: get-workflow-run }
+    - { kind: flow, ref: restore-workflow-draft }
+    - { kind: artifact, ref: workflow-run }
+    - { kind: artifact, ref: workflow-draft-recovery }
+    - { kind: policy, ref: require-workflow-api-access }
+  scenarios:
+    - id: approved-saved-result
+      title: A UI-created saved workflow produces its approved recorded output.
+      tags: [e2e]
+      given:
+        - type: user
+          value: An operator has verified access to an initially empty workspace.
+        - type: state
+          value: >-
+            Through the editor the operator created and saved Analyst and Reviewer
+            personas, assembled the product-plan graph with plan and review Agents,
+            a Condition and approved and revision Outputs, and confirmed its save.
+        - type: data
+          value: The idea is "Draft release notes; Review acceptance criteria".
+      when: The operator submits the saved workflow.
+      then:
+        - type: expectation
+          value: The inspector identifies a completed educational-v1 run and its submitted saved revision.
+        - type: expectation
+          value: >-
+            The Condition selects approved, the approved Output contains approved true
+            and the two submitted plan steps, and the revision Output is skipped.
+        - type: expectation
+          value: >-
+            Retrieving the displayed run identity returns the submitted workflow,
+            saved persona references and idea with the same branch and output values.
+    - id: revision-saved-result
+      title: A short input produces a completed revision result rather than a failure.
+      tags: [e2e, edge-case]
+      given:
+        - type: user
+          value: An operator has verified access and opened a valid saved product-plan graph.
+        - type: data
+          value: The idea is "Draft release notes".
+      when: The operator submits the saved workflow.
+      then:
+        - type: expectation
+          value: >-
+            The displayed educational-v1 run is completed, its Condition selects revision,
+            and its revision Output contains approved false and the single submitted step.
+        - type: expectation
+          value: The approved Output is skipped and retrieval retains the displayed run identity and submitted revision.
+    - id: recorded-node-failure
+      title: An input without plan segments produces an inspectable recorded failure.
+      tags: [e2e, edge-case]
+      given:
+        - type: user
+          value: An operator has verified access and opened a valid saved product-plan graph.
+        - type: data
+          value: The nonblank idea is "; ;" and contains no nonempty plan segments.
+      when: The operator submits the saved workflow.
+      then:
+        - type: expectation
+          value: >-
+            A failed educational-v1 run remains retrievable by the displayed identity,
+            with execution-failed at the plan Agent and no output for that Agent.
+        - type: expectation
+          value: Later dependent nodes are skipped and the UI does not describe the result as an unreachable backend or provider outage.
+    - id: invalid-connection-preserves-draft
+      title: Rejected incompatible connection leaves the applied graph intact.
+      tags: [e2e, edge-case]
+      given:
+        - type: user
+          value: An operator has verified access and an applied product-plan draft is open.
+        - type: data
+          value: The proposed source output and target input have incompatible payload contracts.
+      when: The operator attempts to add that connection.
+      then:
+        - type: expectation
+          value: An explanatory connection error appears and the node and connection identities and applied values remain unchanged.
+        - type: expectation
+          value: No run is submitted as a consequence of the rejected edit.
+    - id: invalid-persona-preserves-library
+      title: Invalid persona input remains editable without a confirmed save.
+      tags: [e2e, edge-case]
+      given:
+        - type: user
+          value: An operator has verified access and opened a new persona form.
+        - type: data
+          value: The role is blank while the other required fields contain valid values.
+      when: The operator attempts to save the persona.
+      then:
+        - type: expectation
+          value: The role validation error and entered field values remain visible.
+        - type: expectation
+          value: No persona is added to the saved library and no save is reported as confirmed.
+    - id: restore-scoped-applied-draft
+      title: Deliberate restoration recovers applied edits without inventing a saved baseline.
+      tags: [e2e, edge-case]
+      given:
+        - type: user
+          value: The same operator has reverified the same workspace after reloading.
+        - type: state
+          value: >-
+            A supported scoped recovery offer contains an applied unsaved Reviewer
+            label and selection; later unapplied label text was excluded from that record.
+      when: The operator chooses Restore.
+      then:
+        - type: expectation
+          value: The applied label and original graph identities and Reviewer selection return while the later unapplied text does not.
+        - type: expectation
+          value: The graph is unsaved with empty editing history and Run remains unavailable until an explicit confirmed save.
+        - type: expectation
+          value: Restoration sends neither a save nor a run submission automatically.

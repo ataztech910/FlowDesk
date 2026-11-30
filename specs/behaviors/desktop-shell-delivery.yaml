@@ -1,0 +1,43 @@
+behavior:
+  id: desktop-shell-delivery
+  description: Shell-only production-browser obligations; installation-window and
+    local editing acceptance remain separate.
+  version: 1.0.0
+  covers:
+    - kind: policy
+      ref: cache-desktop-application-shell
+  scenarios:
+    - id: cache-isolation
+      title: Protected and legacy data stay outside delivery caches.
+      given:
+        - type: state
+          value: The installed build has loaded application resources and received
+            protected API outcomes.
+      when: The application resource and data cache contents are inspected.
+      then:
+        - type: expectation
+          value: No /api request response, credential or tasks.json is retained by the
+            service worker; API navigation also receives no shell fallback.
+    - id: cached-access-page
+      title: Cached access entry survives delivery loss without activating a grant.
+      given:
+        - type: state
+          value: Production shell and required lazy chunks are completely cached in the
+            browser profile.
+      when: A fresh page opens /workspace-access after the delivery host becomes
+        unavailable.
+      then:
+        - type: expectation
+          value: The Angular access page loads through the service worker; failed explicit
+            verification does not activate access or cached domain data.
+    - id: manifest-installability
+      title: The browser accepts the desktop manifest without installing an OS app.
+      given:
+        - type: state
+          value: The production shell is controlled by a service worker on a local secure
+            origin.
+      when: Desktop manifest and installability are inspected.
+      then:
+        - type: expectation
+          value: FlowDesk name, standalone display, origin scope, start route and icons
+            are valid; the check reports no installed-window observation.

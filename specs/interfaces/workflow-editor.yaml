@@ -1,0 +1,307 @@
+interface:
+  id: workflow-editor
+  route:
+    path: /workflows
+  states:
+    - id: empty
+    - id: editing
+    - id: invalid
+    - id: demo-visible
+    - id: library-loading
+    - id: library-error
+    - id: saving
+    - id: save-error
+    - id: submitting
+    - id: run-loading
+    - id: run-error
+    - id: run-visible
+    - id: unsaved-workflow
+    - id: unapplied-input
+    - id: history-available
+    - id: recovery-offer
+    - id: recovery-error
+    - id: recovery-restored
+    - id: recovery-unavailable
+    - id: run-snapshot-differs
+    - id: reader-access
+    - id: access-suspended
+    - id: legacy-recovery-offer
+    - id: submission-uncertain
+    - id: submission-pending
+    - id: submission-retry-exhausted
+    - id: retrieval-retry-exhausted
+    - id: service-connection-unavailable
+    - id: response-not-confirmed
+    - id: action-forbidden
+    - id: runtime-profile-rejected
+    - id: runtime-unavailable
+    - id: desktop-local-copy-available
+    - id: desktop-local-copy-error
+    - id: desktop-draft-received
+    - id: update-ready
+    - id: update-error
+    - id: update-checking
+    - id: update-deferred
+    - id: update-recovery-required
+  actions:
+    - id: create-workflow
+    - id: open-persona-editor
+    - id: edit-persona
+      parameters:
+        - name: personaId
+          type: string
+          required: true
+    - id: cancel-persona-editor
+    - id: apply-persona
+      parameters:
+        - name: persona
+          type: object
+          required: true
+    - id: add-node
+      parameters:
+        - name: kind
+          type: string
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: select-node
+      parameters:
+        - name: nodeId
+          type: string
+          required: true
+    - id: configure-node
+      parameters:
+        - name: nodeId
+          type: string
+          required: true
+        - name: configuration
+          type: object
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: connect-nodes
+      parameters:
+        - name: sourceNodeId
+          type: string
+          required: true
+        - name: sourcePort
+          type: string
+          required: true
+        - name: targetNodeId
+          type: string
+          required: true
+        - name: targetPort
+          type: string
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: view-demo-run
+    - id: remove-node
+      parameters:
+        - name: nodeId
+          type: string
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: remove-connection
+      parameters:
+        - name: connectionId
+          type: string
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: load-library
+    - id: open-workflow
+      parameters:
+        - name: workflowId
+          type: string
+          required: true
+    - id: save-workflow
+      parameters:
+        - name: draft
+          type: object
+          required: true
+    - id: submit-run
+      parameters:
+        - name: runRequest
+          type: object
+          required: true
+    - id: load-run
+      parameters:
+        - name: runId
+          type: string
+          required: true
+    - id: rename-workflow
+      parameters:
+        - name: name
+          type: string
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+    - id: undo-workflow-edit
+      parameters:
+        - name: historyDirection
+          type: string
+          required: true
+    - id: redo-workflow-edit
+      parameters:
+        - name: historyDirection
+          type: string
+          required: true
+    - id: restore-local-draft
+      parameters:
+        - name: restoreDecision
+          type: string
+          required: true
+    - id: discard-local-draft
+    - id: retry-local-recovery
+    - id: retry-run-result
+      parameters:
+        - name: runId
+          type: string
+          required: true
+    - id: lock-workspace
+    - id: claim-legacy-recovery
+    - id: recover-submission
+      parameters:
+        - name: runRequest
+          type: object
+          required: true
+    - id: make-available-locally
+      parameters:
+        - name: request
+          type: object
+          required: true
+    - id: check-desktop-update
+      parameters:
+        - name: updateContext
+          type: object
+          required: true
+    - id: continue-current-version
+    - id: reload-desktop-update
+      parameters:
+        - name: request
+          type: object
+          required: true
+  components:
+    - id: workflow-editor
+      children:
+        - workspace-library
+        - workflow-canvas
+        - configuration-panel
+        - run-inspector
+        - editing-history
+        - recovery-panel
+    - id: workspace-library
+    - id: workflow-canvas
+    - id: configuration-panel
+      children:
+        - persona-form
+        - node-settings
+    - id: persona-form
+    - id: node-settings
+    - id: run-inspector
+    - id: editing-history
+    - id: recovery-panel
+    - id: application-update-decision
+  triggers:
+    - action: load-library
+      flow: load-workflow-library
+      inputs: {}
+    - action: apply-persona
+      flow: save-agent-persona
+      inputs:
+        persona: action.persona
+    - action: save-workflow
+      flow: save-workflow-definition
+      inputs:
+        draft: action.draft
+    - action: submit-run
+      flow: submit-workflow-run
+      inputs:
+        runRequest: action.runRequest
+    - action: load-run
+      flow: get-workflow-run
+      inputs:
+        runId: action.runId
+    - action: rename-workflow
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: add-node
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: configure-node
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: connect-nodes
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: remove-node
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: remove-connection
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: context.editingSession
+        editRequest: action.editRequest
+        inputDecision: context.inputDecision
+    - action: undo-workflow-edit
+      flow: move-workflow-history
+      inputs:
+        editingSession: context.editingSession
+        historyDirection: action.historyDirection
+        inputDecision: context.inputDecision
+    - action: redo-workflow-edit
+      flow: move-workflow-history
+      inputs:
+        editingSession: context.editingSession
+        historyDirection: action.historyDirection
+        inputDecision: context.inputDecision
+    - action: restore-local-draft
+      flow: restore-workflow-draft
+      inputs:
+        editingSession: context.editingSession
+        recoveryRecord: context.recoveryRecord
+        restoreDecision: action.restoreDecision
+        loadedLibrary: context.loadedLibrary
+    - action: retry-run-result
+      flow: get-workflow-run
+      inputs:
+        runId: action.runId
+    - action: recover-submission
+      flow: submit-workflow-run
+      inputs:
+        runRequest: action.runRequest
+    - action: make-available-locally
+      flow: prepare-desktop-local-draft
+      inputs:
+        request: action.request
+    - action: check-desktop-update
+      flow: check-desktop-update
+      inputs:
+        updateContext: action.updateContext
+    - action: reload-desktop-update
+      flow: apply-desktop-update
+      inputs:
+        request: action.request

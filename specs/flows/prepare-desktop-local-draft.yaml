@@ -1,0 +1,36 @@
+flow:
+  id: prepare-desktop-local-draft
+  description: Confirm consent and persist one applied draft for browser-profile local access.
+  inputs:
+    - request
+  outputs:
+    - localRecord
+  steps:
+    - id: resolve-unapplied-input
+      requires:
+        - request
+      provides:
+        - resolvedRequest
+      critical: true
+      onError: fail
+    - id: verify-operator-scope-and-consent
+      requires:
+        - resolvedRequest
+      provides:
+        - permittedFrame
+      critical: true
+      onError: fail
+    - id: validate-local-envelope
+      requires:
+        - permittedFrame
+      provides:
+        - validatedRecord
+      critical: true
+      onError: fail
+    - id: write-and-confirm-local-copy
+      requires:
+        - validatedRecord
+      provides:
+        - localRecord
+      critical: true
+      onError: fail

@@ -1,0 +1,21 @@
+flow:
+  id: move-workflow-history
+  description: Restore an editing frame through bounded undo or redo.
+  inputs: [editingSession, historyDirection, inputDecision]
+  outputs: [updatedSession]
+  steps:
+    - id: guard-history-move
+      requires: [editingSession, historyDirection, inputDecision]
+      provides: [historyCandidate]
+      critical: true
+      onError: fail
+    - id: validate-history-frame
+      requires: [historyCandidate]
+      provides: [validatedHistoryMove]
+      critical: true
+      onError: fail
+    - id: commit-history-move
+      requires: [editingSession, validatedHistoryMove]
+      provides: [updatedSession]
+      critical: true
+      onError: fail

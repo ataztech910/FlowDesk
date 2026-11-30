@@ -1,0 +1,73 @@
+artifact:
+  id: specification-validation-report
+  description: Bounded project validation result with declared rules, input
+    identity and actionable diagnostics.
+  version: 1.0.0
+  fields:
+    - name: profile
+      type: string
+      required: true
+    - name: profileDigest
+      type: string
+      required: false
+    - name: inputDigest
+      type: string
+      required: false
+    - name: status
+      type: enum
+      required: true
+      values:
+        - passed
+        - failed
+    - name: checkedRules
+      type: array
+      required: true
+      items:
+        type: string
+    - name: excludedClaims
+      type: array
+      required: true
+      items:
+        type: string
+    - name: diagnostics
+      type: array
+      required: true
+      items:
+        type: object
+        fields:
+          - name: code
+            type: string
+            required: true
+          - name: category
+            type: enum
+            required: true
+            values:
+              - syntax
+              - structure
+              - reference
+              - profile
+              - io
+          - name: path
+            type: string
+            required: true
+          - name: pointer
+            type: string
+            required: true
+          - name: message
+            type: string
+            required: true
+    - name: plannedOutputs
+      type: array
+      required: true
+      items:
+        type: string
+    - name: plannedPrerequisites
+      type: array
+      required: true
+      items:
+        type: string
+    - name: legacySnapshots
+      type: array
+      required: true
+      items:
+        type: string

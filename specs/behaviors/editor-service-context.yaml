@@ -1,0 +1,205 @@
+---
+behavior:
+  id: editor-service-context
+  description: Contextual acceptance of service outcomes and recorded snapshots.
+  version: 0.1.0
+  covers:
+  - kind: interface
+    ref: workflow-editor
+  - kind: artifact
+    ref: editor-request-context
+  - kind: flow
+    ref: accept-editor-service-result
+  - kind: flow
+    ref: save-agent-persona
+  - kind: flow
+    ref: save-workflow-definition
+  - kind: flow
+    ref: submit-workflow-run
+  - kind: flow
+    ref: get-workflow-run
+  scenarios:
+  - id: obsolete-success
+    title: Obsolete success cannot replace the active context.
+    given:
+    - type: state
+      value: A newer service operation is pending.
+    when: Success from a superseded request arrives.
+    then:
+    - type: expectation
+      value: Current graph feedback and pending state remain unchanged.
+  - id: obsolete-error
+    title: Obsolete failure cannot clear another request.
+    given:
+    - type: state
+      value: A newer service operation is pending with its own feedback.
+    when: Failure from a superseded request arrives.
+    then:
+    - type: expectation
+      value: The newer operation remains pending and its feedback is not replaced.
+  - id: save-content-mismatch
+    title: A matching workflow ID does not confirm different content.
+    given:
+    - type: state
+      value: A dirty applied workflow is being saved.
+    when: A schema-valid confirmation returns its ID but different normalized declared
+      graph content.
+    then:
+    - type: expectation
+      value: An invalid response is reported and the frame previous revision history
+        and local recovery record remain.
+  - id: save-normalization
+    title: Declared transport normalization is accepted.
+    given:
+    - type: state
+      value: The submitted workflow name has surrounding whitespace accepted by transport
+        normalization.
+    when: The active save returns the normalized submitted definition and a new revision.
+    then:
+    - type: expectation
+      value: The normalized name and confirmed revision appear and the graph becomes
+        clean.
+  - id: persona-content-mismatch
+    title: Persona confirmation must match the attempted values.
+    given:
+    - type: state
+      value: The persona form is being saved with a stable identity.
+    when: A schema-valid confirmation returns that identity with different normalized
+      instructions.
+    then:
+    - type: expectation
+      value: The form retains attempted values and identity and no confirmed save
+        is shown.
+  - id: submitted-revision-mismatch
+    title: A retrieved run must match its submitted revision.
+    given:
+    - type: state
+      value: A valid receipt is retained for the active submission.
+    when: Its GET returns a schema-valid run with the receipt ID but a different workflow
+      revision.
+    then:
+    - type: expectation
+      value: An invalid result is reported while the receipt and graph remain available.
+  - id: submitted-input-mismatch
+    title: A retrieved run must match its submitted idea.
+    given:
+    - type: state
+      value: A valid receipt identifies an execution of the normalized submitted idea.
+    when: Its GET returns a schema-valid run for a different idea under that ID.
+    then:
+    - type: expectation
+      value: The different result is not displayed as the submitted outcome and retrieval
+        failure is visible.
+  - id: submitted-graph-mismatch
+    title: Snapshot graph content must match the confirmed submitted definition.
+    given:
+    - type: state
+      value: The active submission captured a confirmed graph and revision.
+    when: Its GET returns a schema-valid run with matching ID and revision but different
+      declared graph content.
+    then:
+    - type: expectation
+      value: The outcome is rejected without replacing the editor or presenting those
+        payloads as its result.
+  - id: receipt-status-mismatch
+    title: Receipt and recorded terminal status must agree.
+    given:
+    - type: state
+      value: The active receipt identifies a completed educational run.
+    when: Its GET returns a schema-valid failed run under the same ID.
+    then:
+    - type: expectation
+      value: A result mismatch is reported and the retained receipt is not silently
+        rewritten.
+  - id: post-get-handoff
+    title: Submission follow-up remains a distinct pending operation.
+    given:
+    - type: state
+      value: A valid POST receipt has started result retrieval.
+    when: A late callback from the completed POST arrives.
+    then:
+    - type: expectation
+      value: Result retrieval remains pending with its matching receipt and no duplicate
+        submission occurs.
+  - id: historical-other-workflow
+    title: Historical retrieval may inspect another workflow.
+    given:
+    - type: state
+      value: The editor has unsaved changes while a known run belongs to another workflow.
+    when: The user loads that run by its ID.
+    then:
+    - type: expectation
+      value: The validated recorded snapshot appears without replacing the graph selection
+        unapplied input history or recovery record.
+  - id: snapshot-labels
+    title: Recorded node labels remain attached to the snapshot.
+    given:
+    - type: state
+      value: Reviewer has a new applied label and an earlier run with its original
+        label is loaded in the inspector.
+    when: The user selects the recorded Reviewer result.
+    then:
+    - type: expectation
+      value: The inspector shows the original label and revision while the graph retains
+        its new label and explains the difference.
+  - id: receipt-retained-get-error
+    title: A failed GET retains the submitted identity.
+    given:
+    - type: state
+      value: The active submission returned a failed execution receipt with a known
+        run ID.
+    when: Result retrieval fails.
+    then:
+    - type: expectation
+      value: The receipt remains visible and Retry result does not claim a new execution
+        is needed.
+  - id: get-only-retry
+    title: Result retry does not repeat submission.
+    given:
+    - type: state
+      value: A matching receipt and submission expectation remain after GET failure.
+    when: The user chooses Retry result.
+    then:
+    - type: expectation
+      value: Only that run is retrieved and its snapshot is checked against the original
+        submission.
+  - id: uncertain-post
+    title: Submission uncertainty does not become automatic retry.
+    given:
+    - type: state
+      value: The submission response is lost after an explicit Run action.
+    when: The request ends with a transport failure.
+    then:
+    - type: expectation
+      value: The UI states that a run may exist without inventing a run ID failed
+        record or another submission.
+  - id: destroyed-context
+    title: Destroyed editors cannot publish late outcomes.
+    given:
+    - type: state
+      value: An editor is waiting for a service result.
+    when: The user leaves and that editor instance is destroyed.
+    then:
+    - type: expectation
+      value: Its subscriptions are cancelled and late outcomes cannot affect a newly
+        opened editor.
+  - id: pending-guards
+    title: Context checking retains serialized editing.
+    given:
+    - type: state
+      value: A save or run service operation is pending.
+    when: The user inspects workflow editing and submission controls.
+    then:
+    - type: expectation
+      value: Conflicting edits workflow switches and duplicate operations remain unavailable.
+  - id: stale-revision-rejection
+    title: Server revision rejection preserves the working draft.
+    given:
+    - type: state
+      value: A clean confirmed workflow is submitted while its server revision has
+        changed.
+    when: The server rejects the stale revision.
+    then:
+    - type: expectation
+      value: The graph remains and deliberate reload guidance appears without automatic
+        reload or submission.

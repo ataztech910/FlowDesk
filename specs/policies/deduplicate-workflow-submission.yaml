@@ -1,0 +1,15 @@
+policy:
+  id: deduplicate-workflow-submission
+  description: Resolve repeated submission identities against retained runs.
+  version: 1.0.0
+  applies_to:
+    kind: api
+    pattern: POST /api/workflow-runs
+  action:
+    type: deduplicate-submission
+    identity_field: submissionId
+    scope: workspace-principal
+    retention: run-lifetime
+    matching: normalized-request-v1
+    pending_status: 409
+    conflict_status: 409

@@ -1,0 +1,65 @@
+behavior:
+  id: desktop-update-coordination
+  description: Version readiness, editor-owned protection and explicit full-page reload.
+  version: 1.0.0
+  covers:
+    - kind: policy
+      ref: protect-desktop-update-reload
+    - kind: flow
+      ref: apply-desktop-update
+    - kind: flow
+      ref: check-desktop-update
+    - kind: interface
+      ref: workflow-editor
+    - kind: interface
+      ref: desktop-local-workspace
+  scenarios:
+    - id: update-choice
+      title: A ready update does not replace an editing session.
+      given:
+        - type: state
+          value: A complete new version is ready while applied edits and unapplied form input exist.
+      when: The user chooses Continue editing or declines to discard unapplied input.
+      then:
+        - type: expectation
+          value: The current version, frame and input remain; no reload or update activation occurs.
+    - id: update-reload
+      title: Explicit reload protects work and respects active requests.
+      given:
+        - type: state
+          value: A new version is ready, consent is explicit, and no request, pending or uncertain submission
+            remains.
+      when: The user resolves unapplied input and chooses Reload.
+      then:
+        - type: expectation
+          value: Applied changes are confirmed in an eligible local copy before reload; a fresh launch offers
+            recovery, while busy or unprotected work blocks the application-offered reload.
+    - id: unsupported-update
+      title: Update failure leaves truthful feedback.
+      given:
+        - type: state
+          value: Service worker support is absent or an update check or installation fails.
+      when: The application receives the update condition.
+      then:
+        - type: expectation
+          value: Normal connected operation remains available where possible; update feedback does not claim a
+            ready version or reload the editor automatically.
+    - id: same-turn-edit-change
+      title: A newer frame invalidates a prior protection decision.
+      given:
+        - type: state
+          value: Reload preparation captured an applied frame and access epoch.
+      when: The frame, epoch or update version changes before the reload decision completes.
+      then:
+        - type: expectation
+          value: Reload is blocked; the current session remains available for a new protection decision.
+    - id: pending-owner-retention
+      title: Known pending ownership survives unrelated inspection.
+      given:
+        - type: state
+          value: A submission is known pending in the current editor.
+      when: The user inspects an unrelated terminal run and requests reload.
+      then:
+        - type: expectation
+          value: The original pending submission still blocks application-offered reload until its own
+            validated terminal result is observed.

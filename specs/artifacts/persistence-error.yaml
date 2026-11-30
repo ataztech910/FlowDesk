@@ -1,0 +1,17 @@
+artifact:
+  id: persistence-error
+  description: Persistence API failure details.
+  version: 1.0.0
+  fields:
+    - name: code
+      type: enum
+      required: true
+      values:
+        - invalid-input
+        - storage-failure
+        - invalid-stored-data
+        - unauthenticated
+        - forbidden
+    - name: message
+      type: string
+      required: true

@@ -1,0 +1,38 @@
+behavior:
+  id: regression-verification
+  description: Repeatable developer verification with explicit results and preserved diagnostic evidence.
+  version: 0.1.0
+  covers:
+    - { kind: operation, ref: "npm run verify:ci" }
+  scenarios:
+    - id: required-checks-pass
+      title: Successful verification requires every declared check.
+      given:
+        - type: state
+          value: The accepted source, locked dependencies and supported browser runtime are available.
+      when: The developer runs the declared regression verification command.
+      then:
+        - type: expectation
+          value: Formatting, E2E types, Angular tests, backend tests, production build and browser acceptance all pass before exit status zero is reported.
+        - type: expectation
+          value: The result records source identity, runtime versions and the outcome of each check.
+    - id: required-check-fails
+      title: A failed required check cannot become successful verification.
+      given:
+        - type: state
+          value: One declared required check will fail.
+      when: The developer runs the declared regression verification command.
+      then:
+        - type: expectation
+          value: Verification returns a nonzero exit status, identifies the failed check and does not report later unexecuted checks as passed.
+    - id: diagnostics-survive-failure
+      title: A completed failure leaves available diagnostics for inspection.
+      given:
+        - type: state
+          value: A required check has completed with a failed result and diagnostic output.
+      when: The developer inspects the verification result.
+      then:
+        - type: expectation
+          value: The failed check's output and verification summary remain available with the execution context.
+        - type: expectation
+          value: Any collected browser trace, screenshot and result are retained independently of the success status.

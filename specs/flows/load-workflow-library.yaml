@@ -1,0 +1,16 @@
+flow:
+  id: load-workflow-library
+  description: Retrieve stored personas and workflow definitions.
+  inputs: []
+  outputs: [library]
+  steps:
+    - id: read-library
+      requires: []
+      provides: [storedLibrary]
+      critical: true
+      onError: fail
+    - id: validate-library
+      requires: [storedLibrary]
+      provides: [library]
+      critical: true
+      onError: fail

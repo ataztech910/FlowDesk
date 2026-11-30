@@ -1,0 +1,10 @@
+policy:
+  id: require-workflow-api-access
+  description: Enforce verified workspace capabilities before protected API work.
+  version: 1.0.0
+  applies_to:
+    kind: api
+    pattern: /api/**
+  action:
+    type: require-auth
+    profile: local-workspace-v1

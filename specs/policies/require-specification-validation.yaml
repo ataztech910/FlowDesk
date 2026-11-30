@@ -1,0 +1,10 @@
+policy:
+  id: require-specification-validation
+  description: Require a declared project validation report before implementation checks.
+  version: 1.0.0
+  applies_to:
+    kind: operation
+    name: workspace-specification-validation
+  action:
+    type: require-validation
+    profile: flowdesk-spec-validation-v1

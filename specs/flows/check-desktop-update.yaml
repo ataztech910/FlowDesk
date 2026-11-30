@@ -1,0 +1,22 @@
+flow:
+  id: check-desktop-update
+  description: Check platform update availability without disturbing editor work.
+  inputs:
+    - updateContext
+  outputs:
+    - updateObservation
+  steps:
+    - id: guard-supported-platform-check
+      requires:
+        - updateContext
+      provides:
+        - eligibleCheck
+      critical: true
+      onError: fail
+    - id: request-and-observe-platform-update
+      requires:
+        - eligibleCheck
+      provides:
+        - updateObservation
+      critical: true
+      onError: fail

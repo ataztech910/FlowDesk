@@ -1,0 +1,36 @@
+flow:
+  id: handoff-desktop-local-draft
+  description: Confirm scoped recovery and transfer the actual local frame into a freshly verified editor.
+  inputs:
+    - request
+  outputs:
+    - handoffOutcome
+  steps:
+    - id: check-current-verified-scope-and-epoch
+      requires:
+        - request
+      provides:
+        - verifiedFrame
+      critical: true
+      onError: fail
+    - id: resolve-existing-scoped-recovery
+      requires:
+        - verifiedFrame
+      provides:
+        - approvedFrame
+      critical: true
+      onError: fail
+    - id: write-and-confirm-scoped-recovery
+      requires:
+        - approvedFrame
+      provides:
+        - protectedFrame
+      critical: true
+      onError: fail
+    - id: transfer-frame-bound-to-current-epoch
+      requires:
+        - protectedFrame
+      provides:
+        - handoffOutcome
+      critical: true
+      onError: fail

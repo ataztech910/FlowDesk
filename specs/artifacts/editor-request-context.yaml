@@ -1,0 +1,44 @@
+artifact:
+  id: editor-request-context
+  description: Identity and origin of one editor service operation.
+  version: 1.0.0
+  fields:
+    - name: requestId
+      type: uuid
+      required: true
+    - name: editingSessionId
+      type: uuid
+      required: true
+    - name: operation
+      type: enum
+      required: true
+      values:
+        - load-library
+        - save-persona
+        - save-workflow
+        - submit-run
+        - load-run
+    - name: workflowId
+      type: reference
+      required: false
+      references:
+        artifact: workflow-draft
+        field: id
+    - name: workflowRevision
+      type: string
+      required: false
+    - name: personaId
+      type: reference
+      required: false
+      references:
+        artifact: agent-persona
+        field: id
+    - name: runId
+      type: reference
+      required: false
+      references:
+        artifact: workflow-run
+        field: id
+    - name: accessEpoch
+      type: integer
+      required: true

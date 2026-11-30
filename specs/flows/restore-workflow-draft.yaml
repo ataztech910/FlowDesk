@@ -1,0 +1,26 @@
+flow:
+  id: restore-workflow-draft
+  description: Deliberately restore a validated local workflow editing record.
+  inputs: [editingSession, recoveryRecord, restoreDecision, loadedLibrary]
+  outputs: [restoredSession]
+  steps:
+    - id: validate-recovery-record
+      requires: [recoveryRecord]
+      provides: [validatedRecovery]
+      critical: true
+      onError: fail
+    - id: guard-restoration
+      requires: [editingSession, validatedRecovery, restoreDecision]
+      provides: [approvedRecovery]
+      critical: true
+      onError: fail
+    - id: assess-saved-provenance
+      requires: [approvedRecovery, loadedLibrary]
+      provides: [recoveryAssessment]
+      critical: true
+      onError: fail
+    - id: commit-restored-session
+      requires: [editingSession, recoveryAssessment]
+      provides: [restoredSession]
+      critical: true
+      onError: fail

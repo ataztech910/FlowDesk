@@ -1,0 +1,27 @@
+interface:
+  id: workspace-access
+  route:
+    path: /workspace-access
+  states:
+    - id: locked
+    - id: verifying
+    - id: invalid
+    - id: suspended-work
+  actions:
+    - id: verify-access
+      parameters:
+        - name: credential
+          type: string
+          required: true
+    - id: discard-suspended-work
+    - id: open-local-drafts
+  components:
+    - id: credential-form
+    - id: access-feedback
+    - id: suspended-work-decision
+    - id: local-drafts-navigation
+  triggers:
+    - action: verify-access
+      flow: verify-workspace-access
+      inputs:
+        credential: action.credential

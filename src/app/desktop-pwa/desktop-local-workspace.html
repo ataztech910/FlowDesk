@@ -1,0 +1,185 @@
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">FlowDesk / Desktop</p>
+      <h1>Local drafts</h1>
+    </div>
+    <a routerLink="/workspace-access">Workspace access</a>
+  </header>
+  <app-desktop-update-banner (reloadRequested)="reloadForUpdate()" />
+  <p class="disclosure">
+    Local copies are available to anyone using this browser profile. Their recorded workspace and
+    principal do not grant server access.
+  </p>
+  <p role="status" aria-live="polite">
+    {{ busy() ? 'Verifying access and loading the current library…' : notice() }}
+  </p>
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  @if (record(); as record) {
+    <section class="local-summary" aria-label="Local editing context">
+      <strong>Local editing / {{ record.frame.draft.name }}</strong>
+      <p>Recorded scope: {{ record.workspaceId }} / {{ record.principalId }}</p>
+      <p>
+        {{
+          protectedLocally()
+            ? 'Applied edits confirmed in this browser.'
+            : 'Latest applied edits are not protected.'
+        }}
+        No server save or run is performed here.
+      </p>
+      <button type="button" [disabled]="blocked()" (click)="protect()">
+        Retry local protection
+      </button>
+      <button type="button" [disabled]="blocked()" (click)="closeDraft()">Close draft</button>
+    </section>
+    <div class="layout">
+      <section class="panel" aria-labelledby="graph-heading">
+        <h2 id="graph-heading">Local workflow graph</h2>
+        <label for="local-name">Workflow name</label
+        ><input id="local-name" [formControl]="nameControl" [readOnly]="blocked()" />
+        <button type="button" [disabled]="blocked()" (click)="rename()">Apply name</button>
+        <div class="tools">
+          <button
+            type="button"
+            [disabled]="blocked() || !session().undo.length"
+            (click)="history('undo')"
+          >
+            Undo</button
+          ><button
+            type="button"
+            [disabled]="blocked() || !session().redo.length"
+            (click)="history('redo')"
+          >
+            Redo
+          </button>
+          @for (kind of kinds; track kind) {
+            <button type="button" [disabled]="blocked()" (click)="add(kind)">Add {{ kind }}</button>
+          }
+        </div>
+        @if (session().frame; as frame) {
+          <app-workflow-canvas
+            [draft]="frame.draft"
+            [selectedId]="frame.selectedNodeId ?? null"
+            [blocked]="blocked()"
+            (selected)="select($event)"
+          />
+        }
+      </section>
+      <aside class="panel" aria-label="Local node and connections">
+        <h2>Node configuration</h2>
+        @if (selected(); as node) {
+          <p>{{ node.kind }}{{ node.operation ? ' / ' + node.operation : '' }}</p>
+          <label for="local-label">Node label</label
+          ><input id="local-label" [formControl]="labelControl" [readOnly]="blocked()" />
+          <button type="button" [disabled]="blocked()" (click)="configure()">Apply label</button>
+          <button type="button" [disabled]="blocked()" (click)="removeNode()">
+            Remove selected node
+          </button>
+          @if (node.kind === 'agent') {
+            <p>
+              Persona reference: {{ node.personaId || 'Unassigned' }}. Persona definitions are
+              unavailable locally. Reconnect before changing the persona or running.
+            </p>
+          }
+        } @else {
+          <p>Select a graph node to edit its label.</p>
+        }
+        <h2>Connections</h2>
+        <label for="local-source">Source port</label
+        ><select
+          [attr.disabled]="blocked() ? '' : null"
+          id="local-source"
+          [formControl]="sourceControl"
+        >
+          <option value="">Choose source</option>
+          @for (port of sources(); track port.value) {
+            <option [value]="port.value">{{ port.label }}</option>
+          }
+        </select>
+        <label for="local-target">Target port</label
+        ><select
+          [attr.disabled]="blocked() ? '' : null"
+          id="local-target"
+          [formControl]="targetControl"
+        >
+          <option value="">Choose target</option>
+          @for (port of targets(); track port.value) {
+            <option [value]="port.value">{{ port.label }}</option>
+          }
+        </select>
+        <button type="button" [disabled]="blocked()" (click)="connect()">Connect ports</button>
+        <ul>
+          @for (edge of session().frame?.draft?.connections ?? []; track edge.id) {
+            <li>
+              {{ edge.sourcePort }} → {{ edge.targetPort }}
+              <button type="button" [disabled]="blocked()" (click)="removeConnection(edge.id)">
+                Remove connection {{ $index + 1 }}
+              </button>
+            </li>
+          }
+        </ul>
+      </aside>
+      <section class="panel" aria-labelledby="reconnect-heading">
+        <h2 id="reconnect-heading">Return to verified editing</h2>
+        @if (review(); as review) {
+          <p>{{ review.message }}</p>
+          <p>
+            Current library retrieved. Review applies to this local frame. Saving and running remain
+            explicit actions in the verified editor.
+          </p>
+          <button type="button" (click)="handoff()">Continue in verified editor</button
+          ><button type="button" (click)="cancelReview()">Continue local editing</button>
+        } @else {
+          <p>
+            Verify the same workspace and operator to compare the current library. This does not
+            save or run the draft.
+          </p>
+          <form (submit)="$event.preventDefault(); reconnect()">
+            <label for="local-credential">Workspace credential</label
+            ><input
+              id="local-credential"
+              type="password"
+              autocomplete="off"
+              [formControl]="credential"
+              [readOnly]="busy()"
+            /><button type="submit" [disabled]="busy()">Verify and compare</button>
+          </form>
+        }
+      </section>
+    </div>
+  } @else {
+    <section class="panel" aria-labelledby="copies-heading">
+      <h2 id="copies-heading">Copies available in this browser</h2>
+      <p>
+        Only explicitly enabled desktop copies appear here. Protected recovery records require
+        workspace verification.
+      </p>
+      <button type="button" (click)="refresh()">Refresh local copies</button>
+      @if (listing().error) {
+        <p role="alert">{{ listing().error }}</p>
+      }
+      <ul class="copies">
+        @for (entry of listing().entries; track entry.key) {
+          <li>
+            @if (entry.result.kind === 'valid') {
+              <h3>{{ entry.result.record.frame.draft.name }}</h3>
+              <p>{{ entry.result.record.workspaceId }} / {{ entry.result.record.principalId }}</p>
+              <p>Captured {{ entry.result.record.capturedAt }}</p>
+              <button type="button" (click)="open(entry)">Open local copy</button>
+            } @else {
+              <p>Invalid or unavailable desktop copy. Select it to inspect the error.</p>
+              <button type="button" (click)="open(entry)">Inspect local copy</button>
+            }
+            <button type="button" (click)="discard(entry)">Remove desktop copy</button>
+          </li>
+        } @empty {
+          <li>
+            No desktop copies are available. Enable a copy from the verified workflow editor first.
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</main>

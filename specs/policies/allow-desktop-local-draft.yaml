@@ -1,0 +1,10 @@
+policy:
+  id: allow-desktop-local-draft
+  description: Allow explicit browser-profile local editing without granting API authority.
+  version: 1.0.0
+  applies_to:
+    kind: operation
+    name: desktop-local-draft-entry
+  action:
+    type: allow-local-draft
+    profile: desktop-local-v1

@@ -1,0 +1,84 @@
+{
+  "personas": [
+    {
+      "valid": true,
+      "value": {
+        "id": "planner",
+        "name": " Planner ",
+        "role": "Plan",
+        "instructions": "Plan steps",
+        "modelProfile": { "provider": "educational", "model": "v1", "temperature": 0.2 }
+      }
+    },
+    {
+      "valid": false,
+      "value": {
+        "id": "planner",
+        "name": " ",
+        "role": "Plan",
+        "instructions": "Plan steps",
+        "modelProfile": { "provider": "educational", "model": "v1" }
+      }
+    },
+    {
+      "valid": false,
+      "value": {
+        "id": "planner",
+        "name": "Planner",
+        "role": "Plan",
+        "instructions": "Plan steps",
+        "modelProfile": { "provider": "educational", "model": "v1", "apiKey": "not-allowed" }
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true,
+      "value": {
+        "id": "workflow",
+        "name": "Product plan",
+        "nodes": [
+          {
+            "id": "agent",
+            "label": "Planner",
+            "kind": "agent",
+            "personaId": "planner",
+            "operation": "plan"
+          }
+        ],
+        "connections": []
+      }
+    },
+    {
+      "valid": true,
+      "value": {
+        "id": "unfinished",
+        "name": "Draft",
+        "nodes": [{ "id": "agent", "label": "", "kind": "agent" }],
+        "connections": []
+      }
+    },
+    {
+      "valid": false,
+      "value": {
+        "id": "workflow",
+        "name": "Product plan",
+        "nodes": [
+          { "id": "a", "label": "A", "kind": "input" },
+          { "id": "a", "label": "B", "kind": "output" }
+        ],
+        "connections": []
+      }
+    },
+    {
+      "valid": false,
+      "value": {
+        "id": "workflow",
+        "name": "Product plan",
+        "nodes": [],
+        "connections": [],
+        "secret": "not-allowed"
+      }
+    }
+  ]
+}

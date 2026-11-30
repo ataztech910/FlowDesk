@@ -1,0 +1,31 @@
+artifact:
+  id: run-service-error
+  description: Run API rejection or infrastructure failure details. Optional UUID runId is
+    permitted only for submission-pending.
+  version: 2.0.0
+  fields:
+    - name: code
+      type: enum
+      required: true
+      values:
+        - invalid-input
+        - stale-workflow
+        - missing-persona
+        - invalid-graph
+        - not-found
+        - storage-failure
+        - invalid-stored-data
+        - unauthenticated
+        - forbidden
+        - execution-limit
+        - execution-capacity
+        - submission-conflict
+        - submission-pending
+        - unsupported-runtime-profile
+        - runtime-unavailable
+    - name: message
+      type: string
+      required: true
+    - name: runId
+      type: string
+      required: false

@@ -1,0 +1,13 @@
+policy:
+  id: bound-workflow-result-retry
+  description: Bound explicit retrieval attempts without creating execution work.
+  version: 1.0.0
+  applies_to:
+    kind: service
+    name: GetWorkflowRun
+  action:
+    type: bound-retries
+    max_attempts: 3
+    automatic_retries: 0
+    wait_timeout_ms: 5000
+    identity: same-run

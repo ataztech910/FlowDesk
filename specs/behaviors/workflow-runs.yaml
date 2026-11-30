@@ -1,0 +1,106 @@
+behavior:
+  id: workflow-runs
+  description: Snapshot-based educational execution and validated run retrieval.
+  version: 0.1.0
+  covers:
+    - { kind: flow, ref: submit-workflow-run }
+    - { kind: flow, ref: get-workflow-run }
+    - { kind: artifact, ref: workflow-run-request }
+    - { kind: artifact, ref: workflow-run }
+    - { kind: artifact, ref: workflow-run-receipt }
+    - { kind: artifact, ref: run-service-error }
+  scenarios:
+    - id: approved-branch
+      title: "The educational checklist selects the approved branch."
+      given:
+        - { type: state, value: "a valid saved product-plan graph and its current revision exist" }
+      when: "a run is submitted with idea Draft release notes; Review acceptance criteria"
+      then:
+        - { type: expectation, value: "the recorded run completes through the approved Output and the revision Output is skipped" }
+        - { type: expectation, value: "the trace identifies educational-v1 and contains the submitted input and actual node identifiers" }
+    - id: revision-branch
+      title: "A short plan reaches the revision branch."
+      given:
+        - { type: state, value: "the same valid saved graph exists" }
+      when: "a run is submitted with idea Draft release notes"
+      then:
+        - { type: expectation, value: "the run completes through the revision Output with approved false and the approved Output is skipped" }
+    - id: failed-node
+      title: "A plan with no segments produces a recorded failure."
+      given:
+        - { type: state, value: "a valid saved graph exists" }
+      when: "a run is submitted with idea ; ;"
+      then:
+        - { type: expectation, value: "the plan Agent fails without output and later nodes are skipped" }
+        - { type: expectation, value: "a failed receipt identifies a retrievable failed run" }
+    - id: stale-revision
+      title: "Submission never silently chooses a newer definition."
+      given:
+        - { type: state, value: "a workflow has changed since the requested revision was saved" }
+      when: "the old revision is submitted"
+      then:
+        - { type: expectation, value: "the request is rejected as stale and no run is created" }
+    - id: missing-persona
+      title: "Submission rejects unresolved persona references."
+      given:
+        - { type: state, value: "a saved graph refers to a persona absent from the saved library" }
+      when: "the graph is submitted"
+      then:
+        - { type: expectation, value: "the request is rejected and no run is created" }
+    - id: invalid-graph
+      title: "Structural graph errors prevent execution."
+      given:
+        - { type: state, value: "a saved draft has incompatible connections or a cycle" }
+      when: "the draft is submitted"
+      then:
+        - { type: expectation, value: "the request is rejected without producing node results" }
+    - id: graph-driven
+      title: "Execution follows connections rather than array order or labels."
+      given:
+        - { type: state, value: "equivalent saved graphs have different node labels and array ordering" }
+      when: "both are submitted with the same idea"
+      then:
+        - { type: expectation, value: "node outcomes and branch selection agree when matched by node identity" }
+    - id: immutable-snapshot
+      title: "Recorded runs survive changes to their source records."
+      given:
+        - { type: state, value: "a run has completed and its saved workflow and persona configurations have since changed" }
+      when: "that run is retrieved"
+      then:
+        - { type: expectation, value: "its snapshot and results retain the values used for its own submission" }
+    - id: restart-results
+      title: "Completed records survive backend restart."
+      given:
+        - { type: state, value: "a terminal run is stored and the backend has restarted" }
+      when: "the run is retrieved"
+      then:
+        - { type: expectation, value: "the original result and identity are returned without another execution" }
+    - id: interrupted-run
+      title: "Startup recovery does not replay interrupted work."
+      given:
+        - { type: state, value: "a stored running record remains after backend interruption" }
+      when: "the backend restarts"
+      then:
+        - { type: expectation, value: "the run becomes failed with an interrupted error and missing node results are marked skipped" }
+        - { type: expectation, value: "the executor is not invoked for that record" }
+    - id: uncertain-submission
+      title: "A lost response is not an instruction to resubmit."
+      given:
+        - { type: state, value: "a submission response is lost after the request was sent" }
+      when: "the Angular submission operation reports its outcome"
+      then:
+        - { type: expectation, value: "the caller receives an uncertain transport failure and no automatic duplicate request is issued" }
+    - id: validated-retrieval
+      title: "Nominally successful retrieval still checks the contract."
+      given:
+        - { type: state, value: "a successful retrieval response is malformed or identifies a different run" }
+      when: "the Angular retrieval operation processes the response"
+      then:
+        - { type: expectation, value: "no trusted run result is emitted and an invalid-response failure is reported" }
+    - id: output-fanout
+      title: "Active output values reach every connected consumer."
+      given:
+        - { type: state, value: "a valid graph connects one active output to two compatible unoccupied inputs" }
+      when: "the graph is executed"
+      then:
+        - { type: expectation, value: "both consumers receive the active value without a second execution of their shared producer" }

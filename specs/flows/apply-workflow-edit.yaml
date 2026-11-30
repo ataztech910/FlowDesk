@@ -1,0 +1,26 @@
+flow:
+  id: apply-workflow-edit
+  description: Validate and commit one coordinated workflow edit.
+  inputs: [editingSession, editRequest, inputDecision]
+  outputs: [updatedSession]
+  steps:
+    - id: guard-edit
+      requires: [editingSession, editRequest, inputDecision]
+      provides: [guardedEdit]
+      critical: true
+      onError: fail
+    - id: construct-editing-frame
+      requires: [guardedEdit]
+      provides: [candidateFrame]
+      critical: true
+      onError: fail
+    - id: validate-frame
+      requires: [candidateFrame]
+      provides: [validatedFrame]
+      critical: true
+      onError: fail
+    - id: commit-edit-and-history
+      requires: [editingSession, validatedFrame]
+      provides: [updatedSession]
+      critical: true
+      onError: fail

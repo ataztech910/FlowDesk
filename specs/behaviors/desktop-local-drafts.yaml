@@ -1,0 +1,107 @@
+behavior:
+  id: desktop-local-drafts
+  description: Local copy preparation, frame editing, protection and explicit verified handoff.
+  version: 1.0.0
+  covers:
+    - kind: interface
+      ref: desktop-local-workspace
+    - kind: interface
+      ref: workflow-editor
+    - kind: policy
+      ref: allow-desktop-local-draft
+    - kind: artifact
+      ref: desktop-local-draft
+    - kind: flow
+      ref: prepare-desktop-local-draft
+    - kind: flow
+      ref: open-desktop-local-draft
+    - kind: flow
+      ref: reconnect-desktop-local-draft
+    - kind: flow
+      ref: discard-desktop-local-draft
+    - kind: flow
+      ref: handoff-desktop-local-draft
+  scenarios:
+    - id: explicit-availability
+      title: Only deliberate local copies are discoverable.
+      given:
+        - type: state
+          value: Verified operator access and an applied draft exist, with browser-profile disclosure visible.
+      when: The user confirms Make available locally.
+      then:
+        - type: expectation
+          value: A validated desktop-v1 copy is confirmed before availability is announced; existing protected
+            v2 recovery records are not exposed by the local list.
+    - id: local-reopen-edit
+      title: Local edits survive a disconnected fresh launch.
+      given:
+        - type: state
+          value: A deliberate local copy exists and the required application resources are cached.
+      when: The user reopens the copy, applies a graph edit and reopens the application again without a
+        reachable API.
+      then:
+        - type: expectation
+          value: The applied edit is offered from the confirmed local copy; no grant, library response, save
+            or run is fabricated.
+    - id: local-persona-context
+      title: Unavailable persona definitions do not become invented data.
+      given:
+        - type: state
+          value: A local draft refers to persona identifiers and no verified current library is available.
+      when: The user edits the local graph.
+      then:
+        - type: expectation
+          value: Existing identifiers are retained with unavailable-context feedback; persona editing and
+            selection of a different persona remain unavailable, and no run is admitted.
+    - id: storage-failure
+      title: Failed local writes retain current work and block application navigation.
+      given:
+        - type: state
+          value: A local draft has applied changes and storage refuses a write.
+      when: The user applies an edit and attempts to leave the local editor.
+      then:
+        - type: expectation
+          value: Latest edits remain in memory with a local-protection error, earlier readable data remains
+            where possible, and leaving is blocked until protection succeeds or the work is
+            deliberately resolved.
+    - id: invalid-local-record
+      title: Malformed local data requires deliberate resolution.
+      given:
+        - type: state
+          value: A desktop-local record is malformed, exceeds the size limit or uses an unsupported format.
+      when: The user selects the record.
+      then:
+        - type: expectation
+          value: The application reports an invalid local record without activating a draft, executing code or
+            deleting unrelated data; deletion requires explicit confirmation.
+    - id: reconnect-scope
+      title: A different verified scope cannot adopt the draft.
+      given:
+        - type: state
+          value: A local draft records workspace and principal provenance.
+      when: Reconnect verifies a different workspace or principal.
+      then:
+        - type: expectation
+          value: Scope mismatch is shown; local work remains protected and no save or run is submitted.
+    - id: reconnect-revision
+      title: Reconnection requires review before explicit saving.
+      given:
+        - type: state
+          value: The local record remembers an earlier saved revision and the server now has a different
+            revision or no matching workflow.
+      when: The user reconnects with matching verified operator access.
+      then:
+        - type: expectation
+          value: The current library is compared and a review decision is shown; no automatic PUT or POST
+            occurs; explicit saving uses the existing overwrite decision without claiming atomic
+            concurrency control.
+    - id: no-automatic-run
+      title: Connectivity changes do not submit work.
+      given:
+        - type: state
+          value: A local draft or a previously uncertain submission exists.
+      when: The network or API becomes reachable again.
+      then:
+        - type: expectation
+          value: No run POST, credential replay or automatic save occurs; current request-identity and retry
+            rules remain unchanged.

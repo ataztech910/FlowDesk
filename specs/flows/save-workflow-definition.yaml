@@ -1,0 +1,16 @@
+flow:
+  id: save-workflow-definition
+  description: Persist a structurally valid draft without requiring execution readiness.
+  inputs: [draft]
+  outputs: [savedWorkflow]
+  steps:
+    - id: validate-draft
+      requires: [draft]
+      provides: [validatedDraft]
+      critical: true
+      onError: fail
+    - id: persist-definition
+      requires: [validatedDraft]
+      provides: [savedWorkflow]
+      critical: true
+      onError: fail

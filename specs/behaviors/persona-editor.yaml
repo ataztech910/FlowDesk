@@ -1,0 +1,46 @@
+behavior:
+  id: persona-editor
+  description: Create and edit agent personas with confirmed persistence.
+  version: 1.0.1
+  covers:
+    - { kind: interface, ref: workflow-editor }
+    - { kind: artifact, ref: agent-persona }
+  scenarios:
+    - id: reject-invalid-persona
+      title: Invalid input remains editable without changing the library.
+      given:
+        - { type: state, value: persona form is open }
+      when: user applies a persona with blank required text or nonnumeric temperature
+      then:
+        - { type: expectation, value: field errors are shown and entered text is retained }
+        - { type: expectation, value: no persona is added or updated }
+    - id: apply-persona
+      title: Confirmed saving of a valid persona updates the library.
+      given:
+        - { type: data, value: "required name, role, instructions, provider, and model are nonblank" }
+      when: user saves the persona and receives validated confirmation
+      then:
+        - { type: expectation, value: trimmed values appear in the saved library with a stable identifier }
+        - { type: expectation, value: omitted temperature stays absent and no model is called }
+        - { type: expectation, value: focus returns to the persona library heading }
+    - id: edit-persona
+      title: Editing keeps the original identity.
+      given:
+        - { type: state, value: an existing persona is open for editing }
+      when: user saves a new name and receives validated confirmation
+      then:
+        - { type: expectation, value: the existing persona is updated without creating a duplicate or changing its identifier }
+    - id: cancel-persona
+      title: Cancelling discards only the form edits.
+      given:
+        - { type: state, value: the form contains unapplied changes }
+      when: user cancels
+      then:
+        - { type: expectation, value: the library is unchanged and keyboard focus returns to its heading }
+    - id: reload-personas
+      title: Saved personas are restored from the library.
+      given:
+        - { type: state, value: a persona save has been confirmed }
+      when: user reloads
+      then:
+        - { type: expectation, value: the saved persona is restored after a successful library load }

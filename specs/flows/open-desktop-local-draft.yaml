@@ -1,0 +1,38 @@
+flow:
+  id: open-desktop-local-draft
+  description: Open a selected explicit local copy without activating server access.
+  inputs:
+    - recordKey
+    - openDecision
+  outputs:
+    - localEditingSession
+  steps:
+    - id: read-selected-local-record
+      requires:
+        - recordKey
+      provides:
+        - candidateRecord
+      critical: true
+      onError: fail
+    - id: validate-format-scope-and-size
+      requires:
+        - candidateRecord
+      provides:
+        - validatedRecord
+      critical: true
+      onError: fail
+    - id: confirm-browser-profile-local-access
+      requires:
+        - validatedRecord
+        - openDecision
+      provides:
+        - acceptedRecord
+      critical: true
+      onError: fail
+    - id: activate-local-only-editing
+      requires:
+        - acceptedRecord
+      provides:
+        - localEditingSession
+      critical: true
+      onError: fail

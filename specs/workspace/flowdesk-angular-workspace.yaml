@@ -1,8 +1,166 @@
 workspace:
   id: flowdesk-angular-workspace
   description: Generated Angular file map for the FlowDesk application.
-  version: 0.2.0
+  version: 1.14.0
   structure:
+    - path: src/app/workflow-editor/workflow-draft.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft.yaml
+      generate_with: angular-model
+      status: current
+    - path: src/app/workflow-editor/workflow-draft.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft.yaml
+      generate_with: angular-schema
+      status: current
+    - path: src/app/workflow-editor/workflow-payloads.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-payloads.yaml
+      generate_with: angular-schema
+      status: current
+    - path: src/app/workflow-editor/workflow-graph.rules.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-graph.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/workflow-canvas.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-component
+      status: current
+    - path: src/app/workflow-editor/workflow-canvas.html
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-template
+      status: current
+    - path: src/app/workflow-editor/workflow-canvas.scss
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-style
+      status: current
+    - path: src/app/workflow-editor/workflow-demo.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-graph.yaml
+      generate_with: angular-fixture
+      status: current
+    - path: src/app/workflow-editor/workflow-graph.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-graph.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: src/app/workflow-editor/persona-form.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-component
+      status: current
+    - path: src/app/workflow-editor/persona-form.html
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-template
+      status: current
+    - path: src/app/workflow-editor/persona-form.scss
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-style
+      status: current
+    - path: src/app/workflow-editor/persona-form.schema.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/persona-editor.yaml
+      generate_with: angular-schema
+      status: current
+    - path: src/app/workflow-editor/persona-editor.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/persona-editor.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: src/app/workflow-editor/workflow-editor.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-component
+      status: current
+      description:
+        Component-provided state owner; Reactive Forms, request effects, discard prompts, and
+        focus stay in the component during stage one.
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editor-state.ts
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
+        - specs/policies/protect-desktop-update-reload.yaml
+        - specs/flows/apply-desktop-update.yaml
+    - path: src/app/workflow-editor/workflow-editor.html
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-template
+      status: current
+      description: Service-backed library, editable graph, and distinct Demo/recorded-run inspector states.
+      depends_on:
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
+        - specs/policies/protect-desktop-update-reload.yaml
+        - specs/flows/apply-desktop-update.yaml
+    - path: src/app/workflow-editor/workflow-editor.scss
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-style
+      status: current
+    - path: src/app/workflow-editor/workflow.routes.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workflow-editor.yaml
+      generate_with: angular-route
+      status: current
+    - path: src/app/workflow-editor/workflow-editor.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-shell.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on:
+        - specs/behaviors/desktop-local-drafts.yaml
+    - path: src/app/workflow-editor/service-backed-editor.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/service-backed-editor.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: scripts/ch12-editor.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/service-backed-editor.yaml
+      generate_with: angular-e2e-test
+      status: current
+      description:
+        Playwright MCP companion function, not an installed E2E runner; uses isolated storage
+        and real services with labeled injected failures.
+    - path: src/app/workflow-editor/agent-persona.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/agent-persona.yaml
+      generate_with: angular-model
+      status: current
+    - path: src/app/workflow-editor/agent-persona.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/agent-persona.yaml
+      generate_with: angular-schema
+      status: current
     - path: src/app/task-dashboard/task-dashboard.ts
       generated_from:
         kind: interface
@@ -16,7 +174,6 @@ workspace:
         - src/app/task-dashboard/task-list/task-list.ts
         - src/app/task-dashboard/task-status/task-status.ts
         - src/app/task-dashboard/task-toolbar/task-toolbar.ts
-
     - path: src/app/task-dashboard/task-dashboard.html
       generated_from:
         kind: interface
@@ -24,7 +181,6 @@ workspace:
       generate_with: angular-template
       status: current
       description: Task dashboard template.
-
     - path: src/app/task-dashboard/task-dashboard.scss
       generated_from:
         kind: interface
@@ -32,7 +188,6 @@ workspace:
       generate_with: angular-style
       status: current
       description: Task dashboard styles.
-
     - path: src/app/task-dashboard/task-list/task-list.ts
       generated_from:
         kind: interface
@@ -40,7 +195,6 @@ workspace:
       generate_with: angular-component
       status: current
       description: Task list child component declared by the dashboard interface.
-
     - path: src/app/task-dashboard/task-status/task-status.ts
       generated_from:
         kind: interface
@@ -48,7 +202,6 @@ workspace:
       generate_with: angular-component
       status: current
       description: Task status child component for loading, empty, and error states.
-
     - path: src/app/task-dashboard/task-toolbar/task-toolbar.ts
       generated_from:
         kind: interface
@@ -56,17 +209,20 @@ workspace:
       generate_with: angular-component
       status: current
       description: Task dashboard toolbar child component.
-
     - path: src/app/app.routes.ts
       generated_from:
         kind: interface
         ref: specs/interfaces/task-dashboard.yaml
       generate_with: angular-route
       status: current
-      description: Route entry that exposes the task dashboard at /tasks.
+      description:
+        Shared route composition for task-dashboard and workflow-editor; explicit multi-source
+        integration exception.
       depends_on:
         - src/app/task-dashboard/task-dashboard.ts
-
+        - src/app/workflow-editor/workflow.routes.ts
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
     - path: src/app/task-ingest/task-ingest.ts
       generated_from:
         kind: flow
@@ -76,7 +232,6 @@ workspace:
       description: Service boundary that materializes task ingest behavior.
       depends_on:
         - src/app/task-ingest/task-id-generator.ts
-
     - path: src/app/task-ingest/task-id-generator.ts
       generated_from:
         kind: flow
@@ -84,7 +239,6 @@ workspace:
       generate_with: angular-service
       status: current
       description: Supporting service used by the task ingest materialization.
-
     - path: src/app/task-dashboard/task-dashboard-data.ts
       generated_from:
         kind: flow
@@ -92,7 +246,6 @@ workspace:
       generate_with: angular-service
       status: current
       description: Read and validate the local task collection for load-tasks.
-
     - path: src/app/task-dashboard/task-dashboard-cache.ts
       generated_from:
         kind: policy
@@ -100,7 +253,6 @@ workspace:
       generate_with: angular-service
       status: planned
       description: Reserved cache policy output; caching is deferred in chapter 10.
-
     - path: src/app/app.config.ts
       generated_from:
         kind: flow
@@ -108,7 +260,8 @@ workspace:
       generate_with: angular-service
       status: current
       description: Register HttpClient for load-tasks while preserving existing providers.
-
+      depends_on:
+        - specs/policies/cache-desktop-application-shell.yaml
     - path: public/tasks.json
       generated_from:
         kind: flow
@@ -116,7 +269,6 @@ workspace:
       generate_with: angular-fixture
       status: current
       description: Local educational task collection, not a persistent backend.
-
     - path: src/app/task-dashboard/task-dashboard-loading.spec.ts
       generated_from:
         kind: behavior
@@ -127,7 +279,6 @@ workspace:
       depends_on:
         - src/app/task-dashboard/task-dashboard.ts
         - src/app/task-dashboard/task-dashboard-data.ts
-
     - path: src/app/auth/require-task-dashboard-auth.guard.ts
       generated_from:
         kind: policy
@@ -135,7 +286,114 @@ workspace:
       generate_with: angular-guard
       status: planned
       description: Route guard output for the task dashboard auth policy.
-
+    - path: src/app/workflow-editor/persistence/saved-workflow.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/saved-workflow.yaml
+      generate_with: angular-schema
+      status: current
+      description:
+        Saved envelope and strict draft validation; workflow-persistence Behavior supplies
+        identity refinements.
+    - path: src/app/workflow-editor/persistence/workflow-library.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-library.yaml
+      generate_with: angular-schema
+      status: current
+      description: Library and persisted-persona validation; workflow-persistence Behavior supplies
+        required text and unique identity rules.
+    - path: src/app/workflow-editor/persistence/persistence-error.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/persistence-error.yaml
+      generate_with: angular-schema
+      status: current
+      description: Error contract and client error classification supporting workflow-persistence Behavior.
+    - path: src/app/workflow-editor/persistence/save-agent-persona.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/save-agent-persona.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/persistence/save-workflow-definition.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/save-workflow-definition.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/persistence/load-workflow-library.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/load-workflow-library.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/persistence/persistence-contracts.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-persistence.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: src/app/workflow-editor/persistence/persistence-services.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-persistence.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: src/app/workflow-editor/runs/workflow-run-request.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-run-request.yaml
+      generate_with: angular-schema
+      status: current
+      description: Strict submission input; workflow-runs Behavior provides nonblank-input refinements.
+    - path: src/app/workflow-editor/runs/workflow-run.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-run.yaml
+      generate_with: angular-schema
+      status: current
+      description:
+        Snapshot and conditional result validation supporting workflow-runs and workflow-graph
+        Behaviors.
+    - path: src/app/workflow-editor/runs/workflow-run-receipt.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-run-receipt.yaml
+      generate_with: angular-schema
+      status: current
+      description: Terminal educational receipt; workflow-runs Behavior requires a run UUID.
+    - path: src/app/workflow-editor/runs/run-service-error.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/run-service-error.yaml
+      generate_with: angular-schema
+      status: current
+      description: API error shape and client error classification supporting workflow-runs Behavior.
+    - path: src/app/workflow-editor/runs/submit-workflow-run.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/submit-workflow-run.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/runs/get-workflow-run.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/get-workflow-run.yaml
+      generate_with: angular-service
+      status: current
+    - path: src/app/workflow-editor/runs/run-contracts.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-runs.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: src/app/workflow-editor/runs/run-services.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-runs.yaml
+      generate_with: angular-unit-test
+      status: current
     - path: src/app/task-ingest/task-ingest-rate-limit.ts
       generated_from:
         kind: policy
@@ -143,7 +401,6 @@ workspace:
       generate_with: angular-service
       status: planned
       description: Service-boundary output for task ingest rate limiting.
-
     - path: src/app/task-dashboard/task-dashboard.spec.ts
       generated_from:
         kind: behavior
@@ -154,7 +411,6 @@ workspace:
       depends_on:
         - src/app/task-dashboard/task-dashboard.ts
         - src/app/task-dashboard/task-dashboard-data.ts
-
     - path: src/app/task-ingest/task-ingest.spec.ts
       generated_from:
         kind: behavior
@@ -165,3 +421,796 @@ workspace:
       depends_on:
         - src/app/task-ingest/task-ingest.ts
         - src/app/task-ingest/task-id-generator.ts
+    - path: src/app/workflow-editor/state/workflow-editing-frame.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-editing-frame.yaml
+      generate_with: angular-model
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+    - path: src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-editing-frame.yaml
+      generate_with: angular-schema
+      status: current
+      depends_on:
+        - src/app/workflow-editor/workflow-draft.schema.ts
+        - src/app/workflow-editor/workflow-graph.rules.ts
+    - path: src/app/workflow-editor/state/workflow-editing-transitions.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/apply-workflow-edit.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editing-frame.ts
+        - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+    - path: src/app/workflow-editor/state/workflow-editor-state.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/apply-workflow-edit.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editing-transitions.ts
+        - src/app/workflow-editor/persistence/saved-workflow.schema.ts
+        - src/app/workflow-editor/runs/workflow-run.schema.ts
+        - src/app/workflow-editor/state/workflow-history-transitions.ts
+        - src/app/workflow-editor/state/workflow-draft-recovery-storage.ts
+        - src/app/workflow-editor/state/editor-service-completion.ts
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
+        - specs/policies/protect-desktop-update-reload.yaml
+        - specs/flows/apply-desktop-update.yaml
+      description: 'Component-scoped shared state; explicit composite integration exception:
+        apply-workflow-edit is primary, workflow-editor Interface and existing service outcomes
+        supply coordinated state. History capture only in stage one. Stage-two composite integration
+        additionally coordinates move-workflow-history and restore-workflow-draft; storage remains
+        in its adapter. Stage three additionally coordinates accept-editor-service-result before
+        service effects.'
+    - path: src/app/workflow-editor/state/editor-state-core.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-state-core.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editor-state.ts
+        - src/app/workflow-editor/workflow-editor.ts
+    - path: scripts/ch13-state-core.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-state-core.yaml
+      generate_with: angular-e2e-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/workflow-editor.ts
+      description:
+        Planned Playwright MCP companion function for state-core observations; not an installed
+        E2E runner.
+    - path: src/app/workflow-editor/state/workflow-draft-recovery.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft-recovery.yaml
+      generate_with: angular-model
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-draft-recovery.schema.ts
+    - path: src/app/workflow-editor/state/workflow-draft-recovery.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft-recovery.yaml
+      generate_with: angular-schema
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+        - src/app/workflow-editor/persistence/saved-workflow.schema.ts
+    - path: src/app/workflow-editor/state/workflow-history-transitions.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/move-workflow-history.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-editing-transitions.ts
+    - path: src/app/workflow-editor/state/workflow-draft-recovery-storage.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/restore-workflow-draft.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-draft-recovery.schema.ts
+    - path: src/app/workflow-editor/state/editor-history-recovery.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-history-recovery.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/workflow-history-transitions.ts
+        - src/app/workflow-editor/state/workflow-draft-recovery-storage.ts
+        - src/app/workflow-editor/state/workflow-editor-state.ts
+    - path: scripts/ch13-history-recovery.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-history-recovery.yaml
+      generate_with: angular-e2e-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/workflow-editor.ts
+    - path: src/app/workflow-editor/state/editor-request-context.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/editor-request-context.yaml
+      generate_with: angular-model
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/editor-request-context.schema.ts
+    - path: src/app/workflow-editor/state/editor-request-context.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/editor-request-context.yaml
+      generate_with: angular-schema
+      status: current
+    - path: src/app/workflow-editor/state/editor-service-completion.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/accept-editor-service-result.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/editor-request-context.ts
+        - src/app/workflow-editor/persistence/saved-workflow.schema.ts
+        - src/app/workflow-editor/persistence/workflow-library.schema.ts
+        - src/app/workflow-editor/runs/workflow-run-request.schema.ts
+        - src/app/workflow-editor/runs/workflow-run.schema.ts
+    - path: src/app/workflow-editor/state/editor-service-context.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-service-context.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/state/editor-service-completion.ts
+        - src/app/workflow-editor/state/workflow-editor-state.ts
+    - path: scripts/ch13-service-context.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/editor-service-context.yaml
+      generate_with: angular-e2e-test
+      status: current
+      depends_on:
+        - src/app/workflow-editor/workflow-editor.ts
+    - path: src/app/workspace-access/access-context.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workspace-access-context.yaml
+      generate_with: angular-schema
+      status: current
+    - path: src/app/workspace-access/workspace-access.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/verify-workspace-access.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
+    - path: src/app/workspace-access/workspace-access-page.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/workspace-access.yaml
+      generate_with: angular-component
+      status: current
+      depends_on:
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/artifacts/desktop-local-draft.yaml
+    - path: src/app/workspace-access/workflow-access.guard.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-workflow-route-access.yaml
+      generate_with: angular-guard
+      status: current
+    - path: src/app/workspace-access/workspace-access.interceptor.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-workflow-api-access.yaml
+      generate_with: angular-service
+      status: current
+    - path: server/access.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-workflow-api-access.yaml
+      generate_with: server-module
+      status: current
+    - path: server/access.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-access-boundaries.yaml
+      generate_with: server-test
+      status: current
+    - path: server/test-access.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-access-boundaries.yaml
+      generate_with: test-helper
+      status: current
+    - path: src/app/workspace-access/access.testing.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-access-boundaries.yaml
+      generate_with: test-helper
+      status: current
+    - path: src/app/workspace-access/workspace-access.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-access-boundaries.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: scripts/ch14-access.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-access-boundaries.yaml
+      generate_with: browser-companion
+      status: current
+    - path: server/execution-worker.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/exclude-workflow-runtime-secrets.yaml
+      generate_with: server-module
+      status: current
+    - path: server/isolated-executor.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/bound-workflow-execution.yaml
+      generate_with: server-module
+      status: current
+    - path: server/execution-policy.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-execution-boundaries.yaml
+      generate_with: server-test
+      status: current
+    - path: src/app/workflow-editor/runs/workflow-run-retry.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/bound-workflow-submission-retry.yaml
+      generate_with: angular-state
+      status: current
+    - path: src/app/workflow-editor/runs/workflow-run-retry.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-execution-boundaries.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: scripts/ch14-execution.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-execution-boundaries.yaml
+      generate_with: browser-companion
+      status: current
+    - path: src/app/workflow-editor/feedback/service-feedback.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/classify-workflow-service-feedback.yaml
+      generate_with: angular-state
+      status: current
+    - path: src/app/workflow-editor/feedback/service-feedback.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-response-feedback.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: server/response-policy.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-response-feedback.yaml
+      generate_with: server-test
+      status: current
+    - path: scripts/ch14-feedback.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-response-feedback.yaml
+      generate_with: browser-companion
+      status: current
+    - path: server/infrastructure-integration.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-infrastructure.yaml
+      generate_with: server-test
+      status: current
+    - path: src/app/workflow-editor/infrastructure-integration.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-infrastructure.yaml
+      generate_with: angular-unit-test
+      status: current
+    - path: scripts/ch14-infrastructure.playwright.js
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-infrastructure.yaml
+      generate_with: browser-companion
+      status: current
+    - path: e2e/workflow-regression.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: angular-e2e-test
+      status: current
+      description: Desktop acceptance of UI-created execution and bounded failure/recovery journeys.
+    - path: playwright.config.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: angular-e2e-test
+      status: current
+    - path: e2e/fixtures.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: angular-e2e-test
+      status: current
+    - path: e2e/server.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: angular-e2e-test
+      status: current
+      depends_on:
+        - specs/behaviors/desktop-shell-delivery.yaml
+    - path: e2e/tsconfig.json
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: angular-e2e-test
+      status: current
+    - path: e2e/README.md
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-regression-acceptance.yaml
+      generate_with: documentation
+      status: current
+    - path: scripts/verify-ci.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/regression-verification.yaml
+      generate_with: verification-command
+      status: current
+      depends_on:
+        - specs/behaviors/desktop-shell-delivery.yaml
+        - specs/behaviors/desktop-local-drafts.yaml
+        - specs/behaviors/desktop-update-coordination.yaml
+        - specs/behaviors/specification-ci-acceptance.yaml
+        - specs/flows/verify-specification-ci-evidence.yaml
+        - specs/behaviors/angular-delivery-acceptance.yaml
+        - firebase.json
+        - release-profile.json
+    - path: .github/workflows/verification.yml
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/regression-verification.yaml
+      generate_with: ci-workflow
+      status: current
+    - path: docs/verification-ci.md
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/regression-verification.yaml
+      generate_with: documentation
+      status: current
+      depends_on:
+        - specs/behaviors/specification-ci-acceptance.yaml
+        - specs/flows/verify-specification-ci-evidence.yaml
+    - path: server/run-repository.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/submit-workflow-run.yaml
+      generate_with: server-module
+      status: current
+      description:
+        Existing previously unmapped file; preserve capture/replay while admitting the selected
+        runtime.
+    - path: server/run-contracts.mjs
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-run.yaml
+      generate_with: server-module
+      status: current
+      description:
+        Existing previously unmapped shared schemas with workflow-run as primary owner; also
+        reconcile receipt and service-error snapshots.
+    - path: server/adk-runtime.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/execute-adk-workflow.yaml
+      generate_with: server-module
+      status: current
+      description: Planned graph adapter for the supported Claude product-plan subset.
+    - path: server/adk-process.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/isolate-adk-agent-execution.yaml
+      generate_with: server-module
+      status: current
+      description: Planned owned process-group boundary and CLI completion restrictions.
+    - path: server/runtime-configuration.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/select-workflow-runtime.yaml
+      generate_with: server-module
+      status: current
+      description: Planned host-selected executor admission and capability checks.
+    - path: server/adk-runtime.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/adk-workflow-execution.yaml
+      generate_with: server-test
+      status: current
+      description: Planned deterministic contract, translation and process-lifecycle checks.
+    - path: src/app/workflow-editor/runs/adk-run-contracts.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/adk-workflow-execution.yaml
+      generate_with: angular-unit-test
+      status: current
+      description: Planned both-executor parsing and inspection assertions.
+    - path: scripts/verify-adk-live.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/adk-workflow-execution.yaml
+      generate_with: verification-command
+      status: current
+      description: Planned opt-in live Claude check, separate from the six deterministic Chapter 15 browser IDs.
+    - path: docs/adk-runtime.md
+      generated_from:
+        kind: flow
+        ref: specs/flows/execute-adk-workflow.yaml
+      generate_with: documentation
+      status: current
+      description: Planned setup, supported subset, authentication and operational limits.
+    - path: server/README.md
+      generated_from:
+        kind: flow
+        ref: specs/flows/execute-adk-workflow.yaml
+      generate_with: documentation
+      status: current
+      description: Current-runtime pointer before the retained historical stage documentation.
+    - path: scripts/test-angular.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/regression-verification.yaml
+      generate_with: verification-command
+      status: current
+      description: Propagate the declared jsdom-compatible Node environment to Angular test workers.
+    - path: ngsw-config.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: public/manifest.webmanifest
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: angular.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: src/index.html
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: package.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: package-lock.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: angular-configuration
+      status: current
+    - path: public/icons/flowdesk-192.png
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: static-asset
+      status: current
+    - path: public/icons/flowdesk-512.png
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: static-asset
+      status: current
+    - path: scripts/serve-desktop.mjs
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: server-module
+      status: current
+    - path: scripts/verify-desktop-shell.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/desktop-shell-delivery.yaml
+      generate_with: verification-command
+      status: current
+    - path: docs/desktop-pwa.md
+      generated_from:
+        kind: policy
+        ref: specs/policies/cache-desktop-application-shell.yaml
+      generate_with: documentation
+      status: current
+    - path: src/app/desktop-pwa/desktop-local-workspace.ts
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/desktop-local-workspace.yaml
+      generate_with: angular-component
+      status: current
+      depends_on:
+        - specs/policies/allow-desktop-local-draft.yaml
+        - specs/flows/apply-workflow-edit.yaml
+        - specs/flows/open-desktop-local-draft.yaml
+        - specs/flows/discard-desktop-local-draft.yaml
+        - specs/flows/handoff-desktop-local-draft.yaml
+        - specs/policies/protect-desktop-update-reload.yaml
+        - specs/flows/apply-desktop-update.yaml
+    - path: src/app/desktop-pwa/desktop-local-workspace.html
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/desktop-local-workspace.yaml
+      generate_with: angular-template
+      status: current
+      depends_on:
+        - specs/policies/allow-desktop-local-draft.yaml
+        - specs/flows/apply-workflow-edit.yaml
+        - specs/flows/open-desktop-local-draft.yaml
+        - specs/flows/discard-desktop-local-draft.yaml
+        - specs/flows/handoff-desktop-local-draft.yaml
+        - specs/policies/protect-desktop-update-reload.yaml
+        - specs/flows/apply-desktop-update.yaml
+    - path: src/app/desktop-pwa/desktop-local-workspace.scss
+      generated_from:
+        kind: interface
+        ref: specs/interfaces/desktop-local-workspace.yaml
+      generate_with: angular-style
+      status: current
+      depends_on:
+        - specs/policies/allow-desktop-local-draft.yaml
+        - specs/flows/apply-workflow-edit.yaml
+        - specs/flows/open-desktop-local-draft.yaml
+        - specs/flows/discard-desktop-local-draft.yaml
+        - specs/flows/handoff-desktop-local-draft.yaml
+    - path: src/app/desktop-pwa/desktop-draft.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/desktop-local-draft.yaml
+      generate_with: angular-model
+      status: current
+      depends_on:
+        - specs/flows/prepare-desktop-local-draft.yaml
+    - path: src/app/desktop-pwa/desktop-draft.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/desktop-local-draft.yaml
+      generate_with: angular-schema
+      status: current
+      depends_on:
+        - specs/flows/prepare-desktop-local-draft.yaml
+    - path: src/app/desktop-pwa/desktop-draft-storage.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/desktop-local-draft.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - specs/flows/prepare-desktop-local-draft.yaml
+    - path: src/app/desktop-pwa/desktop-draft-reconnect.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/reconnect-desktop-local-draft.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - specs/flows/handoff-desktop-local-draft.yaml
+    - path: src/app/desktop-pwa/desktop-draft.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/desktop-local-drafts.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on: []
+    - path: scripts/verify-desktop-local.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/desktop-local-drafts.yaml
+      generate_with: verification-command
+      status: current
+      depends_on: []
+    - path: src/app/desktop-pwa/desktop-delivery.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/protect-desktop-update-reload.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - specs/flows/apply-desktop-update.yaml
+        - specs/flows/check-desktop-update.yaml
+    - path: src/app/desktop-pwa/desktop-update-banner.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/protect-desktop-update-reload.yaml
+      generate_with: angular-component
+      status: current
+      depends_on:
+        - specs/interfaces/desktop-local-workspace.yaml
+        - specs/interfaces/workflow-editor.yaml
+    - path: src/app/desktop-pwa/desktop-delivery.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/desktop-update-coordination.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on: []
+    - path: scripts/verify-desktop-update.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/desktop-update-coordination.yaml
+      generate_with: verification-command
+      status: current
+      depends_on: []
+    - path: src/app/app.ts
+      generated_from:
+        kind: policy
+        ref: specs/policies/protect-desktop-update-reload.yaml
+      generate_with: angular-component
+      status: current
+      depends_on: []
+    - path: scripts/validate-specs.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/specification-validation-acceptance.yaml
+      generate_with: verification-command
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - .ai/validation/flowdesk-spec-validation-v1.json
+    - path: scripts/spec-validation.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/validate-workspace-specifications.yaml
+      generate_with: verification-module
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - .ai/validation/flowdesk-spec-validation-v1.json
+    - path: scripts/spec-validation.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/specification-validation-acceptance.yaml
+      generate_with: node-test
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - .ai/validation/flowdesk-spec-validation-v1.json
+    - path: docs/specification-validation.md
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-specification-validation.yaml
+      generate_with: documentation
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - .ai/validation/flowdesk-spec-validation-v1.json
+    - path: scripts/ci-specification-gate.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/verify-specification-ci-evidence.yaml
+      generate_with: verification-module
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - specs/behaviors/angular-delivery-acceptance.yaml
+        - firebase.json
+        - release-profile.json
+    - path: scripts/ci-specification-gate.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/specification-ci-acceptance.yaml
+      generate_with: node-test
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+    - path: firebase.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/preserve-angular-delivery-boundaries.yaml
+      generate_with: release-configuration
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: release-profile.json
+      generated_from:
+        kind: policy
+        ref: specs/policies/preserve-angular-delivery-boundaries.yaml
+      generate_with: release-configuration
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: scripts/angular-delivery.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/rehearse-angular-delivery.yaml
+      generate_with: verification-module
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: scripts/angular-delivery.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/angular-delivery-acceptance.yaml
+      generate_with: node-test
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: scripts/verify-angular-delivery.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/angular-delivery-acceptance.yaml
+      generate_with: verification-command
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: docs/release-delivery.md
+      generated_from:
+        kind: policy
+        ref: specs/policies/preserve-angular-delivery-boundaries.yaml
+      generate_with: documentation
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-angular-delivery.md
+    - path: scripts/qualify-release.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/angular-release-acceptance.yaml
+      generate_with: verification-command
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - specs/artifacts/angular-release-candidate.yaml
+    - path: scripts/release-contract.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/qualify-angular-release.yaml
+      generate_with: verification-module
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - specs/artifacts/angular-release-candidate.yaml
+    - path: scripts/release-contract.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/angular-release-acceptance.yaml
+      generate_with: node-test
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - specs/artifacts/angular-release-candidate.yaml
+    - path: docs/release-qualification.md
+      generated_from:
+        kind: policy
+        ref: specs/policies/require-angular-release-evidence.yaml
+      generate_with: documentation
+      status: current
+      depends_on:
+        - .ai/contracts/ch18-validation-release.md
+        - specs/artifacts/angular-release-candidate.yaml

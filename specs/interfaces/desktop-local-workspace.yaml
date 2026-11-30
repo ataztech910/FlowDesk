@@ -1,0 +1,112 @@
+interface:
+  id: desktop-local-workspace
+  route:
+    path: /local-drafts
+  states:
+    - id: empty
+    - id: local-record-offer
+    - id: local-editing
+    - id: invalid-record
+    - id: storage-unavailable
+    - id: local-protection-failed
+    - id: persona-context-unavailable
+    - id: reconnecting
+    - id: scope-mismatch
+    - id: reconciliation-required
+    - id: update-ready
+    - id: update-error
+    - id: update-checking
+    - id: update-deferred
+    - id: update-recovery-required
+  actions:
+    - id: open-local-record
+      parameters:
+        - name: recordKey
+          type: string
+          required: true
+        - name: openDecision
+          type: object
+          required: true
+    - id: apply-local-edit
+      parameters:
+        - name: editingSession
+          type: object
+          required: true
+        - name: editRequest
+          type: object
+          required: true
+        - name: inputDecision
+          type: object
+          required: true
+    - id: reconnect
+      parameters:
+        - name: request
+          type: object
+          required: true
+    - id: continue-editing
+    - id: discard-local-record
+      parameters:
+        - name: recordKey
+          type: string
+          required: true
+        - name: discardDecision
+          type: object
+          required: true
+    - id: return-to-access
+    - id: enter-verified-editor
+      parameters:
+        - name: request
+          type: object
+          required: true
+    - id: check-desktop-update
+      parameters:
+        - name: updateContext
+          type: object
+          required: true
+    - id: continue-current-version
+    - id: reload-update
+      parameters:
+        - name: request
+          type: object
+          required: true
+  components:
+    - id: local-record-list
+    - id: browser-profile-consent
+    - id: local-workflow-editor
+    - id: local-protection-feedback
+    - id: reconnection-panel
+    - id: update-decision
+    - id: application-update-decision
+  triggers:
+    - action: open-local-record
+      flow: open-desktop-local-draft
+      inputs:
+        recordKey: action.recordKey
+        openDecision: action.openDecision
+    - action: apply-local-edit
+      flow: apply-workflow-edit
+      inputs:
+        editingSession: action.editingSession
+        editRequest: action.editRequest
+        inputDecision: action.inputDecision
+    - action: reconnect
+      flow: reconnect-desktop-local-draft
+      inputs:
+        request: action.request
+    - action: discard-local-record
+      flow: discard-desktop-local-draft
+      inputs:
+        recordKey: action.recordKey
+        discardDecision: action.discardDecision
+    - action: enter-verified-editor
+      flow: handoff-desktop-local-draft
+      inputs:
+        request: action.request
+    - action: check-desktop-update
+      flow: check-desktop-update
+      inputs:
+        updateContext: action.updateContext
+    - action: reload-update
+      flow: apply-desktop-update
+      inputs:
+        request: action.request

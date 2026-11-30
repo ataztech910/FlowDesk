@@ -1,0 +1,16 @@
+artifact:
+  id: agent-persona
+  description: Agent identity, instructions, and model configuration.
+  version: 0.1.0
+  fields:
+    - { name: id, type: string, required: true }
+    - { name: name, type: string, required: true }
+    - { name: role, type: string, required: true }
+    - { name: instructions, type: string, required: true }
+    - name: modelProfile
+      type: object
+      required: true
+      fields:
+        - { name: provider, type: string, required: true }
+        - { name: model, type: string, required: true }
+        - { name: temperature, type: float, required: false }

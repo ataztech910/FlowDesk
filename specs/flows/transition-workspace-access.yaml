@@ -1,0 +1,33 @@
+flow:
+  id: transition-workspace-access
+  description: Resolve editing data before a deliberate access transition.
+  inputs: &a1
+    - accessContext
+    - transitionDecision
+    - appliedFrame
+  outputs: &a5
+    - transitionOutcome
+  steps:
+    - id: resolve-unapplied-input
+      requires: *a1
+      provides: &a2
+        - step1Result
+      critical: true
+      onError: fail
+    - id: protect-or-discard-applied-frame
+      requires: *a2
+      provides: &a3
+        - step2Result
+      critical: true
+      onError: fail
+    - id: invalidate-access-epoch
+      requires: *a3
+      provides: &a4
+        - step3Result
+      critical: true
+      onError: fail
+    - id: clear-protected-context
+      requires: *a4
+      provides: *a5
+      critical: true
+      onError: fail

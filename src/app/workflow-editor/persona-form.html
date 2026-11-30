@@ -1,0 +1,92 @@
+<h3>{{ persona() ? 'Edit persona' : 'New persona' }}</h3>
+<p>Save to the local library. Provider availability is not checked; no model is called.</p>
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-label="Agent persona">
+  <fieldset [disabled]="busy()" [attr.aria-describedby]="saveError() ? 'persona-save-error' : null">
+    @if (saveError()) {
+      <p id="persona-save-error" role="alert">{{ saveError() }}</p>
+    }
+    @if (
+      errors()['name'] ||
+      errors()['role'] ||
+      errors()['instructions'] ||
+      errors()['provider'] ||
+      errors()['model'] ||
+      errors()['temperature']
+    ) {
+      <p role="alert">Correct the highlighted fields. Your input has been retained.</p>
+    }
+    <label for="persona-name">Name</label>
+    <input
+      id="persona-name"
+      #firstInput
+      formControlName="name"
+      required
+      [attr.aria-invalid]="!!errors()['name']"
+      [attr.aria-describedby]="errors()['name'] ? 'name-error' : null"
+    />
+    @if (errors()['name']) {
+      <p id="name-error" class="error">{{ errors()['name'] }}</p>
+    }
+    <label for="persona-role">Role</label>
+    <input
+      id="persona-role"
+      formControlName="role"
+      required
+      [attr.aria-invalid]="!!errors()['role']"
+      [attr.aria-describedby]="errors()['role'] ? 'role-error' : null"
+    />
+    @if (errors()['role']) {
+      <p id="role-error" class="error">{{ errors()['role'] }}</p>
+    }
+    <label for="persona-instructions">Instructions</label>
+    <textarea
+      id="persona-instructions"
+      formControlName="instructions"
+      rows="4"
+      required
+      [attr.aria-invalid]="!!errors()['instructions']"
+      [attr.aria-describedby]="errors()['instructions'] ? 'instructions-error' : null"
+    ></textarea>
+    @if (errors()['instructions']) {
+      <p id="instructions-error" class="error">{{ errors()['instructions'] }}</p>
+    }
+    <label for="persona-provider">Provider</label>
+    <input
+      id="persona-provider"
+      formControlName="provider"
+      required
+      [attr.aria-invalid]="!!errors()['provider']"
+      [attr.aria-describedby]="errors()['provider'] ? 'provider-error' : null"
+    />
+    @if (errors()['provider']) {
+      <p id="provider-error" class="error">{{ errors()['provider'] }}</p>
+    }
+    <label for="persona-model">Model</label>
+    <input
+      id="persona-model"
+      formControlName="model"
+      required
+      [attr.aria-invalid]="!!errors()['model']"
+      [attr.aria-describedby]="errors()['model'] ? 'model-error' : null"
+    />
+    @if (errors()['model']) {
+      <p id="model-error" class="error">{{ errors()['model'] }}</p>
+    }
+    <label for="persona-temperature">Temperature (optional)</label>
+    <input
+      id="persona-temperature"
+      formControlName="temperature"
+      inputmode="decimal"
+      [attr.aria-invalid]="!!errors()['temperature']"
+      aria-describedby="temperature-help temperature-error"
+    />
+    <p id="temperature-help">
+      Leave blank to omit it. Supported values depend on the selected model.
+    </p>
+    <p id="temperature-error" class="error">{{ errors()['temperature'] ?? '' }}</p>
+    <div class="actions">
+      <button type="submit">{{ busy() ? 'Saving Persona...' : 'Save Persona' }}</button>
+      <button type="button" (click)="cancelled.emit()">Cancel</button>
+    </div>
+  </fieldset>
+</form>

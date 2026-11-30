@@ -1,0 +1,39 @@
+{
+  "profile": "flowdesk-angular-delivery-v1",
+  "publicationScope": "angular-pwa-with-external-api",
+  "buildDirectory": "dist/flowdesk/browser",
+  "configurationFiles": ["firebase.json", ".ai/contracts/ch18-angular-delivery.md"],
+  "cloudRunTarget": {
+    "serviceId": "flowdesk-api",
+    "region": "europe-west1",
+    "pinTag": true,
+    "state": "proposed-not-provisioned"
+  },
+  "prerequisites": [
+    {
+      "id": "firebase-project-and-site",
+      "state": "unverified"
+    },
+    {
+      "id": "cloud-run-ingress",
+      "state": "unverified"
+    },
+    {
+      "id": "api-routing-and-access",
+      "state": "unverified"
+    },
+    {
+      "id": "durable-data-and-concurrency",
+      "state": "unverified"
+    },
+    {
+      "id": "claude-runtime-and-authentication",
+      "state": "unverified"
+    },
+    {
+      "id": "restart-and-termination",
+      "state": "unverified"
+    }
+  ],
+  "publicationStatus": "not-published"
+}

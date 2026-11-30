@@ -1,0 +1,582 @@
+@if (access.active()) {
+  <main class="workspace">
+    <header class="workspace-header">
+      <div>
+        <p class="eyebrow">FlowDesk / Studio</p>
+        <h1>Workflow editor</h1>
+      </div>
+      <a routerLink="/tasks">Task example <span aria-hidden="true">&rarr;</span></a>
+    </header>
+
+    <app-desktop-update-banner (reloadRequested)="reloadForUpdate()" />
+    <section class="access-panel" aria-label="Workspace access">
+      <p>Verified {{ access.context()?.principalId }} / {{ access.context()?.workspaceId }}</p>
+      @if (!access.canWrite()) {
+        <p role="status">
+          Reader access: inspect records and edit a local draft. Saving and running require operator
+          access.
+        </p>
+      }
+      <button type="button" [disabled]="!!busy()" (click)="lockWorkspace()">Lock workspace</button>
+    </section>
+    <section class="desktop-copy-panel" aria-labelledby="desktop-copy-heading">
+      <h2 id="desktop-copy-heading">Desktop local copy</h2>
+      <p>
+        Enable a separate copy that anyone using this browser profile can open without a credential.
+        Only applied edits are retained.
+      </p>
+      <button
+        type="button"
+        [disabled]="!access.canWrite() || blocked() || formOpen() || !hasDraft()"
+        (click)="makeAvailableLocally()"
+      >
+        Make available locally
+      </button>
+      @if (state.desktopNotice()) {
+        <p [attr.role]="state.desktopError() ? 'alert' : 'status'">{{ state.desktopNotice() }}</p>
+      }
+    </section>
+    <p class="session-notice">
+      Saved records survive reload. Restore a local draft deliberately to recover applied unsaved
+      edits. The backend executes its configured runtime. Recorded results identify the executor
+      actually used. Keep a run ID to retrieve its recorded result later.
+    </p>
+    <p role="status" aria-live="polite">{{ busy() ? busy() + '...' : notice() }}</p>
+    @if (serviceError() && !personaError()) {
+      <div role="alert" [attr.data-feedback-category]="state.serviceFeedback()?.category">
+        @if (state.serviceFeedback(); as feedback) {
+          <strong>{{ feedback.title }}</strong>
+        }
+        <p>{{ serviceError() }}</p>
+        @if (state.serviceFeedback(); as feedback) {
+          <p>{{ feedback.hint }}</p>
+        }
+      </div>
+    }
+    @if (!ready() && !busy()) {
+      <button type="button" (click)="loadLibrary()">Retry loading</button>
+    }
+
+    @if (state.hasRecoveryOffer() || state.recoveryError() || state.recoveryProtected()) {
+      <section class="recovery-panel" aria-labelledby="recovery-heading">
+        <h2 id="recovery-heading">Local draft recovery</h2>
+        <p>
+          Only applied workflow edits and selection are protected. Unapplied form input and editing
+          history are not recovered.
+        </p>
+        @if (state.recoveryOffer()?.kind === 'legacy') {
+          <p>Legacy recovery has no verified owner. Only applied edits can be claimed.</p>
+          <button type="button" (click)="claimLegacyRecovery()">Claim legacy draft</button>
+          <button type="button" (click)="discardRecovery()">Discard legacy draft</button>
+        } @else if (state.offeredRecord(); as record) {
+          <p>Recover {{ record.frame.draft.name }} / {{ record.frame.draft.id }}</p>
+          <p>Captured: {{ record.capturedAt }}</p>
+          <p>Recorded workspace: {{ record.workspaceId }} / Grant: {{ record.principalId }}</p>
+          <div class="node-tools">
+            <button type="button" [disabled]="!!busy()" (click)="restoreRecovery()">
+              Restore local draft
+            </button>
+            <button type="button" [disabled]="!!busy()" (click)="discardRecovery()">
+              Discard local draft
+            </button>
+          </div>
+        } @else if (state.hasRecoveryOffer()) {
+          <button type="button" [disabled]="!!busy()" (click)="discardRecovery()">
+            Discard invalid local record
+          </button>
+        } @else if (state.recoveryProtected()) {
+          <p role="status">Applied edits protected locally. This is not a confirmed server save.</p>
+        }
+        @if (state.recoveryError()) {
+          <p role="alert">{{ state.recoveryError() }}</p>
+          <button type="button" [disabled]="!!busy()" (click)="state.retryRecovery()">
+            Retry local recovery
+          </button>
+        }
+      </section>
+    }
+    <div class="editor-layout">
+      <section class="panel library" aria-labelledby="library-heading">
+        <p class="eyebrow">01 / Library</p>
+        <h2 id="library-heading">Your workspace</h2>
+        <h3>Workflows</h3>
+        <button type="button" [disabled]="blocked() || formOpen()" (click)="createWorkflow()">
+          Create Workflow
+        </button>
+        <button
+          type="button"
+          [disabled]="blocked() || dirty() || nodeEdits() || nameEdits() || formOpen()"
+          (click)="loadLibrary()"
+        >
+          Reload Library
+        </button>
+        @if (ready()) {
+          @for (workflow of workflows(); track workflow.draft.id) {
+            <p>
+              <button
+                type="button"
+                [attr.data-workflow-id]="workflow.draft.id"
+                [disabled]="blocked() || formOpen()"
+                (click)="openWorkflow(workflow)"
+              >
+                {{ workflow.draft.name }}
+              </button>
+              <small class="record-id">Revision: {{ workflow.revision }}</small>
+            </p>
+          } @empty {
+            <p>No saved workflows yet.</p>
+          }
+        }
+        <div class="upcoming">
+          <h3 id="personas-heading" #personasHeading tabindex="-1">Agent personas</h3>
+          <button
+            type="button"
+            (click)="openPersona()"
+            [disabled]="!access.canWrite() || blocked() || formOpen()"
+          >
+            New Persona
+          </button>
+          @for (persona of personas(); track persona.id) {
+            <p>
+              <button
+                type="button"
+                [attr.data-persona-id]="persona.id"
+                (click)="openPersona(persona)"
+                [disabled]="!access.canWrite() || blocked() || formOpen()"
+              >
+                {{ persona.name }}
+              </button>
+            </p>
+          } @empty {
+            @if (ready()) {
+              <p>No saved personas yet.</p>
+            }
+          }
+        </div>
+      </section>
+
+      <section class="panel canvas" aria-labelledby="canvas-heading">
+        <div class="canvas-header">
+          <p class="eyebrow">02 / Graph</p>
+          <h2 id="canvas-heading" #canvasHeading tabindex="-1">
+            {{ hasDraft() ? draft().name : 'No workflow selected' }}
+          </h2>
+        </div>
+        @if (hasDraft()) {
+          <label for="workflow-name">Workflow name</label>
+          <input
+            id="workflow-name"
+            #workflowName
+            [formControl]="nameControl"
+            (blur)="commitName()"
+            (keydown.enter)="commitName(); $event.preventDefault()"
+            (keydown.escape)="discardName(); $event.preventDefault()"
+          />
+          <p role="status">
+            {{ dirty() ? 'Unsaved workflow changes.' : 'Saved workflow.' }}
+            {{ nodeEdits() ? 'Apply node settings before saving or running.' : '' }}
+            {{
+              nameEdits()
+                ? 'Accept the workflow name with Enter or leave the field before saving or running.'
+                : ''
+            }}
+          </p>
+          @if (saved(); as envelope) {
+            <p class="record-id">
+              Saved ID: {{ envelope.draft.id }} / Revision: {{ envelope.revision }}
+            </p>
+          }
+          <button
+            type="button"
+            [disabled]="
+              !access.canWrite() ||
+              blocked() ||
+              formOpen() ||
+              nodeEdits() ||
+              nameEdits() ||
+              !draft().name.trim()
+            "
+            (click)="saveWorkflow()"
+          >
+            Save Workflow
+          </button>
+          <div class="node-tools" role="group" aria-label="Editing history">
+            <button
+              type="button"
+              [disabled]="blocked() || formOpen() || !state.canUndo()"
+              (click)="moveHistory('undo')"
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              [disabled]="blocked() || formOpen() || !state.canRedo()"
+              (click)="moveHistory('redo')"
+            >
+              Redo
+            </button>
+          </div>
+          <div class="node-tools" role="group" aria-label="Add workflow blocks">
+            @for (kind of kinds; track kind) {
+              <button
+                type="button"
+                [disabled]="blocked() || formOpen() || nodeEdits() || nameEdits()"
+                (click)="addNode(kind)"
+              >
+                Add {{ kind }}
+              </button>
+            }
+          </div>
+        }
+        @if (draft().nodes.length) {
+          <app-workflow-canvas
+            [draft]="draft()"
+            [selectedId]="selectedId()"
+            [blocked]="blocked() || formOpen()"
+            (selected)="selectNode($event)"
+          />
+        } @else {
+          <div class="canvas-message">
+            <span class="canvas-mark" aria-hidden="true">+</span>
+            @if (hasDraft()) {
+              <h3>A blank starting point</h3>
+              <p>Your draft has no nodes. Add a block to begin.</p>
+            } @else {
+              <h3>Start with an empty canvas</h3>
+              <p>Choose Create Workflow in the library to begin a session draft.</p>
+            }
+          </div>
+        }
+        <p class="canvas-footer">Desktop workspace / Editable draft</p>
+      </section>
+
+      <section class="panel configuration" aria-labelledby="configuration-heading">
+        <p class="eyebrow">03 / Configuration</p>
+        <h2 id="configuration-heading">{{ formOpen() ? 'Persona settings' : 'Node settings' }}</h2>
+        @if (formOpen()) {
+          <app-persona-form
+            [persona]="editingPersona()"
+            [busy]="!!busy()"
+            [saveError]="personaError()"
+            (applied)="applyPersona($event)"
+            (cancelled)="cancelPersona()"
+          />
+        } @else {
+          @if (selectedNode(); as node) {
+            <form
+              [formGroup]="nodeForm"
+              (ngSubmit)="configureNode()"
+              aria-label="Node configuration"
+            >
+              <fieldset [disabled]="blocked()">
+                <label for="node-label">Node label</label>
+                <input id="node-label" formControlName="label" />
+                @if (node.kind === 'agent') {
+                  <label for="node-operation">Agent function</label>
+                  <select id="node-operation" formControlName="operation">
+                    <option value="plan">Plan: idea to plan</option>
+                    <option value="review">Review: plan to review</option>
+                  </select>
+                  <label for="node-persona">Agent persona</label>
+                  <select id="node-persona" formControlName="personaId">
+                    <option value="">Choose persona</option>
+                    @for (persona of personas(); track persona.id) {
+                      <option [value]="persona.id">{{ persona.name }}</option>
+                    }
+                  </select>
+                }
+                @if (node.kind === 'condition') {
+                  <p>
+                    Routes review.approved to approved or revision. Forwards the review unchanged.
+                  </p>
+                }
+                <p>
+                  Apply settings before saving or running. Changing selection asks before discarding
+                  edits.
+                </p>
+                <div class="node-tools">
+                  <button type="submit">Apply Node Settings</button>
+                  <button type="button" (click)="removeNode()">Remove Node</button>
+                </div>
+              </fieldset>
+            </form>
+          } @else {
+            <p>No node selected.</p>
+            <p>Select a graph block to configure it.</p>
+          }
+          @if (hasDraft()) {
+            <form [formGroup]="connectionForm" (ngSubmit)="connect()" aria-label="Connect nodes">
+              <fieldset [disabled]="blocked()">
+                <h3>Connections</h3>
+                <label for="source-port">Source output</label>
+                <select id="source-port" #sourcePort formControlName="source">
+                  <option value="">Choose output</option>
+                  @for (port of sources(); track port.value) {
+                    <option [value]="port.value">{{ port.label }}</option>
+                  }
+                </select>
+                <label for="target-port">Target input</label>
+                <select id="target-port" formControlName="target">
+                  <option value="">Choose input</option>
+                  @for (port of targets(); track port.value) {
+                    <option [value]="port.value">{{ port.label }}</option>
+                  }
+                </select>
+                <button type="submit">Connect Ports</button>
+              </fieldset>
+            </form>
+            <ul class="connection-list" aria-label="Current connections">
+              @for (edge of draft().connections; track edge.id) {
+                <li [attr.data-connection-id]="edge.id">
+                  {{ nodeLabel(edge.sourceNodeId) }} / {{ edge.sourcePort }} &rarr;
+                  {{ nodeLabel(edge.targetNodeId) }} / {{ edge.targetPort }}
+                  <button
+                    type="button"
+                    [disabled]="blocked()"
+                    [attr.aria-label]="
+                      'Remove connection from ' +
+                      nodeLabel(edge.sourceNodeId) +
+                      ' ' +
+                      edge.sourcePort +
+                      ' to ' +
+                      nodeLabel(edge.targetNodeId) +
+                      ' ' +
+                      edge.targetPort
+                    "
+                    (click)="removeConnection(edge.id) ? sourcePort.focus() : null"
+                  >
+                    Remove
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (graphError() && !formOpen()) {
+          <p role="alert">{{ graphError() }}</p>
+        }
+        @if (hasDraft()) {
+          <h3>Draft checks</h3>
+          <ul aria-label="Draft findings">
+            @for (problem of draftProblems(); track problem) {
+              <li>{{ problem }}</li>
+            }
+          </ul>
+          @if (!draftProblems().length) {
+            <p role="status">Draft checks passed. This does not prove executability.</p>
+          }
+        }
+      </section>
+
+      <section class="panel inspector" aria-labelledby="inspector-heading">
+        <div>
+          <p class="eyebrow">04 / Run inspector</p>
+          <h2 id="inspector-heading">
+            {{
+              demoVisible()
+                ? demo.title
+                : inspectorMode() === 'run'
+                  ? 'Recorded run'
+                  : 'No run to inspect'
+            }}
+          </h2>
+          <button type="button" [disabled]="!!busy()" (click)="state.viewDemo()">
+            View Demo Run
+          </button>
+          <label for="run-idea">Idea</label>
+          <textarea
+            id="run-idea"
+            #ideaInput
+            [value]="idea()"
+            [disabled]="blocked() || formOpen()"
+            (input)="state.updateIdea(ideaInput.value)"
+            rows="3"
+          ></textarea>
+          <p>
+            @if (demoVisible()) {
+              Fixed demo data. It does not execute your saved workflow or call an Agent.
+            } @else if (state.run()?.executor === 'educational-v1') {
+              Educational runs split semicolon-separated steps and apply a fixed checklist.
+            } @else if (state.run()?.executor === 'adk-kitana-claude-v1') {
+              Claude Agent results are validated against the plan and review contracts.
+            } @else {
+              The recorded run identifies its backend executor and validated node results.
+            }
+          </p>
+          <p>
+            Save and apply all edits, resolve draft findings, and enter an idea before running.
+            Personas use their saved settings at submission, not a revision pinned with the
+            workflow.
+          </p>
+          <button type="button" [disabled]="!canRun()" (click)="submitRun()">
+            Run Saved Workflow
+          </button>
+          @if (retry.uncertain()) {
+            <p role="status">
+              Submission is uncertain. Recovery reuses the original identity and input.
+            </p>
+            <button
+              type="button"
+              [disabled]="!!busy() || retry.postAttempts() >= 2"
+              (click)="recoverSubmission()"
+            >
+              Recover submission
+            </button>
+            @if (retry.postAttempts() >= 2) {
+              <p role="alert">
+                Submission recovery budget exhausted. A run may exist. No replacement was submitted.
+              </p>
+            }
+          }
+          <label for="run-id">Run ID</label>
+          <input
+            id="run-id"
+            #runIdInput
+            [value]="runId()"
+            [disabled]="!!busy()"
+            (input)="state.updateRunId(runIdInput.value)"
+          />
+          <button type="button" [disabled]="!!busy() || !runId().trim()" (click)="loadRun()">
+            Load Run
+          </button>
+        </div>
+        @if (demoVisible()) {
+          <div class="demo-content">
+            <p>{{ demo.notice }}</p>
+            <label for="demo-step">Demo node result</label>
+            <select
+              id="demo-step"
+              [value]="demoStepId()"
+              (change)="state.selectDemoStep(demoSelect.value)"
+              #demoSelect
+            >
+              @for (step of demo.steps; track step.id) {
+                <option [value]="step.id">{{ step.label }} / {{ step.status }}</option>
+              }
+            </select>
+            <h3>{{ demoStep().label }}: {{ demoStep().status }}</h3>
+            <h4>Input</h4>
+            <pre>{{ demoStep().input || '(workflow entry)' }}</pre>
+            <h4>Output</h4>
+            <pre>{{ demoStep().output }}</pre>
+          </div>
+        } @else if (inspectorMode() === 'run') {
+          <div class="demo-content">
+            @if (receipt(); as received) {
+              <p role="status" class="record-id">
+                Receipt: {{ received.runId }} / {{ received.executor }} / {{ received.status }}
+              </p>
+            }
+            @if (run(); as recorded) {
+              <p class="record-id">
+                Run: {{ recorded.id }} / Executor: {{ recorded.executor }} / Status:
+                {{ recorded.status }}
+              </p>
+              <p class="record-id">
+                Snapshot: {{ recorded.snapshot.workflow.draft.name }} /
+                {{ recorded.snapshot.workflow.draft.id }} / Revision:
+                {{ recorded.snapshot.workflow.revision }}
+              </p>
+              @if (recorded.runtime; as runtime) {
+                <p class="record-id">
+                  Provider: {{ runtime.provider }} / Requested model: {{ runtime.requestedModel }} /
+                  ADK: {{ runtime.adkVersion }} / Kitana: {{ runtime.kitanaAdkVersion }}
+                </p>
+              }
+              @if (state.snapshotDiffers()) {
+                <p class="snapshot-context">
+                  These recorded results belong to their saved snapshot. The current editor has a
+                  different definition or unconfirmed edits.
+                </p>
+                @if (hasDraft()) {
+                  <p>
+                    Current draft: {{ draft().name }}. Selected editor node:
+                    {{ selectedNode()?.label ?? 'none' }}.
+                  </p>
+                }
+              }
+              @if (recorded.error) {
+                <div role="alert" data-recorded-failure>
+                  <strong>Recorded execution failure</strong>
+                  @if (
+                    recorded.error.code === 'provider-failure' &&
+                    recorded.executor === 'educational-v1'
+                  ) {
+                    <p data-controlled-provider>
+                      Controlled provider failure demonstration. No live provider call is
+                      established.
+                    </p>
+                  }
+                  <p>{{ recorded.error.code }}: {{ recorded.error.message }}</p>
+                  <p>
+                    This is a stored outcome. Retrieving it again does not execute the workflow
+                    again.
+                  </p>
+                </div>
+              }
+              <label for="run-step">Recorded node result</label>
+              <select
+                id="run-step"
+                #runSelect
+                [value]="runStepId()"
+                [disabled]="!!busy()"
+                (change)="state.selectRunStep(runSelect.value)"
+              >
+                @for (result of recorded.nodeResults; track result.nodeId) {
+                  <option [value]="result.nodeId">
+                    {{ runNodeLabel(result.nodeId) }} / {{ result.status }}
+                  </option>
+                }
+              </select>
+              @if (runStep(); as step) {
+                <h3>{{ runNodeLabel(step.nodeId) }}: {{ step.status }}</h3>
+                @if (step.reason) {
+                  <p>Skipped: {{ step.reason }}</p>
+                }
+                @if (step.error) {
+                  <p role="alert">{{ step.error.code }}: {{ step.error.message }}</p>
+                }
+                @if (step.selectedOutput) {
+                  <p>Selected output: {{ step.selectedOutput }}</p>
+                }
+                @if (step.reportedModels?.length) {
+                  <p>Reported models: {{ step.reportedModels?.join(', ') }}</p>
+                }
+                @if (step.input) {
+                  <h4>Input</h4>
+                  <pre>{{ step.input | json }}</pre>
+                }
+                @if (step.output) {
+                  <h4>Output</h4>
+                  <pre>{{ step.output | json }}</pre>
+                }
+              }
+            }
+            @if (!busy() && runId() && (serviceError() || run()?.status === 'running')) {
+              <button
+                type="button"
+                [disabled]="retry.getAttempts() >= 3"
+                (click)="loadRun(receipt()?.runId ?? runId(), true)"
+              >
+                Retry result
+              </button>
+              @if (retry.getAttempts() >= 3) {
+                <p role="status">
+                  Result retry budget exhausted. Load Run starts a deliberate new inspection.
+                </p>
+              }
+            }
+          </div>
+        } @else {
+          <p>No recorded result selected. View Demo Run opens a fixed example, not your draft.</p>
+        }
+      </section>
+    </div>
+  </main>
+} @else {
+  <main>
+    <h1>Workspace access suspended</h1>
+    <p>Protected data is hidden. Verify the same grant to recover accepted edits.</p>
+    <a routerLink="/workspace-access">Verify access</a>
+  </main>
+}

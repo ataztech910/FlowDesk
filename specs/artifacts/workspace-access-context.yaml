@@ -1,0 +1,20 @@
+artifact:
+  id: workspace-access-context
+  description: Non-secret server-verified identity and workspace capabilities.
+  version: 1.0.0
+  fields:
+    - name: workspaceId
+      type: string
+      required: true
+    - name: principalId
+      type: enum
+      required: true
+      values:
+        - local-reader
+        - local-operator
+    - name: canWrite
+      type: boolean
+      required: true
+    - name: canRun
+      type: boolean
+      required: true

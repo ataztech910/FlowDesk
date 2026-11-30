@@ -1,0 +1,31 @@
+flow:
+  id: execute-adk-workflow
+  description: Execute the admitted product-plan graph with one validated Claude result per Agent
+    and translate accepted outputs or bounded failures into the registered run identity.
+  inputs:
+    - registeredRun
+  outputs:
+    - terminalRun
+  steps:
+    - id: validate-runtime-capture
+      requires:
+        - registeredRun
+      provides:
+        - acceptedCapture
+      critical: true
+      onError: fail
+    - id: collect-bounded-node-outcomes
+      requires:
+        - acceptedCapture
+      provides:
+        - nodeOutcomes
+      critical: true
+      onError: fail
+    - id: translate-terminal-run
+      requires:
+        - acceptedCapture
+        - nodeOutcomes
+      provides:
+        - terminalRun
+      critical: true
+      onError: fail

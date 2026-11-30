@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "FlowDesk",
+  "short_name": "FlowDesk",
+  "description": "Desktop workspace for agent workflows.",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/workspace-access",
+  "theme_color": "#145c49",
+  "background_color": "#f6f4ed",
+  "icons": [
+    {
+      "src": "icons/flowdesk-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/flowdesk-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

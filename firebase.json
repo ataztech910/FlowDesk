@@ -1,0 +1,39 @@
+{
+  "hosting": {
+    "public": "dist/flowdesk/browser",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "/api",
+        "run": {
+          "serviceId": "flowdesk-api",
+          "region": "europe-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "/api/**",
+        "run": {
+          "serviceId": "flowdesk-api",
+          "region": "europe-west1",
+          "pinTag": true
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          }
+        ]
+      }
+    ]
+  }
+}

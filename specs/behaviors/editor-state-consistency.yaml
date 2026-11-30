@@ -1,0 +1,210 @@
+behavior:
+  id: editor-state-consistency
+  description: Consistent applied edits, local recovery, and contextual service outcomes.
+  version: 0.1.0
+  covers:
+    - { kind: interface, ref: workflow-editor }
+    - { kind: artifact, ref: workflow-editing-frame }
+    - { kind: artifact, ref: workflow-draft-recovery }
+    - { kind: artifact, ref: editor-request-context }
+    - { kind: flow, ref: apply-workflow-edit }
+    - { kind: flow, ref: move-workflow-history }
+    - { kind: flow, ref: restore-workflow-draft }
+    - { kind: flow, ref: accept-editor-service-result }
+    - { kind: flow, ref: save-workflow-definition }
+    - { kind: flow, ref: submit-workflow-run }
+    - { kind: flow, ref: get-workflow-run }
+  scenarios:
+    - id: delete-selected-node
+      title: Node deletion updates the graph and inspector together.
+      given:
+        - { type: state, value: Reviewer is selected and has incoming and outgoing connections. }
+        - { type: state, value: No unapplied input or service operation is pending. }
+      when: The user removes Reviewer.
+      then:
+        - { type: expectation, value: Reviewer and all its attached connections disappear. }
+        - { type: expectation, value: Selection is empty and Reviewer settings are no longer displayed. }
+    - id: undo-node-deletion
+      title: Undo restores a deleted node and its connections.
+      given:
+        - { type: state, value: The selected Reviewer was deleted as the latest applied edit. }
+        - { type: state, value: No unapplied form input or service request is pending. }
+      when: The user chooses Undo.
+      then:
+        - { type: expectation, value: Reviewer and its connections return with their original identities. }
+        - { type: expectation, value: Reviewer is selected and its applied settings appear in the inspector. }
+    - id: redo-node-deletion
+      title: Redo reapplies a reverted graph edit.
+      given:
+        - { type: state, value: Reviewer deletion was undone and no new edit was accepted. }
+      when: The user chooses Redo.
+      then:
+        - { type: expectation, value: Reviewer and its attached connections are removed and selection clears. }
+    - id: redo-branch-cleared
+      title: A new applied edit abandons redo.
+      given:
+        - { type: state, value: An edit was undone and redo is available. }
+      when: The user applies a different valid node configuration.
+      then:
+        - { type: expectation, value: The new configuration appears and redo is unavailable. }
+    - id: no-op-preserves-history
+      title: Applying unchanged values does not create history.
+      given:
+        - { type: state, value: A selected node form matches its applied settings and redo is available. }
+      when: The user applies those unchanged settings.
+      then:
+        - { type: expectation, value: The graph stays unchanged and redo remains available. }
+    - id: bounded-history
+      title: Editing history retains its newest fifty changes.
+      given:
+        - { type: state, value: Fifty-one content-changing edits were accepted in one history session. }
+      when: The user undoes fifty changes.
+      then:
+        - { type: expectation, value: The first edit remains applied and further undo is unavailable. }
+    - id: undo-clears-dirty
+      title: Returning to the confirmed graph clears unsaved status.
+      given:
+        - { type: state, value: One applied rename differs from the confirmed saved workflow. }
+      when: The user undoes that rename.
+      then:
+        - { type: expectation, value: The original name returns and graph unsaved status clears. }
+        - { type: expectation, value: Redo remains available without changing the saved revision. }
+    - id: cancelled-input-discard
+      title: Cancelling discard preserves unapplied settings.
+      given:
+        - { type: state, value: Reviewer has unapplied node settings and another node is available. }
+      when: The user declines the discard decision while attempting to select another node.
+      then:
+        - { type: expectation, value: Reviewer stays selected and its entered values are retained. }
+        - { type: expectation, value: The applied graph and undo availability remain unchanged. }
+    - id: invalid-configuration
+      title: A rejected configuration preserves editing data.
+      given:
+        - { type: state, value: An Agent has connections that would become incompatible with its proposed operation. }
+      when: The user applies that operation.
+      then:
+        - { type: expectation, value: Findings explain the rejection and entered values remain. }
+        - { type: expectation, value: The applied graph and history are unchanged. }
+    - id: selection-outside-history
+      title: Selection alone is not a graph edit.
+      given:
+        - { type: state, value: A saved graph has no unapplied input and no undo history. }
+      when: The user selects Reviewer.
+      then:
+        - { type: expectation, value: Reviewer settings appear while undo stays unavailable and the graph remains clean. }
+    - id: name-input-boundary
+      title: A workflow rename enters history on acceptance.
+      given:
+        - { type: state, value: The workflow name field contains a new unapplied name. }
+      when: The user presses Enter in that field.
+      then:
+        - { type: expectation, value: The new name becomes applied as one reversible edit. }
+    - id: workflow-history-boundary
+      title: Opening another workflow starts a new editing history.
+      given:
+        - { type: state, value: The current graph has edits and another saved workflow exists. }
+      when: The user confirms discard while opening the other workflow.
+      then:
+        - { type: expectation, value: The other saved workflow appears with empty undo and redo history. }
+    - id: save-history-boundary
+      title: A confirmed save establishes a new baseline.
+      given:
+        - { type: state, value: An applied dirty graph has undo history and no unapplied input. }
+      when: Its save receives a matching valid confirmation.
+      then:
+        - { type: expectation, value: The confirmed graph and revision appear with clean status and empty history. }
+    - id: failed-save-retains-history
+      title: A failed save leaves the editing session usable.
+      given:
+        - { type: state, value: A dirty graph has a previous saved revision and undo history. }
+      when: Its save cannot be confirmed.
+      then:
+        - { type: expectation, value: Draft values and previous revision remain and undo is available. }
+        - { type: expectation, value: Save uncertainty is visible without asserting that no server write occurred. }
+    - id: recovery-offer
+      title: Reload offers local edits before replacing them.
+      given:
+        - { type: data, value: A supported valid local record contains an unfinished graph. }
+      when: The editor opens and loads its saved library.
+      then:
+        - { type: expectation, value: Restore and Discard are offered and the local record is not automatically overwritten. }
+        - { type: expectation, value: The UI explains that unapplied form input is excluded from recovery. }
+    - id: restore-local-draft
+      title: Restoration does not imply a confirmed server save.
+      given:
+        - { type: state, value: A valid recovery offer includes a selected Reviewer and remembered saved revision. }
+      when: The user chooses Restore.
+      then:
+        - { type: expectation, value: Applied graph identities and Reviewer selection return with empty history. }
+        - { type: expectation, value: The graph is marked unsaved and submission requires an explicit confirmed save. }
+    - id: recovery-missing-persona
+      title: Missing personas do not destroy a recoverable graph.
+      given:
+        - { type: data, value: A valid recovery record references a persona absent from the loaded library. }
+      when: The user restores the record.
+      then:
+        - { type: expectation, value: The graph remains editable and the unresolved persona finding prevents running. }
+    - id: malformed-recovery
+      title: Invalid recovery data is not treated as a graph.
+      given:
+        - { type: data, value: Local recovery data has an unsupported format or invalid graph identities. }
+      when: The editor reads the local record.
+      then:
+        - { type: expectation, value: A visible rejection and explicit removal choice appear without replacing the graph or server library. }
+    - id: recovery-write-error
+      title: Local storage failure preserves applied work.
+      given:
+        - { type: service, value: Local recovery writes are unavailable. }
+      when: The user accepts a valid graph edit.
+      then:
+        - { type: expectation, value: The edit remains applied and undoable. }
+        - { type: expectation, value: A message states that the latest edits are not protected locally and offers retry. }
+    - id: recovery-remove-error
+      title: A failed removal does not hide an obsolete local record.
+      given:
+        - { type: service, value: The graph save can succeed but local record removal is unavailable. }
+      when: The graph save is confirmed.
+      then:
+        - { type: expectation, value: Server save confirmation remains visible alongside a warning that the old recovery record could remain. }
+    - id: restored-revision-changed
+      title: A changed server revision requires a deliberate overwrite decision.
+      given:
+        - { type: state, value: A restored draft remembers a different revision from the loaded server workflow. }
+      when: The user declines overwrite while attempting Save.
+      then:
+        - { type: expectation, value: The recovered graph remains unchanged and no save is sent. }
+    - id: obsolete-completion
+      title: Obsolete service outcomes cannot update another context.
+      given:
+        - { type: state, value: A pending operation belongs to the active editing context. }
+      when: A success or error from a superseded request context arrives.
+      then:
+        - { type: expectation, value: The current draft and feedback remain unchanged and the active operation remains pending. }
+    - id: mismatched-save-confirmation
+      title: A matching callback still requires the expected saved content.
+      given:
+        - { type: state, value: The active request is saving the captured workflow draft. }
+      when: Its confirmation identifies that workflow but contains different declared content after transport normalization.
+      then:
+        - { type: expectation, value: An invalid response is reported and the draft baseline and history remain unchanged. }
+    - id: historical-snapshot
+      title: Recorded results remain independent of current editing.
+      given:
+        - { type: state, value: The editable graph has a renamed or removed Reviewer. }
+      when: The user retrieves an earlier run by its ID.
+      then:
+        - { type: expectation, value: Recorded Reviewer labels and payloads come from the run snapshot while the graph remains unchanged. }
+    - id: result-retry
+      title: Retrying retrieval does not submit another run.
+      given:
+        - { type: state, value: A known receipt is retained after result retrieval failed. }
+      when: The user chooses Retry result.
+      then:
+        - { type: expectation, value: Only the recorded run is retrieved and no new execution is submitted. }
+    - id: pending-guards
+      title: The state increment preserves serialized service operations.
+      given:
+        - { type: state, value: A save or run request is pending. }
+      when: The user inspects editing and submission controls.
+      then:
+        - { type: expectation, value: Conflicting edits history moves workflow replacement and duplicate submission are unavailable. }

@@ -1,0 +1,30 @@
+flow:
+  id: rehearse-angular-delivery
+  description: Inspect a declared frontend delivery profile and observe it with a loopback API
+    substitution without publishing.
+  inputs:
+    - deliveryRequest
+  outputs:
+    - deliveryObservation
+  steps:
+    - id: validate-declaration-and-capture-build
+      requires:
+        - deliveryRequest
+      provides:
+        - capturedDelivery
+      critical: true
+      onError: fail
+    - id: observe-bounded-local-routing-and-cache
+      requires:
+        - capturedDelivery
+      provides:
+        - deliveryFindings
+      critical: true
+      onError: fail
+    - id: record-local-evidence-and-unverified-prerequisites
+      requires:
+        - deliveryFindings
+      provides:
+        - deliveryObservation
+      critical: true
+      onError: fail

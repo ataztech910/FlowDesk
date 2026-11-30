@@ -1,0 +1,57 @@
+behavior:
+  id: angular-release-acceptance
+  description: Evidence-bound local qualification without publication or cloud access.
+  version: 1.0.0
+  covers:
+    - kind: flow
+      ref: qualify-angular-release
+    - kind: artifact
+      ref: angular-release-candidate
+    - kind: policy
+      ref: require-angular-release-evidence
+  scenarios:
+    - id: failed-implementation-blocks-release
+      title: All required implementation results participate in qualification.
+      given:
+        - type: state
+          value: A required result is failed, missing, skipped, duplicated or timed out.
+      when: The candidate is qualified despite an aggregate passed label.
+      then:
+        - type: expectation
+          value: Qualification records an explicit blocker and never publishes.
+    - id: changed-source-or-build
+      title: Accepted evidence names exact bytes.
+      given:
+        - type: state
+          value: Source, specifications, profile, lock, target or built resources differ from retained evidence.
+      when: The candidate is qualified.
+      then:
+        - type: expectation
+          value: The mismatch blocks eligibility; missing identities are omitted rather than fabricated.
+    - id: unready-target
+      title: Local success cannot supply target readiness.
+      given:
+        - type: state
+          value: Current local evidence matches but six cloud prerequisites remain unverified.
+      when: The actual project command qualifies the candidate.
+      then:
+        - type: expectation
+          value: A not-published blocked report is written and process exit is one, without cloud access.
+    - id: eligible-is-not-published
+      title: A pure controlled fixture can exercise the positive decision.
+      given:
+        - type: state
+          value: Explicit synthetic facts supply every identity, all verified prerequisites and no failure findings.
+      when: The pure decision function is evaluated in tests.
+      then:
+        - type: expectation
+          value: The fixture is eligible and not-published; the actual CLI provides no readiness override.
+    - id: evidence-and-report-failure
+      title: Invalid evidence and report failure cannot succeed.
+      given:
+        - type: state
+          value: Evidence is absent, malformed, stale or symbolic, or the report cannot be written.
+      when: The project command runs.
+      then:
+        - type: expectation
+          value: Exit is one and diagnostics expose stable codes without raw input values.

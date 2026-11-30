@@ -1,0 +1,23 @@
+artifact:
+  id: workflow-run-receipt
+  description: Terminal recorded receipt with an explicit supported executor identity.
+  version: 1.0.0
+  fields:
+    - name: runId
+      type: reference
+      required: true
+      references:
+        artifact: workflow-run
+        field: id
+    - name: executor
+      type: enum
+      required: true
+      values:
+        - educational-v1
+        - adk-kitana-claude-v1
+    - name: status
+      type: enum
+      required: true
+      values:
+        - completed
+        - failed

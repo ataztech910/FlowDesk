@@ -1,0 +1,10 @@
+policy:
+  id: require-angular-release-evidence
+  description: Require matching successful evidence and an explicit ready target before release eligibility.
+  version: 1.0.0
+  applies_to:
+    kind: operation
+    name: angular-release-qualification
+  action:
+    type: require-release-evidence
+    profile: flowdesk-release-v1

@@ -1,0 +1,10 @@
+policy:
+  id: protect-desktop-update-reload
+  description: Require a deliberate reload decision and confirmed protection of applied edits.
+  version: 1.0.0
+  applies_to:
+    kind: operation
+    name: desktop-update-reload
+  action:
+    type: protect-update-reload
+    profile: desktop-update-v1

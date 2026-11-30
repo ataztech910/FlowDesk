@@ -1,0 +1,98 @@
+behavior:
+  id: specification-validation-acceptance
+  description: Bounded project specification validation and safe command failure outcomes.
+  version: 1.0.0
+  covers:
+    - kind: flow
+      ref: validate-workspace-specifications
+    - kind: artifact
+      ref: specification-validation-report
+    - kind: policy
+      ref: require-specification-validation
+  scenarios:
+    - id: valid-project-snapshot
+      title: All declared rule checks accept the snapshot.
+      given:
+        - type: state
+          value: The snapshot satisfies the selected profile including inherited
+            declarations.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: The report passes under the named rule set, identifies inputs and
+            exclusions, and the command returns zero.
+    - id: malformed-document
+      title: Invalid YAML blocks acceptance.
+      given:
+        - type: state
+          value: A specification contains malformed YAML or a duplicate mapping key.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: A syntax diagnostic names the file; the report fails and the command
+            returns one without changing source.
+    - id: unknown-profile-value
+      title: Undeclared values fail closed.
+      given:
+        - type: state
+          value: A policy action or Workspace strategy has an unknown spelling.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: A profile diagnostic identifies the value; a declared inherited value
+            remains admissible.
+    - id: broken-trigger
+      title: A missing connection is rejected.
+      given:
+        - type: state
+          value: An Interface trigger names a missing Flow, action or action parameter, or
+            supplies incorrect Flow input names.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: Reference diagnostics identify the trigger and the report fails before
+            implementation stages.
+    - id: unreachable-flow
+      title: Invalid token graphs are rejected.
+      given:
+        - type: state
+          value: A Flow has an enabled dependency cycle, missing token source, duplicate
+            producer or unreachable output.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: The report identifies the dependency issue without inferring execution
+            order from document order.
+    - id: workspace-lifecycle
+      title: Current and planned outputs retain different obligations.
+      given:
+        - type: state
+          value: A current output is missing, or a distinct planned output has not yet
+            been created.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: Missing current output fails; missing planned output is reported as
+            planned and does not alone fail validation; path escape or duplicate
+            ownership always fails.
+    - id: artifact-and-coverage-reference
+      title: Structural references resolve.
+      given:
+        - type: state
+          value: An Artifact field or a Behavior coverage declaration refers to a missing
+            contract or declared field.
+      when: The developer validates the snapshot.
+      then:
+        - type: expectation
+          value: The report rejects the unresolved structural reference while retaining
+            scope exclusions for runtime behavior.
+    - id: validator-io-failure
+      title: Unavailable input cannot produce success.
+      given:
+        - type: state
+          value: A selected specification or required profile cannot be read.
+      when: The developer starts validation.
+      then:
+        - type: expectation
+          value: The command returns one and records an IO failure; inability to write the
+            report is visible on stderr and also returns one.

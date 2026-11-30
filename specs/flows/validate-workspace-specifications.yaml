@@ -1,0 +1,30 @@
+flow:
+  id: validate-workspace-specifications
+  description: Inspect a captured specification snapshot and produce a bounded report without changing
+    input files.
+  inputs:
+    - specificationSnapshot
+  outputs:
+    - validationReport
+  steps:
+    - id: parse-and-check-document-shapes
+      requires:
+        - specificationSnapshot
+      provides:
+        - parsedInventory
+      critical: true
+      onError: fail
+    - id: evaluate-declared-relationships-and-profiles
+      requires:
+        - parsedInventory
+      provides:
+        - validationFindings
+      critical: true
+      onError: fail
+    - id: record-scope-diagnostics-and-input-identity
+      requires:
+        - validationFindings
+      provides:
+        - validationReport
+      critical: true
+      onError: fail

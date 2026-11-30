@@ -1,0 +1,676 @@
+{
+  "initial": {
+    "id": "8c07815d-313e-4a64-ae4f-6358fb0a04fd",
+    "executor": "educational-v1",
+    "status": "running",
+    "snapshot": {
+      "workflow": {
+        "draft": {
+          "id": "product-plan",
+          "name": "Product plan",
+          "nodes": [
+            {
+              "id": "input",
+              "label": "Idea",
+              "kind": "input"
+            },
+            {
+              "id": "plan",
+              "label": "Planner",
+              "kind": "agent",
+              "operation": "plan",
+              "personaId": "planner"
+            },
+            {
+              "id": "review",
+              "label": "Reviewer",
+              "kind": "agent",
+              "operation": "review",
+              "personaId": "reviewer"
+            },
+            {
+              "id": "condition",
+              "label": "Approved?",
+              "kind": "condition"
+            },
+            {
+              "id": "approved",
+              "label": "Approved plan",
+              "kind": "output"
+            },
+            {
+              "id": "revision",
+              "label": "Needs revision",
+              "kind": "output"
+            }
+          ],
+          "connections": [
+            {
+              "id": "c1",
+              "sourceNodeId": "input",
+              "sourcePort": "idea",
+              "targetNodeId": "plan",
+              "targetPort": "idea"
+            },
+            {
+              "id": "c2",
+              "sourceNodeId": "plan",
+              "sourcePort": "plan",
+              "targetNodeId": "review",
+              "targetPort": "plan"
+            },
+            {
+              "id": "c3",
+              "sourceNodeId": "review",
+              "sourcePort": "review",
+              "targetNodeId": "condition",
+              "targetPort": "review"
+            },
+            {
+              "id": "c4",
+              "sourceNodeId": "condition",
+              "sourcePort": "approved",
+              "targetNodeId": "approved",
+              "targetPort": "review"
+            },
+            {
+              "id": "c5",
+              "sourceNodeId": "condition",
+              "sourcePort": "revision",
+              "targetNodeId": "revision",
+              "targetPort": "review"
+            }
+          ]
+        },
+        "revision": "fixture-revision"
+      },
+      "personas": [
+        {
+          "id": "planner",
+          "name": "Planner",
+          "role": "Plan",
+          "instructions": "Produce a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        },
+        {
+          "id": "reviewer",
+          "name": "Reviewer",
+          "role": "Review",
+          "instructions": "Review a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        }
+      ],
+      "idea": "Draft release notes; Review acceptance criteria"
+    },
+    "nodeResults": []
+  },
+  "approved": {
+    "id": "8c07815d-313e-4a64-ae4f-6358fb0a04fd",
+    "executor": "educational-v1",
+    "status": "completed",
+    "snapshot": {
+      "workflow": {
+        "draft": {
+          "id": "product-plan",
+          "name": "Product plan",
+          "nodes": [
+            {
+              "id": "input",
+              "label": "Idea",
+              "kind": "input"
+            },
+            {
+              "id": "plan",
+              "label": "Planner",
+              "kind": "agent",
+              "operation": "plan",
+              "personaId": "planner"
+            },
+            {
+              "id": "review",
+              "label": "Reviewer",
+              "kind": "agent",
+              "operation": "review",
+              "personaId": "reviewer"
+            },
+            {
+              "id": "condition",
+              "label": "Approved?",
+              "kind": "condition"
+            },
+            {
+              "id": "approved",
+              "label": "Approved plan",
+              "kind": "output"
+            },
+            {
+              "id": "revision",
+              "label": "Needs revision",
+              "kind": "output"
+            }
+          ],
+          "connections": [
+            {
+              "id": "c1",
+              "sourceNodeId": "input",
+              "sourcePort": "idea",
+              "targetNodeId": "plan",
+              "targetPort": "idea"
+            },
+            {
+              "id": "c2",
+              "sourceNodeId": "plan",
+              "sourcePort": "plan",
+              "targetNodeId": "review",
+              "targetPort": "plan"
+            },
+            {
+              "id": "c3",
+              "sourceNodeId": "review",
+              "sourcePort": "review",
+              "targetNodeId": "condition",
+              "targetPort": "review"
+            },
+            {
+              "id": "c4",
+              "sourceNodeId": "condition",
+              "sourcePort": "approved",
+              "targetNodeId": "approved",
+              "targetPort": "review"
+            },
+            {
+              "id": "c5",
+              "sourceNodeId": "condition",
+              "sourcePort": "revision",
+              "targetNodeId": "revision",
+              "targetPort": "review"
+            }
+          ]
+        },
+        "revision": "fixture-revision"
+      },
+      "personas": [
+        {
+          "id": "planner",
+          "name": "Planner",
+          "role": "Plan",
+          "instructions": "Produce a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        },
+        {
+          "id": "reviewer",
+          "name": "Reviewer",
+          "role": "Review",
+          "instructions": "Review a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        }
+      ],
+      "idea": "Draft release notes; Review acceptance criteria"
+    },
+    "nodeResults": [
+      {
+        "nodeId": "input",
+        "status": "completed",
+        "input": {
+          "idea": "Draft release notes; Review acceptance criteria"
+        },
+        "output": {
+          "idea": "Draft release notes; Review acceptance criteria"
+        }
+      },
+      {
+        "nodeId": "plan",
+        "status": "completed",
+        "input": {
+          "idea": "Draft release notes; Review acceptance criteria"
+        },
+        "output": {
+          "plan": {
+            "steps": ["Draft release notes", "Review acceptance criteria"]
+          }
+        }
+      },
+      {
+        "nodeId": "review",
+        "status": "completed",
+        "input": {
+          "plan": {
+            "steps": ["Draft release notes", "Review acceptance criteria"]
+          }
+        },
+        "output": {
+          "review": {
+            "approved": true,
+            "feedback": "Approved by educational checklist.",
+            "plan": {
+              "steps": ["Draft release notes", "Review acceptance criteria"]
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "condition",
+        "status": "completed",
+        "input": {
+          "review": {
+            "approved": true,
+            "feedback": "Approved by educational checklist.",
+            "plan": {
+              "steps": ["Draft release notes", "Review acceptance criteria"]
+            }
+          }
+        },
+        "output": {
+          "review": {
+            "approved": true,
+            "feedback": "Approved by educational checklist.",
+            "plan": {
+              "steps": ["Draft release notes", "Review acceptance criteria"]
+            }
+          }
+        },
+        "selectedOutput": "approved"
+      },
+      {
+        "nodeId": "approved",
+        "status": "completed",
+        "input": {
+          "review": {
+            "approved": true,
+            "feedback": "Approved by educational checklist.",
+            "plan": {
+              "steps": ["Draft release notes", "Review acceptance criteria"]
+            }
+          }
+        },
+        "output": {
+          "review": {
+            "approved": true,
+            "feedback": "Approved by educational checklist.",
+            "plan": {
+              "steps": ["Draft release notes", "Review acceptance criteria"]
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "revision",
+        "status": "skipped",
+        "reason": "branch-not-selected"
+      }
+    ]
+  },
+  "revision": {
+    "id": "8c07815d-313e-4a64-ae4f-6358fb0a04fd",
+    "executor": "educational-v1",
+    "status": "completed",
+    "snapshot": {
+      "workflow": {
+        "draft": {
+          "id": "product-plan",
+          "name": "Product plan",
+          "nodes": [
+            {
+              "id": "input",
+              "label": "Idea",
+              "kind": "input"
+            },
+            {
+              "id": "plan",
+              "label": "Planner",
+              "kind": "agent",
+              "operation": "plan",
+              "personaId": "planner"
+            },
+            {
+              "id": "review",
+              "label": "Reviewer",
+              "kind": "agent",
+              "operation": "review",
+              "personaId": "reviewer"
+            },
+            {
+              "id": "condition",
+              "label": "Approved?",
+              "kind": "condition"
+            },
+            {
+              "id": "approved",
+              "label": "Approved plan",
+              "kind": "output"
+            },
+            {
+              "id": "revision",
+              "label": "Needs revision",
+              "kind": "output"
+            }
+          ],
+          "connections": [
+            {
+              "id": "c1",
+              "sourceNodeId": "input",
+              "sourcePort": "idea",
+              "targetNodeId": "plan",
+              "targetPort": "idea"
+            },
+            {
+              "id": "c2",
+              "sourceNodeId": "plan",
+              "sourcePort": "plan",
+              "targetNodeId": "review",
+              "targetPort": "plan"
+            },
+            {
+              "id": "c3",
+              "sourceNodeId": "review",
+              "sourcePort": "review",
+              "targetNodeId": "condition",
+              "targetPort": "review"
+            },
+            {
+              "id": "c4",
+              "sourceNodeId": "condition",
+              "sourcePort": "approved",
+              "targetNodeId": "approved",
+              "targetPort": "review"
+            },
+            {
+              "id": "c5",
+              "sourceNodeId": "condition",
+              "sourcePort": "revision",
+              "targetNodeId": "revision",
+              "targetPort": "review"
+            }
+          ]
+        },
+        "revision": "fixture-revision"
+      },
+      "personas": [
+        {
+          "id": "planner",
+          "name": "Planner",
+          "role": "Plan",
+          "instructions": "Produce a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        },
+        {
+          "id": "reviewer",
+          "name": "Reviewer",
+          "role": "Review",
+          "instructions": "Review a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        }
+      ],
+      "idea": "Draft release notes"
+    },
+    "nodeResults": [
+      {
+        "nodeId": "input",
+        "status": "completed",
+        "input": {
+          "idea": "Draft release notes"
+        },
+        "output": {
+          "idea": "Draft release notes"
+        }
+      },
+      {
+        "nodeId": "plan",
+        "status": "completed",
+        "input": {
+          "idea": "Draft release notes"
+        },
+        "output": {
+          "plan": {
+            "steps": ["Draft release notes"]
+          }
+        }
+      },
+      {
+        "nodeId": "review",
+        "status": "completed",
+        "input": {
+          "plan": {
+            "steps": ["Draft release notes"]
+          }
+        },
+        "output": {
+          "review": {
+            "approved": false,
+            "feedback": "Add at least two steps of ten characters each.",
+            "plan": {
+              "steps": ["Draft release notes"]
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "condition",
+        "status": "completed",
+        "input": {
+          "review": {
+            "approved": false,
+            "feedback": "Add at least two steps of ten characters each.",
+            "plan": {
+              "steps": ["Draft release notes"]
+            }
+          }
+        },
+        "output": {
+          "review": {
+            "approved": false,
+            "feedback": "Add at least two steps of ten characters each.",
+            "plan": {
+              "steps": ["Draft release notes"]
+            }
+          }
+        },
+        "selectedOutput": "revision"
+      },
+      {
+        "nodeId": "approved",
+        "status": "skipped",
+        "reason": "branch-not-selected"
+      },
+      {
+        "nodeId": "revision",
+        "status": "completed",
+        "input": {
+          "review": {
+            "approved": false,
+            "feedback": "Add at least two steps of ten characters each.",
+            "plan": {
+              "steps": ["Draft release notes"]
+            }
+          }
+        },
+        "output": {
+          "review": {
+            "approved": false,
+            "feedback": "Add at least two steps of ten characters each.",
+            "plan": {
+              "steps": ["Draft release notes"]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "failed": {
+    "id": "8c07815d-313e-4a64-ae4f-6358fb0a04fd",
+    "executor": "educational-v1",
+    "status": "failed",
+    "snapshot": {
+      "workflow": {
+        "draft": {
+          "id": "product-plan",
+          "name": "Product plan",
+          "nodes": [
+            {
+              "id": "input",
+              "label": "Idea",
+              "kind": "input"
+            },
+            {
+              "id": "plan",
+              "label": "Planner",
+              "kind": "agent",
+              "operation": "plan",
+              "personaId": "planner"
+            },
+            {
+              "id": "review",
+              "label": "Reviewer",
+              "kind": "agent",
+              "operation": "review",
+              "personaId": "reviewer"
+            },
+            {
+              "id": "condition",
+              "label": "Approved?",
+              "kind": "condition"
+            },
+            {
+              "id": "approved",
+              "label": "Approved plan",
+              "kind": "output"
+            },
+            {
+              "id": "revision",
+              "label": "Needs revision",
+              "kind": "output"
+            }
+          ],
+          "connections": [
+            {
+              "id": "c1",
+              "sourceNodeId": "input",
+              "sourcePort": "idea",
+              "targetNodeId": "plan",
+              "targetPort": "idea"
+            },
+            {
+              "id": "c2",
+              "sourceNodeId": "plan",
+              "sourcePort": "plan",
+              "targetNodeId": "review",
+              "targetPort": "plan"
+            },
+            {
+              "id": "c3",
+              "sourceNodeId": "review",
+              "sourcePort": "review",
+              "targetNodeId": "condition",
+              "targetPort": "review"
+            },
+            {
+              "id": "c4",
+              "sourceNodeId": "condition",
+              "sourcePort": "approved",
+              "targetNodeId": "approved",
+              "targetPort": "review"
+            },
+            {
+              "id": "c5",
+              "sourceNodeId": "condition",
+              "sourcePort": "revision",
+              "targetNodeId": "revision",
+              "targetPort": "review"
+            }
+          ]
+        },
+        "revision": "fixture-revision"
+      },
+      "personas": [
+        {
+          "id": "planner",
+          "name": "Planner",
+          "role": "Plan",
+          "instructions": "Produce a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        },
+        {
+          "id": "reviewer",
+          "name": "Reviewer",
+          "role": "Review",
+          "instructions": "Review a plan",
+          "modelProfile": {
+            "provider": "educational",
+            "model": "v1"
+          }
+        }
+      ],
+      "idea": "; ;"
+    },
+    "nodeResults": [
+      {
+        "nodeId": "input",
+        "status": "completed",
+        "input": {
+          "idea": "; ;"
+        },
+        "output": {
+          "idea": "; ;"
+        }
+      },
+      {
+        "nodeId": "plan",
+        "status": "failed",
+        "input": {
+          "idea": "; ;"
+        },
+        "error": {
+          "code": "execution-failed",
+          "message": "The educational node could not produce an output.",
+          "nodeId": "plan"
+        }
+      },
+      {
+        "nodeId": "review",
+        "status": "skipped",
+        "reason": "execution-stopped"
+      },
+      {
+        "nodeId": "condition",
+        "status": "skipped",
+        "reason": "execution-stopped"
+      },
+      {
+        "nodeId": "approved",
+        "status": "skipped",
+        "reason": "execution-stopped"
+      },
+      {
+        "nodeId": "revision",
+        "status": "skipped",
+        "reason": "execution-stopped"
+      }
+    ],
+    "error": {
+      "code": "execution-failed",
+      "message": "The educational node could not produce an output.",
+      "nodeId": "plan"
+    }
+  }
+}

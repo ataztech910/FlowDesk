@@ -1,0 +1,70 @@
+behavior:
+  id: workflow-shell
+  description: Desktop workflow shell with library loading and educational
+    execution. Verified workspace access and scoped recovery v2 apply; legacy
+    recovery requires explicit operator claim.
+  version: 3.0.0
+  covers:
+    - kind: interface
+      ref: workflow-editor
+    - kind: route
+      ref: /workflows
+  scenarios:
+    - id: empty-workspace
+      title: Opening the editor presents the empty workspace.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: no workflow is active
+      when: user opens /workflows and the library loads successfully
+      then:
+        - type: expectation
+          value: Library, graph, configuration, and run inspector regions are visible.
+        - type: expectation
+          value: Create Workflow is available and no stale node settings are shown
+        - type: expectation
+          value: persistent saved records and deliberate recovery of applied local edits
+            are explicit and educational execution makes no model calls
+    - id: create-session-draft
+      title: Creating a workflow opens a blank session draft.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: no workflow is active
+      when: user activates Create Workflow
+      then:
+        - type: expectation
+          value: a blank Untitled workflow is active and keyboard focus moves to its
+            canvas heading
+        - type: expectation
+          value: no nodes or execution results are fabricated
+    - id: reload-clears-draft
+      title: Reloading offers applied unsaved edits for deliberate local recovery.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: an unsaved session draft is active
+      when: user reloads the editor; the user verifies the same workspace and
+        principal before continuing
+      then:
+        - type: expectation
+          value: The saved library loads independently and a validated applied draft is
+            offered for Restore or Discard; unapplied form input is excluded.
+    - id: preserve-task-route
+      title: The earlier task example remains available.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: route
+          value: /workflows
+      when: user follows the Task example link
+      then:
+        - type: expectation
+          value: the existing task dashboard opens at /tasks

@@ -1,0 +1,82 @@
+behavior:
+  id: workflow-persistence
+  description: Confirmed persistence and validated retrieval of workflow library data.
+  version: 0.1.0
+  covers:
+    - { kind: flow, ref: save-agent-persona }
+    - { kind: flow, ref: save-workflow-definition }
+    - { kind: flow, ref: load-workflow-library }
+    - { kind: artifact, ref: saved-workflow }
+    - { kind: artifact, ref: workflow-library }
+    - { kind: artifact, ref: persistence-error }
+  scenarios:
+    - id: empty-library
+      title: A new repository has an empty library.
+      given:
+        - { type: state, value: no library has been stored }
+      when: the library is requested
+      then:
+        - { type: expectation, value: the result contains empty personas and workflows collections }
+    - id: persistent-identities
+      title: Saved definitions survive a backend restart.
+      given:
+        - { type: state, value: personas and a referencing workflow have been saved and the backend restarted }
+      when: the library is requested
+      then:
+        - { type: expectation, value: saved values and identifiers are retained and Agent persona references still resolve }
+    - id: replace-workflow
+      title: Saving the same workflow replaces its saved value.
+      given:
+        - { type: state, value: a workflow with a known revision is saved }
+      when: an edited draft with the same identifier is saved
+      then:
+        - { type: expectation, value: one definition remains for that identifier and its revision changes }
+    - id: save-incomplete-draft
+      title: Incomplete editing does not prevent persistence.
+      given:
+        - { type: data, value: a structurally valid draft has unconnected ports or an unassigned Agent persona }
+      when: the draft is saved
+      then:
+        - { type: expectation, value: the saved definition preserves the unfinished configuration without claiming execution readiness }
+    - id: invalid-persona
+      title: Persona requirements apply outside the form.
+      given:
+        - { type: data, value: a persona has blank required text or a nonfinite temperature }
+      when: persistence is requested
+      then:
+        - { type: expectation, value: the request is rejected and stored data is unchanged }
+    - id: failed-write
+      title: A failed write does not confirm a save.
+      given:
+        - { type: error, value: the repository cannot replace the stored library }
+      when: a definition is saved
+      then:
+        - { type: expectation, value: the operation reports failure without mutating its supplied draft or replacing the previous stored value }
+    - id: corrupt-library
+      title: Unreadable data is not an empty library.
+      given:
+        - { type: data, value: an existing repository document contains malformed or contract-invalid data }
+      when: the library is requested
+      then:
+        - { type: expectation, value: a failure is returned and existing data is neither overwritten nor replaced by an empty result }
+    - id: malformed-success-response
+      title: Transport success does not bypass response validation.
+      given:
+        - { type: data, value: a nominally successful response has an invalid library or saved-definition shape }
+      when: an Angular persistence operation receives the response
+      then:
+        - { type: expectation, value: the operation reports an invalid response rather than emitting a successful typed result }
+    - id: concurrent-saves
+      title: Saves of different records do not overwrite one another.
+      given:
+        - { type: state, value: two different definitions are being saved concurrently }
+      when: both saves complete successfully
+      then:
+        - { type: expectation, value: retrieving the library returns both definitions }
+    - id: unavailable-backend
+      title: An unreachable backend does not produce an empty library.
+      given:
+        - { type: service, value: the persistence backend is unreachable }
+      when: the library is requested
+      then:
+        - { type: expectation, value: the operation reports a transport failure without fabricating data or retrying automatically }

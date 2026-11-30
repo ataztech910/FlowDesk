@@ -30,6 +30,7 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
+/.flowdesk-data/
 /.angular/cache
 .sass-cache/
 /connect.lock
@@ -42,3 +43,16 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Browser verification artifacts
+/test-results/
+/playwright-report/
+
+# Verification command logs and summary
+/ci-artifacts/
+
+# Project specification-check reports
+/validation-artifacts/
+
+# Qualification reports (no publication)
+/release-artifacts/

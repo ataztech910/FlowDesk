@@ -1,0 +1,196 @@
+behavior:
+  id: service-backed-editor
+  description: Confirmed saves and explicitly identified run results in the
+    editor. Verified workspace access and scoped recovery v2 apply; legacy
+    recovery requires explicit operator claim.
+  version: 2.0.0
+  covers:
+    - kind: interface
+      ref: workflow-editor
+    - kind: flow
+      ref: save-agent-persona
+    - kind: flow
+      ref: load-workflow-library
+    - kind: flow
+      ref: save-workflow-definition
+    - kind: flow
+      ref: submit-workflow-run
+    - kind: flow
+      ref: get-workflow-run
+  scenarios:
+    - id: load-library
+      title: Loading is distinct from empty and failed.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: the editor is opened
+      when: the initial library request is pending
+      then:
+        - type: expectation
+          value: loading is visible and editing is blocked
+        - type: expectation
+          value: a failed load exposes retry rather than a fabricated empty library
+    - id: save-persona
+      title: A persona becomes saved only after confirmation.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: a valid new persona form is open
+      when: the user saves the persona
+      then:
+        - type: expectation
+          value: pending state prevents duplicate saves
+        - type: expectation
+          value: the form closes and the library updates only after validated success
+    - id: persona-save-error
+      title: Failed persona saves retain values and identity.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: a persona save receives an error or uncertain response
+      when: the user inspects the form
+      then:
+        - type: expectation
+          value: entered values and the attempted identifier are retained
+        - type: expectation
+          value: saving is not reported as confirmed and an explicit retry uses the same
+            identity
+    - id: save-workflow
+      title: Successful workflow saves establish a revision.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: an applied draft has unsaved changes
+      when: Save Workflow receives a validated response
+      then:
+        - type: expectation
+          value: the matching stored envelope and revision are recorded and unsaved status
+            clears
+    - id: workflow-save-error
+      title: An unsuccessful save does not erase edits.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: a draft has unsaved changes and its save cannot be confirmed
+      when: the save operation ends
+      then:
+        - type: expectation
+          value: the draft and previous saved revision remain and controls are re-enabled
+        - type: expectation
+          value: the UI does not imply that a lost response proves no write occurred
+    - id: reload-saved
+      title: Saved records can be reopened after reload.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: personas and their workflow have been successfully saved
+      when: the user reloads and opens the saved workflow; the user verifies the same
+        workspace and principal before continuing
+      then:
+        - type: expectation
+          value: saved nodes and persona associations are restored while a validated
+            applied local draft is offered separately for deliberate recovery
+    - id: discard-confirmation
+      title: Switching definitions requires deliberate discard.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: the current workflow contains unapplied or unsaved edits
+      when: the user attempts to open another workflow
+      then:
+        - type: expectation
+          value: replacement requires explicit discard confirmation and cancelling
+            preserves the edits
+    - id: run-prerequisites
+      title: Run submits only an applied saved definition.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: the draft is new or has unsaved or unapplied edits
+      when: the user inspects the run controls
+      then:
+        - type: expectation
+          value: submission is unavailable and the required save or apply action is
+            explained
+    - id: receipt-and-result
+      title: Recorded failure differs from retrieval failure.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: submission returned a failed receipt with a known run ID
+      when: result retrieval fails
+      then:
+        - type: expectation
+          value: the receipt and failed execution status remain available
+        - type: expectation
+          value: Retry result retrieves that ID without submitting another run
+    - id: demo-separation
+      title: A real submitted result never borrows the static trace.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: the inspector has displayed the fixed demonstration
+      when: a new educational run is retrieved
+      then:
+        - type: expectation
+          value: the inspector identifies its run ID and executor and displays only its
+            recorded payloads
+    - id: historical-result
+      title: Historical runs use their own snapshot.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: the editable graph differs from the saved snapshot of a known run
+      when: the user loads that run by ID
+      then:
+        - type: expectation
+          value: node labels and payloads come from the run snapshot without replacing the
+            editable graph
+    - id: duplicate-and-stale
+      title: Pending operations cannot cause duplicate or stale updates.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: an operation is pending
+      when: the user activates its control again or its callback becomes obsolete
+      then:
+        - type: expectation
+          value: no duplicate request is sent and obsolete callbacks do not replace
+            current state
+    - id: uncertain-run
+      title: Unknown submission outcome is not automatic retry.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: a submission response is lost
+      when: the request ends with a transport failure
+      then:
+        - type: expectation
+          value: the UI states that a run may exist and does not automatically submit
+            again

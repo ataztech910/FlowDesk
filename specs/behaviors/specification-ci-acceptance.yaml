@@ -1,0 +1,54 @@
+behavior:
+  id: specification-ci-acceptance
+  description: Required specification evidence and tests precede all existing verification stages.
+  version: 1.0.0
+  covers:
+    - kind: flow
+      ref: verify-specification-ci-evidence
+    - kind: flow
+      ref: validate-workspace-specifications
+    - kind: policy
+      ref: require-specification-validation
+    - kind: operation
+      ref: npm run verify:ci
+  scenarios:
+    - id: invalid-intent-stops-ci
+      title: Invalid architectural input blocks later checks.
+      given:
+        - type: state
+          value: A specification has an invalid trigger target.
+      when: The required CI command runs.
+      then:
+        - type: expectation
+          value:
+            The first specification stage fails, its report/log remain available, later stages remain
+            not-run and the command returns one.
+    - id: zero-exit-needs-report
+      title: Zero exit does not bypass evidence admission.
+      given:
+        - type: state
+          value: A controlled validation command exits zero but omits or corrupts its report.
+      when: The runner admits the validation stage.
+      then:
+        - type: expectation
+          value: The stage and aggregate command fail before tests/build despite the zero child exit.
+    - id: stale-evidence-rejected
+      title: Stale and modified reports cannot pass.
+      given:
+        - type: state
+          value: The report or selected source differs from the current captured input.
+      when: The runner compares validation evidence.
+      then:
+        - type: expectation
+          value: Mismatched identity or report contents blocks acceptance and preserves available diagnostics.
+    - id: passing-ci-retains-all-checks
+      title: Passing input preserves every required check.
+      given:
+        - type: state
+          value: Current source passes bounded validation and every required implementation check.
+      when: The CI command completes.
+      then:
+        - type: expectation
+          value:
+            Specification validation/tests and all nine earlier stages pass, preserving the six exact
+            educational browser IDs; a hosted workflow result remains separate.

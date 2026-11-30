@@ -1,10 +1,15 @@
-import { Component } from '@angular/core';
+import { DesktopDelivery } from './desktop-pwa/desktop-delivery';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  constructor() {
+    inject(DesktopDelivery);
+  }
+}

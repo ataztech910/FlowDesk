@@ -1,0 +1,307 @@
+artifact:
+  id: workflow-run
+  description: Captured submission, explicit executor identity, runtime metadata and recorded
+    node outcomes.
+  version: 2.0.0
+  fields:
+    - name: id
+      type: string
+      required: true
+    - name: executor
+      type: enum
+      required: true
+      values:
+        - educational-v1
+        - adk-kitana-claude-v1
+    - name: status
+      type: enum
+      required: true
+      values:
+        - running
+        - completed
+        - failed
+    - name: snapshot
+      type: object
+      required: true
+      fields:
+        - name: workflow
+          type: object
+          required: true
+          fields:
+            - name: draft
+              type: object
+              required: true
+              fields:
+                - name: id
+                  type: string
+                  required: true
+                - name: name
+                  type: string
+                  required: true
+                - name: nodes
+                  type: array
+                  required: true
+                  items:
+                    type: object
+                    fields:
+                      - name: id
+                        type: string
+                        required: true
+                      - name: label
+                        type: string
+                        required: true
+                      - name: kind
+                        type: enum
+                        required: true
+                        values:
+                          - input
+                          - agent
+                          - condition
+                          - output
+                      - name: operation
+                        type: enum
+                        required: false
+                        values:
+                          - plan
+                          - review
+                      - name: personaId
+                        type: reference
+                        required: false
+                        references:
+                          artifact: agent-persona
+                          field: id
+                - name: connections
+                  type: array
+                  required: true
+                  items:
+                    type: object
+                    fields:
+                      - name: id
+                        type: string
+                        required: true
+                      - name: sourceNodeId
+                        type: string
+                        required: true
+                      - name: sourcePort
+                        type: string
+                        required: true
+                      - name: targetNodeId
+                        type: string
+                        required: true
+                      - name: targetPort
+                        type: string
+                        required: true
+            - name: revision
+              type: string
+              required: true
+        - name: personas
+          type: array
+          required: true
+          items:
+            type: object
+            fields:
+              - name: id
+                type: string
+                required: true
+              - name: name
+                type: string
+                required: true
+              - name: role
+                type: string
+                required: true
+              - name: instructions
+                type: string
+                required: true
+              - name: modelProfile
+                type: object
+                required: true
+                fields:
+                  - name: provider
+                    type: string
+                    required: true
+                  - name: model
+                    type: string
+                    required: true
+                  - name: temperature
+                    type: float
+                    required: false
+        - name: idea
+          type: string
+          required: true
+    - name: nodeResults
+      type: array
+      required: true
+      items:
+        type: object
+        fields:
+          - name: nodeId
+            type: string
+            required: true
+          - name: status
+            type: enum
+            required: true
+            values:
+              - completed
+              - failed
+              - skipped
+          - name: input
+            type: object
+            required: false
+            fields:
+              - name: idea
+                type: string
+                required: false
+              - name: plan
+                type: object
+                required: false
+                fields:
+                  - name: steps
+                    type: array
+                    required: true
+                    items:
+                      type: string
+              - name: review
+                type: object
+                required: false
+                fields:
+                  - name: approved
+                    type: boolean
+                    required: true
+                  - name: feedback
+                    type: string
+                    required: true
+                  - name: plan
+                    type: object
+                    required: true
+                    fields:
+                      - name: steps
+                        type: array
+                        required: true
+                        items:
+                          type: string
+          - name: output
+            type: object
+            required: false
+            fields:
+              - name: idea
+                type: string
+                required: false
+              - name: plan
+                type: object
+                required: false
+                fields:
+                  - name: steps
+                    type: array
+                    required: true
+                    items:
+                      type: string
+              - name: review
+                type: object
+                required: false
+                fields:
+                  - name: approved
+                    type: boolean
+                    required: true
+                  - name: feedback
+                    type: string
+                    required: true
+                  - name: plan
+                    type: object
+                    required: true
+                    fields:
+                      - name: steps
+                        type: array
+                        required: true
+                        items:
+                          type: string
+          - name: selectedOutput
+            type: string
+            required: false
+          - name: reason
+            type: string
+            required: false
+          - name: error
+            type: object
+            required: false
+            fields:
+              - name: code
+                type: enum
+                required: true
+                values:
+                  - execution-failed
+                  - interrupted
+                  - execution-timeout
+                  - provider-failure
+                  - invalid-model-output
+              - name: message
+                type: string
+                required: true
+              - name: nodeId
+                type: string
+                required: false
+          - name: reportedModels
+            type: array
+            required: false
+            items:
+              type: string
+    - name: error
+      type: object
+      required: false
+      fields:
+        - name: code
+          type: enum
+          required: true
+          values:
+            - execution-failed
+            - interrupted
+            - execution-timeout
+            - provider-failure
+            - invalid-model-output
+        - name: message
+          type: string
+          required: true
+        - name: nodeId
+          type: string
+          required: false
+    - name: submission
+      type: object
+      required: false
+      fields:
+        - name: workspaceId
+          type: string
+          required: true
+        - name: principalId
+          type: string
+          required: true
+        - name: submissionId
+          type: string
+          required: true
+    - name: runtime
+      type: object
+      required: false
+      fields:
+        - name: provider
+          type: enum
+          required: true
+          values:
+            - claude
+        - name: requestedModel
+          type: enum
+          required: true
+          values:
+            - sonnet
+        - name: adkVersion
+          type: string
+          required: true
+        - name: kitanaAdkVersion
+          type: string
+          required: true
+        - name: kitanaCoreVersion
+          type: string
+          required: true
+        - name: claudeCliVersion
+          type: string
+          required: true
+        - name: nodeVersion
+          type: string
+          required: true

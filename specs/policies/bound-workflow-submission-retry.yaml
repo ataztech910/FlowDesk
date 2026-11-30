@@ -1,0 +1,13 @@
+policy:
+  id: bound-workflow-submission-retry
+  description: Permit only bounded explicit recovery of the same frozen submission.
+  version: 2.0.0
+  applies_to:
+    kind: service
+    name: SubmitWorkflowRun
+  action:
+    type: bound-retries
+    max_attempts: 2
+    automatic_retries: 0
+    wait_timeout_ms: 130000
+    identity: same-submission

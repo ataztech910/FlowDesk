@@ -1,0 +1,67 @@
+:host {
+  display: block;
+}
+.graph-scroll {
+  overflow: auto;
+  max-height: 580px;
+  padding: 8px;
+}
+.graph {
+  position: relative;
+  min-width: 350px;
+}
+svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.node {
+  position: absolute;
+  left: 0;
+  width: 240px;
+  height: 96px;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 14px;
+  background: #fffef9;
+  color: #213631;
+  border: 1px solid #718078;
+  cursor: pointer;
+}
+.node[aria-pressed='true'] {
+  border: 3px solid #185b4d;
+  padding: 12px;
+  background: #e6ebe1;
+}
+small,
+strong,
+span {
+  display: block;
+}
+small {
+  font:
+    11px 'Courier New',
+    monospace;
+  text-transform: uppercase;
+}
+strong {
+  font:
+    600 16px 'Trebuchet MS',
+    sans-serif;
+  margin: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+span {
+  font-size: 11px;
+}
+button:focus-visible {
+  outline: 3px solid #a94d16;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

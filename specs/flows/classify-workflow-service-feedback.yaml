@@ -1,0 +1,18 @@
+flow:
+  id: classify-workflow-service-feedback
+  description: After completion acceptance, derive a safe boundary title and
+    next-step hint without replay or editing-frame mutation.
+  inputs:
+    - operation
+    - errorClassification
+  outputs:
+    - serviceFeedback
+  steps:
+    - id: classify-boundary
+      requires:
+        - operation
+        - errorClassification
+      provides:
+        - serviceFeedback
+      critical: true
+      onError: fail

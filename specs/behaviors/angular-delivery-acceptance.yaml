@@ -1,0 +1,85 @@
+behavior:
+  id: angular-delivery-acceptance
+  description: Bounded Angular hosting configuration, local transport and browser-cache acceptance.
+  version: 1.0.0
+  covers:
+    - kind: flow
+      ref: rehearse-angular-delivery
+    - kind: policy
+      ref: preserve-angular-delivery-boundaries
+    - kind: interface
+      ref: workspace-access
+    - kind: interface
+      ref: desktop-local-workspace
+  scenarios:
+    - id: declared-api-before-fallback
+      title: API routes retain their response meaning.
+      given:
+        - type: state
+          value: The declared API routes precede Angular navigation fallback.
+      when: A client requests an API path through the local rehearsal.
+      then:
+        - type: expectation
+          value:
+            The controlled API status and JSON are preserved; the response is not the Angular entry
+            document.
+    - id: configuration-drift
+      title: Unsupported or mismatched configuration fails.
+      given:
+        - type: state
+          value:
+            The public directory, rule ordering, headers or target references differ from the selected
+            profile.
+      when: The delivery declaration is checked.
+      then:
+        - type: expectation
+          value: The check fails with a bounded diagnostic before browser acceptance.
+    - id: static-api-collision
+      title: Published static resources cannot shadow protected API routes.
+      given:
+        - type: state
+          value: The browser output contains a publishable file under the API path.
+      when: The delivery build is captured.
+      then:
+        - type: expectation
+          value: The check rejects the build before a static file can take precedence over API routing.
+    - id: entry-and-lazy-delivery
+      title: Built Angular routes remain available.
+      given:
+        - type: state
+          value: The accepted build is served by the selected local rehearsal profile.
+      when: The browser opens the access and local draft routes.
+      then:
+        - type: expectation
+          value: The real Angular interface renders with the configured HTTP cache treatment.
+    - id: worker-cache-after-host-outage
+      title: Versioned worker storage remains distinct from HTTP caching.
+      given:
+        - type: state
+          value: A warmed worker controls the frontend served with explicit no-store HTTP headers.
+      when: Only the local delivery host is stopped and the application is reopened.
+      then:
+        - type: expectation
+          value:
+            The cached Angular shell renders; this is a local host outage, not a physical internet-loss
+            or hosted result.
+    - id: root-delivery-identity
+      title: Root hosting inputs participate in CI identity.
+      given:
+        - type: state
+          value: The captured source includes firebase.json and release-profile.json.
+      when: Either root input changes after capture.
+      then:
+        - type: expectation
+          value: Source confirmation rejects the modified candidate.
+    - id: unverified-target-stays-unverified
+      title: Local success supplies no cloud readiness.
+      given:
+        - type: state
+          value: Local delivery checks pass but required cloud/backend prerequisites remain unverified.
+      when: The declaration and observation are inspected.
+      then:
+        - type: expectation
+          value:
+            The service name/region remain proposed, publication stays not-published, and no backend or
+            provider is provisioned.

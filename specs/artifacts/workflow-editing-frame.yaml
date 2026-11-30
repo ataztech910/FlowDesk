@@ -1,0 +1,75 @@
+---
+artifact:
+  id: workflow-editing-frame
+  description: Applied workflow definition and optional node selection.
+  version: 0.1.0
+  fields:
+  - name: draft
+    type: object
+    required: true
+    fields:
+    - name: id
+      type: string
+      required: true
+    - name: name
+      type: string
+      required: true
+    - name: nodes
+      type: array
+      required: true
+      items:
+        type: object
+        fields:
+        - name: id
+          type: string
+          required: true
+        - name: label
+          type: string
+          required: true
+        - name: kind
+          type: enum
+          required: true
+          values:
+          - input
+          - agent
+          - condition
+          - output
+        - name: operation
+          type: enum
+          required: false
+          values:
+          - plan
+          - review
+        - name: personaId
+          type: reference
+          required: false
+          references:
+            artifact: agent-persona
+            field: id
+    - name: connections
+      type: array
+      required: true
+      items:
+        type: object
+        fields:
+        - name: id
+          type: string
+          required: true
+        - name: sourceNodeId
+          type: string
+          required: true
+        - name: sourcePort
+          type: string
+          required: true
+        - name: targetNodeId
+          type: string
+          required: true
+        - name: targetPort
+          type: string
+          required: true
+  - name: selectedNodeId
+    type: reference
+    required: false
+    references:
+      artifact: workflow-draft
+      field: nodes.id

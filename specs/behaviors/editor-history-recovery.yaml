@@ -1,0 +1,365 @@
+behavior:
+  id: editor-history-recovery
+  description: Bounded editing history and deliberate local workflow draft
+    recovery. Verified workspace access and scoped recovery v2 apply; legacy
+    recovery requires explicit operator claim.
+  version: 1.0.0
+  covers:
+    - kind: interface
+      ref: workflow-editor
+    - kind: artifact
+      ref: workflow-editing-frame
+    - kind: artifact
+      ref: workflow-draft-recovery
+    - kind: flow
+      ref: apply-workflow-edit
+    - kind: flow
+      ref: move-workflow-history
+    - kind: flow
+      ref: restore-workflow-draft
+    - kind: flow
+      ref: save-workflow-definition
+  scenarios:
+    - id: undo-node-deletion
+      title: Undo restores a deleted node and its connections.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: The selected Reviewer was deleted as the latest applied edit.
+        - type: state
+          value: No unapplied form input or service request is pending.
+      when: The user chooses Undo.
+      then:
+        - type: expectation
+          value: Reviewer and its connections return with their original identities.
+        - type: expectation
+          value: Reviewer is selected and its applied settings appear in the inspector.
+    - id: redo-node-deletion
+      title: Redo reapplies a reverted graph edit.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: Reviewer deletion was undone and no new edit was accepted.
+      when: The user chooses Redo.
+      then:
+        - type: expectation
+          value: Reviewer and its attached connections are removed and selection clears.
+    - id: redo-branch-cleared
+      title: A new applied edit abandons redo.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: An edit was undone and redo is available.
+      when: The user applies a different valid node configuration.
+      then:
+        - type: expectation
+          value: The new configuration appears and redo is unavailable.
+    - id: no-op-preserves-history
+      title: Applying unchanged values does not create history.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A selected node form matches its applied settings and redo is available.
+      when: The user applies those unchanged settings.
+      then:
+        - type: expectation
+          value: The graph stays unchanged and redo remains available.
+    - id: bounded-history
+      title: Editing history retains its newest fifty changes.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: Fifty-one content-changing edits were accepted in one history session.
+      when: The user undoes fifty changes.
+      then:
+        - type: expectation
+          value: The first edit remains applied and further undo is unavailable.
+    - id: undo-clears-dirty
+      title: Returning to the confirmed graph clears unsaved status.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: One applied rename differs from the confirmed saved workflow.
+      when: The user undoes that rename.
+      then:
+        - type: expectation
+          value: The original name returns and graph unsaved status clears.
+        - type: expectation
+          value: Redo remains available without changing the saved revision.
+    - id: cancelled-input-discard
+      title: Cancelling discard preserves unapplied settings.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: Reviewer has unapplied node settings and another node is available.
+      when: The user declines the discard decision while attempting to select another
+        node.
+      then:
+        - type: expectation
+          value: Reviewer stays selected and its entered values are retained.
+        - type: expectation
+          value: The applied graph and undo availability remain unchanged.
+    - id: selection-outside-history
+      title: Selection alone is not a graph edit.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A saved graph has no unapplied input and no undo history.
+      when: The user selects Reviewer.
+      then:
+        - type: expectation
+          value: Reviewer settings appear while undo stays unavailable and the graph
+            remains clean.
+    - id: workflow-history-boundary
+      title: Opening another workflow starts a new editing history.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: The current graph has edits and another saved workflow exists.
+      when: The user confirms discard while opening the other workflow.
+      then:
+        - type: expectation
+          value: The other saved workflow appears with empty undo and redo history.
+    - id: save-history-boundary
+      title: A confirmed save establishes a new baseline.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: An applied dirty graph has undo history and no unapplied input.
+      when: Its save receives a matching valid confirmation.
+      then:
+        - type: expectation
+          value: The confirmed graph and revision appear with clean status and empty
+            history.
+    - id: failed-save-retains-history
+      title: A failed save leaves the editing session usable.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A dirty graph has a previous saved revision and undo history.
+      when: Its save cannot be confirmed.
+      then:
+        - type: expectation
+          value: Draft values and previous revision remain and undo is available.
+        - type: expectation
+          value: Save uncertainty is visible without asserting that no server write
+            occurred.
+    - id: recovery-offer
+      title: Reload offers local edits before replacing them.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: data
+          value: A supported valid local record contains an unfinished graph.
+      when: The editor opens and loads its saved library.
+      then:
+        - type: expectation
+          value: Restore and Discard are offered and the local record is not automatically
+            overwritten.
+        - type: expectation
+          value: The UI explains that unapplied form input is excluded from recovery.
+    - id: restore-local-draft
+      title: Restoration does not imply a confirmed server save.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A valid recovery offer includes a selected Reviewer and remembered saved
+            revision.
+      when: The user chooses Restore.
+      then:
+        - type: expectation
+          value: Applied graph identities and Reviewer selection return with empty
+            history.
+        - type: expectation
+          value: The graph is marked unsaved and submission requires an explicit confirmed
+            save.
+    - id: recovery-missing-persona
+      title: Missing personas do not destroy a recoverable graph.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: data
+          value: A valid recovery record references a persona absent from the loaded
+            library.
+      when: The user restores the record.
+      then:
+        - type: expectation
+          value: The graph remains editable and the unresolved persona finding prevents
+            running.
+    - id: malformed-recovery
+      title: Invalid recovery data is not treated as a graph.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: data
+          value: Local recovery data has an unsupported format or invalid graph
+            identities.
+      when: The editor reads the local record.
+      then:
+        - type: expectation
+          value: A visible rejection and explicit removal choice appear without replacing
+            the graph or server library.
+    - id: recovery-write-error
+      title: Local storage failure preserves applied work.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: service
+          value: Local recovery writes are unavailable.
+      when: The user accepts a valid graph edit.
+      then:
+        - type: expectation
+          value: The edit remains applied and undoable.
+        - type: expectation
+          value: A message states that the latest edits are not protected locally and
+            offers retry.
+    - id: recovery-remove-error
+      title: A failed removal does not hide an obsolete local record.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: service
+          value: The graph save can succeed but local record removal is unavailable.
+      when: The graph save is confirmed.
+      then:
+        - type: expectation
+          value: Server save confirmation remains visible alongside a warning that the old
+            recovery record could remain.
+    - id: restored-revision-changed
+      title: A changed server revision requires a deliberate overwrite decision.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A restored draft remembers a different revision from the loaded server
+            workflow.
+      when: The user declines overwrite while attempting Save.
+      then:
+        - type: expectation
+          value: The recovered graph remains unchanged and no save is sent.
+    - id: recovery-read-error
+      title: Unavailable local storage does not fabricate a library.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: Local recovery reads are unavailable and the real library request fails.
+      when: The editor initializes.
+      then:
+        - type: expectation
+          value: Recovery unavailable and Retry loading remain visible; no successful
+            empty library or restored draft is invented.
+    - id: library-arrival-preserves-offer
+      title: Library arrival does not overwrite a pending recovery record.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A valid local recovery offer is pending while library loading completes.
+      when: The saved library arrives.
+      then:
+        - type: expectation
+          value: Restore and Discard remain available and the original record is retained
+            without automatic save or execution.
+    - id: unapplied-input-excluded
+      title: Recovery preserves only applied workflow values.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A dirty graph was locally protected before unapplied node label input was
+            entered.
+      when: The user reloads and restores the offered graph.; the user verifies the
+        same workspace and principal before continuing
+      then:
+        - type: expectation
+          value: The applied node label returns; the unapplied text is not reported as
+            recovered and the recovery boundary is explained.
+    - id: discard-removal-blocks-switch
+      title: Failed discard removal does not lose the existing editing context.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A dirty graph has a matching local record and removal is unavailable.
+      when: The user confirms discard while opening another workflow.
+      then:
+        - type: expectation
+          value: The current graph remains and the failed removal offers retry; the other
+            workflow does not replace the record.
+    - id: explicit-write-retry
+      title: Recovery retry protects the latest applied graph.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A valid edit is applied after a failed local write and storage writes are
+            now available.
+      when: The user chooses Retry local recovery.
+      then:
+        - type: expectation
+          value: The latest frame is protected locally and the matching storage warning
+            clears without a server save or run.
+    - id: undo-clean-removes-record
+      title: Undo to the confirmed graph removes obsolete recovery.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: A saved graph has one locally protected applied edit and storage removal
+            is available.
+      when: The user undoes that edit.
+      then:
+        - type: expectation
+          value: The graph becomes clean and its local recovery record is removed without
+            a server write.
+    - id: history-keeps-current-personas
+      title: Graph history does not reverse saved persona values.
+      given:
+        - type: state
+          value: The editor has verified operator access to the local workspace; local
+            recovery is scoped to that principal.
+        - type: state
+          value: Graph history exists and a referenced persona was subsequently saved with
+            new instructions.
+      when: The user undoes a graph edit.
+      then:
+        - type: expectation
+          value: The graph frame returns while the persona library retains its confirmed
+            new instructions.

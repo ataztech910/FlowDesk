@@ -1,0 +1,25 @@
+flow:
+  id: verify-workspace-access
+  description: Verify access without persisting the credential.
+  inputs: &a1
+    - credential
+  outputs: &a4
+    - accessContext
+  steps:
+    - id: request-access-metadata
+      requires: *a1
+      provides: &a2
+        - step1Result
+      critical: true
+      onError: fail
+    - id: validate-access-context
+      requires: *a2
+      provides: &a3
+        - step2Result
+      critical: true
+      onError: fail
+    - id: activate-verified-epoch
+      requires: *a3
+      provides: *a4
+      critical: true
+      onError: fail

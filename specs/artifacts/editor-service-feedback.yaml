@@ -1,0 +1,27 @@
+artifact:
+  id: editor-service-feedback
+  version: 1.0.0
+  description: Derived service-failure presentation accepted under the current
+    request and access epoch; never persisted with recovery.
+  fields:
+    - name: category
+      type: enum
+      required: true
+      values:
+        - access
+        - admission
+        - submission
+        - connection
+        - waiting
+        - confirmation
+        - revision
+        - storage
+        - record
+        - input
+        - service
+    - name: title
+      type: string
+      required: true
+    - name: hint
+      type: string
+      required: true

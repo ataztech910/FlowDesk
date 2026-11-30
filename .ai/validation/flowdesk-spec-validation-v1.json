@@ -1,0 +1,84 @@
+{
+  "id": "flowdesk-spec-validation-v1",
+  "version": "1.0.0",
+  "status": "installed-validation-subset",
+  "specificationRoot": "specs",
+  "extensions": [".yaml", ".yml"],
+  "referenceSources": [
+    ".ai/dsl/flow.md",
+    ".ai/dsl/interface.md",
+    ".ai/dsl/artifact.md",
+    ".ai/dsl/policy.md",
+    ".ai/dsl/behavior.md",
+    ".ai/dsl/workspace.md",
+    ".ai/dsl/policy-ch14.md",
+    ".ai/dsl/policy-ch16.md",
+    ".ai/dsl/policy-ch17.md",
+    ".ai/dsl/policy-ch18.md",
+    ".ai/dsl/workspace-ch15.md",
+    ".ai/dsl/workspace-ch16.md",
+    ".ai/dsl/workspace-ch17.md",
+    ".ai/dsl/workspace-ch18.md",
+    ".ai/contracts/ch18-validation-release.md",
+    "specs/ch14-infrastructure-contract.md",
+    ".ai/contracts/ch14-feedback.md",
+    ".ai/contracts/ch16-adk-execution.md",
+    ".ai/contracts/ch17-desktop-shell.md",
+    ".ai/contracts/ch17-local-drafts.md",
+    ".ai/contracts/ch17-desktop-updates.md",
+    ".ai/dsl/data-ch18.md"
+  ],
+  "checkedRules": [
+    "document-shape",
+    "artifact-structure-references",
+    "flow-token-graph",
+    "interface-behavior-references",
+    "workspace-map",
+    "policy-profile-vocabulary"
+  ],
+  "excludedClaims": [
+    "complete-prose-requirements",
+    "meaningful-component-placement",
+    "runtime-value-compatibility",
+    "named-operation-semantic-correctness",
+    "global-orphan-and-unowned-file-discovery",
+    "all-cross-policy-semantic-compositions",
+    "angular-zod-equivalence",
+    "browser-access-behavior",
+    "provider-quality",
+    "merge-enforcement",
+    "deployment-success",
+    "legacy-dashboard-current-interface-conformance"
+  ],
+  "boundaryReferences": {
+    "route": ["/tasks", "/workflows"],
+    "service": ["TaskDashboardData.loadTasks", "TaskIngest.ingest"],
+    "operation": ["npm run verify:ci"]
+  },
+  "permittedInterfaceContextSources": [],
+  "additionalWorkspaceStrategies": {
+    "verification-module": ["flow", "artifact", "policy"],
+    "node-test": ["behavior"],
+    "release-configuration": ["policy"],
+    "test-helper": ["behavior"],
+    "browser-companion": ["behavior"],
+    "angular-state": ["flow", "policy"]
+  },
+  "legacyDocuments": [
+    {
+      "path": "specs/dashboard.interface.yaml",
+      "kind": "interface",
+      "id": "dashboard",
+      "sha256": "dc3630ce203dbf725341564dbe4b8e7584792d7f4b5391979a3acb30d19dedd8"
+    }
+  ],
+  "maxAliasCount": 100,
+  "interfaceContextSources": {
+    "workflow-editor": [
+      "context.editingSession",
+      "context.inputDecision",
+      "context.recoveryRecord",
+      "context.loadedLibrary"
+    ]
+  }
+}

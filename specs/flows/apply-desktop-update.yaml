@@ -1,0 +1,36 @@
+flow:
+  id: apply-desktop-update
+  description: Protect current work before a user-requested application-version reload.
+  inputs:
+    - request
+  outputs:
+    - reloadDecision
+  steps:
+    - id: check-ready-update-and-request-lifetime
+      requires:
+        - request
+      provides:
+        - eligibleRequest
+      critical: true
+      onError: fail
+    - id: resolve-unapplied-input
+      requires:
+        - eligibleRequest
+      provides:
+        - resolvedRequest
+      critical: true
+      onError: fail
+    - id: confirm-local-protection
+      requires:
+        - resolvedRequest
+      provides:
+        - protectedRequest
+      critical: true
+      onError: fail
+    - id: honor-explicit-reload-choice
+      requires:
+        - protectedRequest
+      provides:
+        - reloadDecision
+      critical: true
+      onError: fail

@@ -1,0 +1,115 @@
+behavior:
+  id: editor-state-core
+  description: Coordinated graph state and component form boundaries in the first state increment.
+  version: 0.1.0
+  covers:
+    - { kind: interface, ref: workflow-editor }
+    - { kind: artifact, ref: workflow-editing-frame }
+    - { kind: flow, ref: apply-workflow-edit }
+    - { kind: flow, ref: save-workflow-definition }
+    - { kind: flow, ref: get-workflow-run }
+  scenarios:
+    - id: isolated-editor-lifetime
+      title: Separate editor instances have separate working state.
+      given:
+        - { type: state, value: Two editor instances have loaded the same saved workflow. }
+      when: A node label is applied in one instance.
+      then:
+        - { type: expectation, value: Only that instance displays the changed label and unsaved status. }
+    - id: atomic-removal
+      title: Removing the selected Reviewer updates the whole editing frame.
+      given:
+        - { type: state, value: Reviewer is selected and has incoming and outgoing connections. }
+        - { type: state, value: No unapplied input or service request is pending. }
+      when: The user removes Reviewer.
+      then:
+        - { type: expectation, value: Reviewer and its attached connections disappear and selection clears. }
+        - { type: expectation, value: The inspector shows no selected node and the graph is marked unsaved. }
+    - id: baseline-not-mutated
+      title: Unsaved edits do not change the saved library record.
+      given:
+        - { type: state, value: A saved workflow is open with its original name in the library. }
+      when: The user commits a different workflow name.
+      then:
+        - { type: expectation, value: The canvas shows the new name while the library retains the confirmed name and revision. }
+    - id: return-to-baseline
+      title: Returning to the confirmed name clears graph dirty status.
+      given:
+        - { type: state, value: Only the applied workflow name differs from its confirmed baseline. }
+      when: The user commits the original saved name again.
+      then:
+        - { type: expectation, value: Graph unsaved status clears without issuing a save request. }
+    - id: unapplied-node-boundary
+      title: Form typing does not change the applied node.
+      given:
+        - { type: state, value: Reviewer is selected in a clean saved workflow. }
+      when: The user types a different node label without applying it.
+      then:
+        - { type: expectation, value: The canvas retains the applied label and the form retains the typed value. }
+        - { type: expectation, value: Unapplied input is visible and Save and Run are unavailable. }
+    - id: cancelled-selection
+      title: A cancelled discard leaves the current form intact.
+      given:
+        - { type: state, value: Reviewer has unapplied settings and another node is available. }
+      when: The user declines discard while attempting to select the other node.
+      then:
+        - { type: expectation, value: Reviewer stays selected and its entered settings are retained. }
+    - id: name-acceptance
+      title: Workflow name typing remains temporary until accepted.
+      given:
+        - { type: state, value: A saved workflow is open with its original name. }
+      when: The user types a replacement name without blur or Enter.
+      then:
+        - { type: expectation, value: The canvas still displays the applied name and unapplied input is visible. }
+        - { type: expectation, value: Save and Run are unavailable until acceptance or explicit discard. }
+    - id: name-escape
+      title: Escape discards a temporary name without changing the graph.
+      given:
+        - { type: state, value: The name field contains a new unapplied value. }
+      when: The user presses Escape in the name field.
+      then:
+        - { type: expectation, value: The field returns to the applied name and graph dirty status is unchanged. }
+    - id: unrelated-update-retains-form
+      title: Run retrieval does not reset unapplied node settings.
+      given:
+        - { type: state, value: Reviewer has unapplied label text and a historical run ID is known. }
+      when: Historical run retrieval succeeds.
+      then:
+        - { type: expectation, value: The recorded result appears while entered node text and Reviewer selection remain. }
+    - id: invalid-configuration-retained
+      title: Rejected Agent settings preserve the graph and input.
+      given:
+        - { type: state, value: Proposed Agent settings invalidate an existing connected port. }
+      when: The user applies those settings.
+      then:
+        - { type: expectation, value: A finding explains the rejection while the graph and entered values remain unchanged. }
+    - id: saved-selection-retained
+      title: Save confirmation retains a still-valid selection.
+      given:
+        - { type: state, value: Reviewer is selected in a dirty applied graph with no unapplied input. }
+      when: A matching workflow save is confirmed.
+      then:
+        - { type: expectation, value: The saved revision updates and graph dirty status clears. }
+        - { type: expectation, value: Reviewer remains selected and its confirmed settings are displayed. }
+    - id: save-failure-retains-state
+      title: Save failure does not replace the editing frame.
+      given:
+        - { type: state, value: Reviewer is selected in a dirty graph with a previous saved revision. }
+      when: The save receives a transport error.
+      then:
+        - { type: expectation, value: Graph values selection and the previous revision remain and controls are re-enabled. }
+        - { type: expectation, value: Save not confirmed is visible without asserting that no write occurred. }
+    - id: pending-operations
+      title: Service pending state still blocks conflicting edits.
+      given:
+        - { type: state, value: A save request is pending. }
+      when: The user inspects graph and workflow controls.
+      then:
+        - { type: expectation, value: Graph edits selection workflow replacement and duplicate saving are unavailable. }
+    - id: historical-snapshot-retained
+      title: A historical run uses its own labels and leaves the draft intact.
+      given:
+        - { type: state, value: The editable graph has a renamed Reviewer and a historical run ID is known. }
+      when: The user loads that historical run.
+      then:
+        - { type: expectation, value: Recorded Reviewer labels come from the snapshot while the applied graph keeps its current label. }

@@ -1,0 +1,21 @@
+policy:
+  id: select-workflow-runtime
+  description: Admit new execution only under a supported host-selected runtime and compatible
+    saved personas.
+  version: 1.0.0
+  applies_to:
+    kind: flow
+    name: submit-workflow-run
+  action:
+    type: require-runtime-profile
+    profile: flowdesk-adk-claude-v1
+    allowed_executors:
+      - educational-v1
+      - adk-kitana-claude-v1
+    adk_provider: claude
+    adk_models:
+      - sonnet
+    unsupported_parameters:
+      - temperature
+    unsupported_outcome: unsupported-runtime-profile
+    unavailable_outcome: runtime-unavailable

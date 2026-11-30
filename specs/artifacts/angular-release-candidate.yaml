@@ -1,0 +1,40 @@
+artifact:
+  id: angular-release-candidate
+  description: Release qualification receipt bound to source, built files, target declaration and
+    verification evidence.
+  version: 1.0.0
+  fields:
+    - name: sourceDigest
+      type: string
+      required: false
+    - name: specificationDigest
+      type: string
+      required: false
+    - name: validationProfileDigest
+      type: string
+      required: false
+    - name: implementationReceiptDigest
+      type: string
+      required: false
+    - name: buildDigest
+      type: string
+      required: false
+    - name: targetDigest
+      type: string
+      required: false
+    - name: status
+      type: enum
+      required: true
+      values:
+        - eligible
+        - blocked
+    - name: blockers
+      type: array
+      required: true
+      items:
+        type: string
+    - name: publicationStatus
+      type: enum
+      required: true
+      values:
+        - not-published

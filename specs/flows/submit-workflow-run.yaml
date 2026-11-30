@@ -1,0 +1,52 @@
+flow:
+  id: submit-workflow-run
+  description: Verify access and durable replay before admitting a new run under the selected
+    host runtime; validate its profile, register its capture, execute bounded work and persist
+    the terminal receipt.
+  inputs:
+    - runRequest
+  outputs:
+    - runReceipt
+  steps:
+    - id: validate-run-request
+      requires:
+        - runRequest
+      provides:
+        - validatedRequest
+      critical: true
+      onError: fail
+    - id: resolve-scoped-submission
+      requires:
+        - validatedRequest
+      provides:
+        - admissionDecision
+      critical: true
+      onError: fail
+    - id: validate-selected-runtime
+      requires:
+        - admissionDecision
+      provides:
+        - runtimeAdmission
+      critical: true
+      onError: fail
+    - id: register-or-replay-run
+      requires:
+        - runtimeAdmission
+      provides:
+        - recordedRun
+      critical: true
+      onError: fail
+    - id: execute-selected-runtime
+      requires:
+        - recordedRun
+      provides:
+        - runOutcome
+      critical: true
+      onError: fail
+    - id: persist-run-outcome
+      requires:
+        - runOutcome
+      provides:
+        - runReceipt
+      critical: true
+      onError: fail

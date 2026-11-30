@@ -1,0 +1,10 @@
+policy:
+  id: prevent-workflow-response-storage
+  description: Prevent caching of protected API responses including rejections.
+  version: 1.0.0
+  applies_to:
+    kind: api
+    pattern: /api/**
+  action:
+    type: no-store
+    scope: protected-responses

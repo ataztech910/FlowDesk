@@ -1,0 +1,83 @@
+behavior:
+  id: workflow-graph
+  description: Graph editing with typed ports and a separate demonstration trace.
+  version: 0.1.1
+  covers:
+    - { kind: interface, ref: workflow-editor }
+    - { kind: artifact, ref: workflow-draft }
+    - { kind: artifact, ref: workflow-payloads }
+  scenarios:
+    - id: long-node-label
+      title: Long labels preserve usable graph geometry.
+      given:
+        - { type: state, value: a workflow contains adjacent nodes }
+      when: user applies a long node label with or without spaces
+      then:
+        - { type: expectation, value: cards do not overlap and connection anchors remain aligned }
+        - { type: expectation, value: the full label remains available in node settings and the accessible node name }
+    - id: remove-connection-focus
+      title: Removing a connection preserves keyboard context.
+      given:
+        - { type: state, value: a connection removal button has keyboard focus }
+      when: user activates the removal button
+      then:
+        - { type: expectation, value: the connection disappears and focus returns to Source output even when the last connection is removed }
+    - id: distinct-default-labels
+      title: Newly added nodes do not reuse an occupied default label.
+      given:
+        - { type: state, value: an earlier node has been removed and later numbered nodes remain }
+      when: user adds another node of that kind
+      then:
+        - { type: expectation, value: the default label differs from every existing node label }
+    - id: add-and-configure
+      title: A selected node exposes its own settings.
+      given:
+        - { type: state, value: an empty session workflow exists }
+      when: user adds and configures an Agent node
+      then:
+        - { type: expectation, value: the selected node label updates without changing its identity }
+        - { type: expectation, value: the Agent refers to an existing persona and an explicit plan or review operation }
+    - id: connect-compatible
+      title: Compatible ports create a visible directed connection.
+      given:
+        - { type: data, value: source output and unoccupied target input have matching contract identifiers }
+      when: user connects the ports
+      then:
+        - { type: expectation, value: one directed edge appears in the graph and the textual connection list }
+    - id: reject-connection
+      title: An invalid connection preserves the graph.
+      given:
+        - { type: data, value: "proposed connection is incompatible, duplicate, cyclic, self-referential, missing a port or endpoint, or targets an occupied input" }
+      when: user attempts the connection
+      then:
+        - { type: expectation, value: an explanatory error is shown and no connection is added }
+    - id: preserve-connections
+      title: Port-changing settings cannot silently invalidate existing edges.
+      given:
+        - { type: state, value: an Agent has connections that depend on its current operation }
+      when: user applies a different operation
+      then:
+        - { type: expectation, value: incompatible changes are rejected and existing settings and edges remain unchanged }
+    - id: remove-node
+      title: Removing a node removes its incident connections.
+      given:
+        - { type: state, value: a connected node is selected }
+      when: user removes the node
+      then:
+        - { type: expectation, value: the node and its incident connections disappear and stale settings are cleared }
+    - id: incomplete-draft
+      title: Draft checks distinguish an incomplete graph from an executable workflow.
+      given:
+        - { type: data, value: "graph lacks exactly one Input, an Output, required connections, valid personas, or reachability from Input" }
+      when: user reviews draft findings
+      then:
+        - { type: expectation, value: missing requirements are listed without preventing incremental editing }
+        - { type: expectation, value: passing structural checks never claims actual execution or provider compatibility }
+    - id: fixed-demo
+      title: The inspector separates its example trace from the edited draft.
+      given:
+        - { type: state, value: the user has an arbitrary draft }
+      when: user opens View Demo Run
+      then:
+        - { type: expectation, value: a fixed product-plan-v1 trace is labeled Demo and not a run of the current draft }
+        - { type: expectation, value: "node inputs, outputs, and skipped revision branch can be inspected without model calls" }

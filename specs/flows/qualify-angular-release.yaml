@@ -1,0 +1,38 @@
+flow:
+  id: qualify-angular-release
+  description:
+    Record eligibility for one captured source, verified build and declared target without
+    publishing.
+  inputs:
+    - releaseRequest
+  outputs:
+    - releaseCandidate
+  steps:
+    - id: read-validation-and-implementation-evidence
+      requires:
+        - releaseRequest
+      provides:
+        - capturedEvidence
+      critical: true
+      onError: fail
+    - id: compare-input-build-and-target-identities
+      requires:
+        - capturedEvidence
+      provides:
+        - identityFindings
+      critical: true
+      onError: fail
+    - id: evaluate-target-readiness-and-required-results
+      requires:
+        - identityFindings
+      provides:
+        - releaseFindings
+      critical: true
+      onError: fail
+    - id: record-eligible-or-blocked-candidate
+      requires:
+        - releaseFindings
+      provides:
+        - releaseCandidate
+      critical: true
+      onError: fail

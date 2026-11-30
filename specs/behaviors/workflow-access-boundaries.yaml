@@ -1,0 +1,124 @@
+behavior:
+  id: workflow-access-boundaries
+  description: Stage-one access, configured-secret exclusion and scoped recovery boundaries.
+  version: 1.0.0
+  covers:
+    - kind: policy
+      ref: require-workflow-route-access
+    - kind: policy
+      ref: require-workflow-api-access
+    - kind: policy
+      ref: exclude-workflow-runtime-secrets
+    - kind: policy
+      ref: isolate-workflow-access-context
+    - kind: interface
+      ref: workflow-editor
+    - kind: interface
+      ref: workspace-access
+    - kind: flow
+      ref: verify-workspace-access
+    - kind: flow
+      ref: transition-workspace-access
+    - kind: artifact
+      ref: workspace-access-context
+    - kind: artifact
+      ref: workflow-draft-recovery
+    - kind: artifact
+      ref: editor-request-context
+  scenarios:
+    - id: missing-access
+      title: Missing access rejects a protected read.
+      given:
+        - type: state
+          value: No valid workspace credential is supplied.
+      when: The library is requested directly.
+      then:
+        - type: expectation
+          value: HTTP 401 unauthenticated is returned before protected repository access;
+            no credential is echoed.
+    - id: reader-write
+      title: Reader capability cannot save or execute.
+      given:
+        - type: state
+          value: A verified reader can retrieve the workspace library.
+      when: The reader attempts persona PUT, workflow PUT, or run POST directly.
+      then:
+        - type: expectation
+          value: Each attempt returns HTTP 403 forbidden with zero writes and executor
+            calls; the authorized editor draft remains.
+    - id: route-prerequisite
+      title: Navigation checks the grant before the editor mounts.
+      given:
+        - type: state
+          value: The browser has no verified access context.
+      when: The user opens /workflows directly.
+      then:
+        - type: expectation
+          value: The access page is shown before library loading; verified server metadata
+            determines the eventual capabilities.
+    - id: secret-exclusion
+      title: Configured secrets do not enter retained data or diagnostics.
+      given:
+        - type: state
+          value: Synthetic access credentials and a configured-secret sentinel are
+            available only to the runtime owner.
+      when: The permitted journey and controlled failures are exercised.
+      then:
+        - type: expectation
+          value: Configured credentials are absent from browser persistence, domain
+            payloads, stored snapshots, responses and diagnostics. Only explicit
+            authentication request headers are permitted. Executor environment
+            isolation belongs to the following increment.
+    - id: cancel-access-switch
+      title: Cancelling an access change preserves unfinished work.
+      given:
+        - type: state
+          value: Applied edits and unapplied form input exist in an operator context.
+      when: The user starts Lock or credential replacement and cancels discard.
+      then:
+        - type: expectation
+          value: The current grant, frame, form values, history, and recovery state
+            remain; no new context is activated.
+    - id: access-epoch
+      title: A new verified context rejects old callbacks and data.
+      given:
+        - type: state
+          value: The old access epoch contains library values, a draft, and an inspected
+            run.
+      when: The user resolves unfinished work and activates another verified
+        principal, then an old completion arrives.
+      then:
+        - type: expectation
+          value: The new editor receives no old library, graph, run, notice, retry state,
+            or completion; only matching scoped recovery may be offered.
+    - id: access-lost
+      title: Unexpected denial suspends the workspace without exposing the draft
+        elsewhere.
+      given:
+        - type: state
+          value: Accepted in-memory edits exist when a credential becomes invalid.
+      when: A protected request returns HTTP 401.
+      then:
+        - type: expectation
+          value: Protected UI and requests are suspended; retained edits require the same
+            verified scope or explicit discard before switching.
+    - id: legacy-recovery
+      title: Legacy recovery requires an operator claim.
+      given:
+        - type: state
+          value: The old v1 recovery slot exists alongside a verified access context.
+      when: The workspace initializes and offers legacy handling.
+      then:
+        - type: expectation
+          value: The old slot is neither auto-restored nor overwritten; a reader cannot
+            claim it, and an operator must explicitly claim or discard it.
+    - id: scoped-recovery-write-failure
+      title: Storage failure cannot silently complete Lock.
+      given:
+        - type: state
+          value: An operator has applied changes and local recovery cannot write.
+      when: The user deliberately locks the workspace.
+      then:
+        - type: expectation
+          value: Retry or deliberate discard is required; cancellation retains the active
+            state without claiming successful protection.

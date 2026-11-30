@@ -1,0 +1,31 @@
+flow:
+  id: discard-desktop-local-draft
+  description: Remove only an explicitly selected desktop-local record after confirmation.
+  inputs:
+    - recordKey
+    - discardDecision
+  outputs:
+    - discardOutcome
+  steps:
+    - id: validate-desktop-record-key
+      requires:
+        - recordKey
+      provides:
+        - validatedKey
+      critical: true
+      onError: fail
+    - id: confirm-deliberate-removal
+      requires:
+        - validatedKey
+        - discardDecision
+      provides:
+        - confirmedKey
+      critical: true
+      onError: fail
+    - id: remove-and-confirm-selected-record
+      requires:
+        - confirmedKey
+      provides:
+        - discardOutcome
+      critical: true
+      onError: fail

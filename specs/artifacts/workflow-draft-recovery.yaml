@@ -1,0 +1,165 @@
+artifact:
+  id: workflow-draft-recovery
+  description: Scoped v2 applied draft recovery with deliberate legacy claim.
+  version: 1.0.0
+  fields:
+    - name: formatVersion
+      type: enum
+      required: true
+      values:
+        - v2
+    - name: workspaceId
+      type: string
+      required: true
+    - name: principalId
+      type: enum
+      required: true
+      values:
+        - local-reader
+        - local-operator
+    - name: capturedAt
+      type: timestamp
+      required: true
+    - name: frame
+      type: object
+      required: true
+      fields:
+        - name: draft
+          type: object
+          required: true
+          fields:
+            - name: id
+              type: string
+              required: true
+            - name: name
+              type: string
+              required: true
+            - name: nodes
+              type: array
+              required: true
+              items:
+                type: object
+                fields:
+                  - name: id
+                    type: string
+                    required: true
+                  - name: label
+                    type: string
+                    required: true
+                  - name: kind
+                    type: enum
+                    required: true
+                    values:
+                      - input
+                      - agent
+                      - condition
+                      - output
+                  - name: operation
+                    type: enum
+                    required: false
+                    values:
+                      - plan
+                      - review
+                  - name: personaId
+                    type: reference
+                    required: false
+                    references:
+                      artifact: agent-persona
+                      field: id
+            - name: connections
+              type: array
+              required: true
+              items:
+                type: object
+                fields:
+                  - name: id
+                    type: string
+                    required: true
+                  - name: sourceNodeId
+                    type: string
+                    required: true
+                  - name: sourcePort
+                    type: string
+                    required: true
+                  - name: targetNodeId
+                    type: string
+                    required: true
+                  - name: targetPort
+                    type: string
+                    required: true
+        - name: selectedNodeId
+          type: reference
+          required: false
+          references:
+            artifact: workflow-draft
+            field: nodes.id
+    - name: rememberedSaved
+      type: object
+      required: false
+      fields:
+        - name: draft
+          type: object
+          required: true
+          fields:
+            - name: id
+              type: string
+              required: true
+            - name: name
+              type: string
+              required: true
+            - name: nodes
+              type: array
+              required: true
+              items:
+                type: object
+                fields:
+                  - name: id
+                    type: string
+                    required: true
+                  - name: label
+                    type: string
+                    required: true
+                  - name: kind
+                    type: enum
+                    required: true
+                    values:
+                      - input
+                      - agent
+                      - condition
+                      - output
+                  - name: operation
+                    type: enum
+                    required: false
+                    values:
+                      - plan
+                      - review
+                  - name: personaId
+                    type: reference
+                    required: false
+                    references:
+                      artifact: agent-persona
+                      field: id
+            - name: connections
+              type: array
+              required: true
+              items:
+                type: object
+                fields:
+                  - name: id
+                    type: string
+                    required: true
+                  - name: sourceNodeId
+                    type: string
+                    required: true
+                  - name: sourcePort
+                    type: string
+                    required: true
+                  - name: targetNodeId
+                    type: string
+                    required: true
+                  - name: targetPort
+                    type: string
+                    required: true
+        - name: revision
+          type: string
+          required: true

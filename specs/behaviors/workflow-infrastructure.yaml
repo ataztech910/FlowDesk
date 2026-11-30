@@ -1,0 +1,283 @@
+behavior:
+  id: workflow-infrastructure
+  description: Observable access, bounded execution, duplicate handling, and
+    response-isolation contracts.
+  version: 1.0.0
+  covers:
+    - kind: policy
+      ref: require-workflow-route-access
+    - kind: policy
+      ref: require-workflow-api-access
+    - kind: policy
+      ref: exclude-workflow-runtime-secrets
+    - kind: policy
+      ref: bound-workflow-execution
+    - kind: policy
+      ref: deduplicate-workflow-submission
+    - kind: policy
+      ref: bound-workflow-submission-retry
+    - kind: policy
+      ref: bound-workflow-result-retry
+    - kind: policy
+      ref: prevent-workflow-response-storage
+    - kind: policy
+      ref: isolate-workflow-access-context
+    - kind: interface
+      ref: workflow-editor
+    - kind: flow
+      ref: submit-workflow-run
+    - kind: flow
+      ref: get-workflow-run
+    - kind: flow
+      ref: accept-editor-service-result
+  scenarios:
+    - id: missing-access
+      title: Missing access rejects a protected read.
+      given:
+        - type: state
+          value: No valid workspace credential is supplied.
+      when: The library is requested directly.
+      then:
+        - type: expectation
+          value: HTTP 401 unauthenticated is returned before protected repository access;
+            no credential is echoed.
+    - id: reader-write
+      title: Reader capability cannot save or execute.
+      given:
+        - type: state
+          value: A verified reader can retrieve the workspace library.
+      when: The reader attempts persona PUT, workflow PUT, or run POST directly.
+      then:
+        - type: expectation
+          value: Each attempt returns HTTP 403 forbidden with zero writes and executor
+            calls; the authorized editor draft remains.
+    - id: operator-admitted
+      title: An operator can use the existing saved-revision journey.
+      given:
+        - type: state
+          value: An operator has verified access and a valid saved workflow.
+      when: The operator saves and submits a bounded workflow with a new submission
+        ID.
+      then:
+        - type: expectation
+          value: A confirmed revision is used, HTTP 201 returns a validated terminal
+            receipt, and its snapshot remains independently retrievable.
+    - id: route-prerequisite
+      title: Navigation checks the grant before the editor mounts.
+      given:
+        - type: state
+          value: The browser has no verified access context.
+      when: The user opens /workflows directly.
+      then:
+        - type: expectation
+          value: The access page is shown before library loading; verified server metadata
+            determines the eventual capabilities.
+    - id: secret-exclusion
+      title: Configured secrets do not enter retained data or diagnostics.
+      given:
+        - type: state
+          value: Synthetic access credentials and a configured-secret sentinel are
+            available only to the runtime owner.
+      when: The permitted journey and controlled failures are exercised.
+      then:
+        - type: expectation
+          value: Configured sentinels are absent from browser persistence, domain
+            payloads, snapshots, responses, diagnostics, and executor
+            environment; only the authorized request credential channel is
+            permitted.
+    - id: cancel-access-switch
+      title: Cancelling an access change preserves unfinished work.
+      given:
+        - type: state
+          value: Applied edits and unapplied form input exist in an operator context.
+      when: The user starts Lock or credential replacement and cancels discard.
+      then:
+        - type: expectation
+          value: The current grant, frame, form values, history, and recovery state
+            remain; no new context is activated.
+    - id: access-epoch
+      title: A new verified context rejects old callbacks and data.
+      given:
+        - type: state
+          value: The old access epoch contains library values, a draft, and an inspected
+            run.
+      when: The user resolves unfinished work and activates another verified
+        principal, then an old completion arrives.
+      then:
+        - type: expectation
+          value: The new editor receives no old library, graph, run, notice, retry state,
+            or completion; only matching scoped recovery may be offered.
+    - id: access-lost
+      title: Unexpected denial suspends the workspace without exposing the draft
+        elsewhere.
+      given:
+        - type: state
+          value: Accepted in-memory edits exist when a credential becomes invalid.
+      when: A protected request returns HTTP 401.
+      then:
+        - type: expectation
+          value: Protected UI and requests are suspended; retained edits require the same
+            verified scope or explicit discard before switching.
+    - id: legacy-recovery
+      title: Legacy recovery requires an operator claim.
+      given:
+        - type: state
+          value: The old v1 recovery slot exists alongside a verified access context.
+      when: The workspace initializes and offers legacy handling.
+      then:
+        - type: expectation
+          value: The old slot is neither auto-restored nor overwritten; a reader cannot
+            claim it, and an operator must explicitly claim or discard it.
+    - id: scoped-recovery-write-failure
+      title: Storage failure cannot silently complete Lock.
+      given:
+        - type: state
+          value: An operator has applied changes and local recovery cannot write.
+      when: The user deliberately locks the workspace.
+      then:
+        - type: expectation
+          value: Retry or deliberate discard is required; cancellation retains the active
+            state without claiming successful protection.
+    - id: execution-size
+      title: Oversized runnable work is rejected before registration.
+      given:
+        - type: state
+          value: A structurally valid saved workflow or normalized idea exceeds a declared
+            execution size limit.
+      when: An operator submits it with an unused submission ID.
+      then:
+        - type: expectation
+          value: HTTP 422 execution-limit is returned with no new run, submission binding,
+            or executor call.
+    - id: capacity
+      title: Capacity rejects new work without queueing it.
+      given:
+        - type: state
+          value: One execution is active in the workspace.
+      when: An operator submits another valid operation with a different submission
+        ID.
+      then:
+        - type: expectation
+          value: HTTP 429 execution-capacity is returned without registration or queued
+            work.
+    - id: deadline
+      title: Execution expiry ends the worker before terminal confirmation.
+      given:
+        - type: state
+          value: A controlled educational adapter continues beyond its execution deadline.
+      when: The server deadline expires.
+      then:
+        - type: expectation
+          value: The executor is terminated and exit is confirmed before the failed
+            execution-timeout record is committed and capacity released; late
+            output cannot replace it.
+    - id: terminal-replay
+      title: An identical terminal submission reuses the retained receipt.
+      given:
+        - type: state
+          value: A run and its scoped submission binding are durably terminal; the library
+            may since have changed.
+      when: The operator repeats the same submission ID and normalized request.
+      then:
+        - type: expectation
+          value: HTTP 200 returns the original receipt and snapshot with zero additional
+            executor calls or run registrations.
+    - id: pending-duplicate
+      title: Concurrent duplicates do not execute twice.
+      given:
+        - type: state
+          value: An operation is registered and still running.
+      when: The same authorized principal repeats its submission ID and normalized
+        request.
+      then:
+        - type: expectation
+          value: HTTP 409 submission-pending identifies the original run; no second
+            executor is dispatched and explicit GET remains available.
+    - id: identity-conflict
+      title: A submission ID cannot confirm another payload.
+      given:
+        - type: state
+          value: A scoped submission ID already binds a run.
+      when: The operator reuses it with another workflow, revision, or normalized
+        idea.
+      then:
+        - type: expectation
+          value: HTTP 409 submission-conflict leaves the existing run and snapshot
+            unchanged.
+    - id: restart-replay
+      title: Restart retains the duplicate decision without re-execution.
+      given:
+        - type: state
+          value: A registered run and submission binding survive an actual backend
+            restart.
+      when: The same operator recovers that submission after startup recovery.
+      then:
+        - type: expectation
+          value: A terminal or interrupted original record is returned without new
+            execution; malformed or conflicting persisted bindings fail startup
+            visibly.
+    - id: uncertain-post
+      title: Explicit recovery preserves identity after response loss.
+      given:
+        - type: state
+          value: The first submission completed on the server but its response was
+            deliberately lost.
+      when: The operator chooses the single permitted submission recovery.
+      then:
+        - type: expectation
+          value: The same frozen submission ID and payload are sent, the original receipt
+            is recovered, and request observations show zero automatic POST
+            retries.
+    - id: post-budget
+      title: A consumed recovery budget does not allocate another identity.
+      given:
+        - type: state
+          value: Both permitted POST attempts ended without a trustworthy receipt.
+      when: The user reaches the exhausted recovery state.
+      then:
+        - type: expectation
+          value: Uncertainty remains explicit; no third POST or replacement submission
+            identity is generated automatically.
+    - id: get-budget
+      title: Result retries retrieve the same run without submission.
+      given:
+        - type: state
+          value: A known run inspection experiences controlled retrieval failures.
+      when: The user uses the available explicit result retries.
+      then:
+        - type: expectation
+          value: At most three GET attempts use that run ID and the original submission
+            expectations, with zero POST and no invented terminal failure.
+    - id: wait-vs-execution
+      title: A client wait deadline does not establish execution outcome.
+      given:
+        - type: state
+          value: A submitted request has no trustworthy response before its client wait
+            expires.
+      when: The wait deadline is reached.
+      then:
+        - type: expectation
+          value: The editor reports uncertain submission and offers only the permitted
+            same-identity recovery; it does not mark the run execution-timeout.
+    - id: no-store
+      title: Protected successes and rejections disallow response storage.
+      given:
+        - type: state
+          value: The API receives authorized and unauthorized requests.
+      when: The corresponding replies are inspected.
+      then:
+        - type: expectation
+          value: Every reply declares no-store and no application response cache is
+            populated or reused across access epochs.
+    - id: failure-kind
+      title: Recorded provider failure differs from unreachable backend.
+      given:
+        - type: state
+          value: One controlled adapter yields provider-failure and a separate retrieval
+            encounters unreachable transport.
+      when: The user inspects both outcomes.
+      then:
+        - type: expectation
+          value: The first is a validated failed run explicitly labeled controlled; the
+            second leaves execution status unknown and preserves retrieval
+            context.

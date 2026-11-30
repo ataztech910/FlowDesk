@@ -1,0 +1,23 @@
+policy:
+  id: isolate-adk-agent-execution
+  description: Keep Claude completions within an owned local process lifetime and an explicit
+    single-provider boundary.
+  version: 1.0.0
+  applies_to:
+    kind: flow
+    name: execute-adk-workflow
+  action:
+    type: isolate-agent-execution
+    profile: flowdesk-adk-claude-v1
+    provider_chain:
+      - claude
+    session_scope: run-node
+    max_agent_nodes: 2
+    max_llm_calls_per_node: 1
+    node_deadline_ms: 45000
+    termination_grace_ms: 5000
+    automatic_retries: 0
+    tool_access: none
+    authentication_owner: host-claude-cli
+    completion_mode: nonstreaming
+    invalid_output: invalid-model-output

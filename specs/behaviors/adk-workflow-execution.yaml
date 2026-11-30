@@ -1,0 +1,226 @@
+behavior:
+  id: adk-workflow-execution
+  description: Observable admission, execution, failure, replay and inspection of the supported
+    Claude runtime.
+  version: 0.1.0
+  covers:
+    - kind: flow
+      ref: submit-workflow-run
+    - kind: flow
+      ref: execute-adk-workflow
+    - kind: interface
+      ref: workflow-editor
+    - kind: artifact
+      ref: workflow-run
+    - kind: artifact
+      ref: workflow-run-receipt
+    - kind: policy
+      ref: select-workflow-runtime
+    - kind: policy
+      ref: isolate-adk-agent-execution
+    - kind: policy
+      ref: bound-adk-workflow-execution
+  scenarios:
+    - id: claude-saved-result
+      title: A Claude run retains its submitted identity and validated outputs.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: A verified operator has saved the supported product-plan graph and claude/sonnet
+            personas without temperature.
+        - type: state
+          value: The configured Claude runtime is available.
+      when: The operator submits the confirmed saved revision.
+      then:
+        - type: expectation
+          value:
+            The retrieved run identifies adk-kitana-claude-v1, the submitted revision and captured
+            personas, and the supported runtime metadata.
+        - type: expectation
+          value:
+            Each completed Agent has a schema-valid output; review preserves the accepted plan and
+            its boolean selects the corresponding Output while the other is skipped.
+    - id: unsupported-runtime-profile
+      title: Unsupported persona parameters are rejected before new execution.
+      tags:
+        - integration
+      given:
+        - type: state
+          value:
+            A saved product-plan graph references a persona with an unsupported provider, model or
+            explicit temperature.
+      when: The operator submits it under the Claude runtime.
+      then:
+        - type: expectation
+          value:
+            The request reports unsupported-runtime-profile without a new run, submission binding or
+            agent dispatch.
+        - type: expectation
+          value: The applied graph and saved persona values remain editable and unchanged.
+    - id: unsupported-adk-topology
+      title: An unsupported graph is not approximated by a different ADK workflow.
+      tags:
+        - integration
+      given:
+        - type: state
+          value:
+            The saved graph is structurally valid but outside the declared six-node product-plan
+            subset.
+      when: The operator submits it under the Claude runtime.
+      then:
+        - type: expectation
+          value: The request reports unsupported-runtime-profile without a new run, binding or agent
+            dispatch.
+    - id: runtime-unavailable
+      title: Missing runtime prerequisites do not fall back to another executor.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: The host selected the Claude executor but its required binary or existing login is
+            unavailable.
+      when: The operator submits a new saved workflow.
+      then:
+        - type: expectation
+          value: The service reports runtime-unavailable and creates no run or binding.
+        - type: expectation
+          value: Neither an educational executor nor another model provider is dispatched.
+    - id: invalid-agent-output
+      title: Malformed or contract-invalid model text becomes a recorded failure.
+      tags:
+        - integration
+      given:
+        - type: state
+          value:
+            A Claude run is registered and its next Agent returns malformed JSON, extra keys, or
+            invalid payload values.
+      when: The returned Agent result is processed.
+      then:
+        - type: expectation
+          value:
+            That Agent fails with invalid-model-output without an output; previously accepted node
+            results remain unchanged and later dependent nodes are skipped.
+        - type: expectation
+          value:
+            The failed run remains retrievable under its original identity and no automatic repair
+            or retry occurs.
+    - id: changed-review-plan
+      title: Review cannot replace the plan it was asked to assess.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: The plan Agent completed with an accepted plan and Reviewer returned a schema-valid
+            review containing a different plan.
+      when: The review result is processed.
+      then:
+        - type: expectation
+          value: Reviewer fails with invalid-model-output, no Condition or Output completes, and the
+            accepted plan remains unchanged.
+    - id: claude-provider-failure
+      title: An admitted provider failure differs from an unreachable FlowDesk backend.
+      tags:
+        - integration
+      given:
+        - type: state
+          value:
+            A run is registered and the selected Claude completion fails or loses authentication
+            during execution.
+      when: The provider outcome is processed.
+      then:
+        - type: expectation
+          value:
+            The affected Agent has provider-failure and no output, dependent nodes are skipped, and
+            the original run is retained as failed.
+        - type: expectation
+          value: The UI describes a recorded execution failure rather than an unreachable FlowDesk
+            service.
+    - id: adk-deadline
+      title: Deadline expiry waits for owned local work before releasing capacity.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: An admitted Agent reaches its declared execution deadline.
+      when: The deadline expires.
+      then:
+        - type: expectation
+          value:
+            The run records execution-timeout after local execution is settled; unfinished nodes
+            have no fabricated output and no new work is queued.
+        - type: expectation
+          value:
+            Capacity is retained until the terminal result is durably confirmed, and feedback makes
+            no promise of remote provider cancellation.
+    - id: runtime-replay
+      title: A matching retained submission is replayed independently of current runtime selection.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: A scoped terminal submission exists and the host runtime selection has changed.
+      when: The same operator repeats the same frozen submission identity and payload.
+      then:
+        - type: expectation
+          value:
+            The original executor, run identity and terminal result are returned without another
+            agent or educational dispatch.
+    - id: retained-executor-read
+      title: Both supported recorded executor identities remain readable.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: An educational record and a Claude record are retained and the backend has restarted.
+      when: The operator retrieves either retained run.
+      then:
+        - type: expectation
+          value: Its original snapshot, executor identity and terminal outcome are returned without
+            redispatch or relabeling.
+    - id: completion-only-runtime
+      title: Persona text cannot grant native CLI tool execution.
+      tags:
+        - integration
+      given:
+        - type: state
+          value: A compatible persona instruction asks for a filesystem or external tool action.
+      when: Its Agent executes in the Claude runtime.
+      then:
+        - type: expectation
+          value:
+            No native CLI or ADK tool is executed, no alternate provider is selected, and only a
+            validated completion or recorded failure is accepted.
+    - id: truthful-runtime-inspection
+      title: The inspector describes the retrieved runtime rather than a fixed educational label.
+      tags:
+        - e2e
+      given:
+        - type: state
+          value: A validated Claude run record is available.
+      when: The operator inspects that run.
+      then:
+        - type: expectation
+          value: The inspector shows its actual executor and recorded model metadata with the node
+            result.
+        - type: expectation
+          value:
+            Educational checklist guidance is not presented as the mechanism producing this Claude
+            result.
+    - id: host-authentication-boundary
+      title: Host CLI authentication remains outside run and browser data.
+      tags:
+        - policy
+      given:
+        - type: state
+          value: The host Claude CLI has an existing login and a compatible saved workflow is ready.
+      when: The operator executes the workflow through the Claude runtime.
+      then:
+        - type: expectation
+          value: The runtime uses only the declared host CLI authentication path; credentials do not
+            enter personas, run snapshots, responses, browser persistence or retained
+            diagnostics.
+        - type: expectation
+          value:
+            The request does not install packages, launch interactive login or grant another browser
+            principal access to the host account.

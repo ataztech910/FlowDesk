@@ -1,0 +1,18 @@
+policy:
+  id: bound-workflow-execution
+  description: Bound newly admitted educational execution.
+  version: 2.0.0
+  applies_to:
+    kind: flow
+    name: submit-workflow-run
+  action:
+    type: bound-execution
+    max_active_runs: 1
+    max_nodes: 32
+    max_connections: 64
+    max_idea_codepoints: 4000
+    deadline_ms: 5000
+    overflow: reject
+    deadline_outcome: execution-timeout
+  condition:
+    when: educational-executor-selected
