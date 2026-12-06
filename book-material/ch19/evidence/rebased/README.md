@@ -32,7 +32,7 @@ CI stages, in order: specifications → spec-tests → format → types → angu
 - [Release qualification](release-artifacts/candidate.json): `blocked`, `not-published`, with only the six unverified environment prerequisites.
 - Complete outputs: [verify:specs](verify-specs.log), [verify:ci](verify-ci.log), [verify:evolution](verify-evolution.log), [release:qualify](release-qualify.log).
 
-CI was executed on the final implementation working-tree bytes before their integration commit. Its `gitHead` therefore names the preceding editorial commit; the 352-entry source manifest and source digest identify the actual tested implementation. No captured source bytes were changed after the checks.
+CI was executed on the final implementation working-tree bytes before their integration commit. Its `gitHead` therefore names the preceding editorial commit; the 352-entry source manifest and source digest identify the actual tested implementation. The exact tested source bytes were committed in `a3c64180b97dce02f0de55d9ba7a3013a38a804e`; later documentation-only cleanup is separate and does not constitute a new verification run.
 
 Local project/user-home prefixes in publication copies are replaced with `<workspace>`; command results, values, statuses, identities and all PNG bytes are otherwise unchanged. [Publication manifest](publication-manifest.json) records original and published SHA-256 values for every captured file. Identity digests inside qualification refer to original run artifacts; normalized publication copies are reading copies. Exact raw originals remain local, separate from the published copies.
 

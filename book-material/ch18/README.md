@@ -2,7 +2,7 @@
 
 Source: book repository commit `a39131490fa75c809ff3745e895b49291b0381b5`, directory `drafts/ch18/`.
 
-The four materialization requests and three unchanged evidence files are byte-for-byte copies. In the two JSON files identified below, only absolute local path prefixes were replaced with `<workspace>`. Formatting, other fields and recorded results are unchanged. Both normalized files remain valid JSON and contain no local username.
+Three materialization requests and three unchanged evidence files are byte-for-byte copies; the delivery request has the prose-only correction recorded below. In the two JSON files identified below, only absolute local path prefixes were replaced with `<workspace>`. Formatting, other fields and recorded results are unchanged. Both normalized files remain valid JSON and contain no local username.
 
 ## Files
 
@@ -24,3 +24,11 @@ The four materialization requests and three unchanged evidence files are byte-fo
 | `evidence/qualification-materialization/command-observation.json` | `5f9189a0a5f81c7b83f9176e2a65f4e920c78f3f5e78a26938f43efcd2806704` | `b11801e216ba3d16bdcd307d657b2cb7fe35d1ba3d9e1e1efdfb807a1c07713f` |
 
 No application code, specifications or tests were changed. No application checks were rerun and no evidence was regenerated.
+
+## Editorial correction — 2026-12-06
+
+The delivery request received a prose-only editorial correction; executable behavior and recorded results were not changed.
+
+| File | Original SHA-256 | Current SHA-256 |
+| --- | --- | --- |
+| `.ai/materialization/ch18-angular-delivery.md` | `406968f0c2f4979dfcec9cf72c4e6fff3ab5b0f5b6b1d27a9b7ca727c3028475` | `45ac502afff7d13eb18c3a7ed95cb7c9032f2d90e8fbb821cea10d5c28ed5c94` |
