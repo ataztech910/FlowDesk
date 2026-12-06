@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "checks": [
+    "old-reads-without-rewrite",
+    "desktop-restart-and-handoff",
+    "description-apply-history-validation",
+    "explicit-save-roundtrip",
+    "invalid-record-preservation",
+    "frozen-old-reader-and-historical-runs"
+  ],
+  "screenshots": [
+    {
+      "file": "description-restored.png",
+      "condition": "Fresh browser process, same owned profile, local copy reopened; network online and test host/API running",
+      "sha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    },
+    {
+      "file": "description-applied.png",
+      "condition": "Verified editor after explicit Apply; description-only history and clear/undo checked; server Save not yet performed",
+      "sha256": "151943abba5bfb351139562ad027582ee1560735b45a08d9b355c2c0d44b44f5",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    },
+    {
+      "file": "description-unsupported.png",
+      "condition": "Controlled future-format desktop record rejected in native Angular UI; exact original bytes retained",
+      "sha256": "1070cbe47e4d37c39c3c35cfe45a8360fb751cfb6bc12e5204bfbc12ba8f4811",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    }
+  ],
+  "scope": "Actual built Angular application with isolated API/library and browser profile; old-shape fixtures, no cross-version deployment or model execution",
+  "accessibility": [
+    {
+      "state": "description-restored.png",
+      "version": "4.11.4",
+      "violations": [],
+      "toolSha256": "fb83a4378d978ecb7d2dae48a3a3778a84c971ac692f3afd45d714fba89c0f0d",
+      "scope": "Supplementary author-selected local axe inspection; tool is not an application runtime dependency"
+    },
+    {
+      "state": "description-applied.png",
+      "version": "4.11.4",
+      "violations": [],
+      "toolSha256": "fb83a4378d978ecb7d2dae48a3a3778a84c971ac692f3afd45d714fba89c0f0d",
+      "scope": "Supplementary author-selected local axe inspection; tool is not an application runtime dependency"
+    },
+    {
+      "state": "description-unsupported.png",
+      "version": "4.11.4",
+      "violations": [],
+      "toolSha256": "fb83a4378d978ecb7d2dae48a3a3778a84c971ac692f3afd45d714fba89c0f0d",
+      "scope": "Supplementary author-selected local axe inspection; tool is not an application runtime dependency"
+    }
+  ],
+  "origin": "http://127.0.0.1:65507",
+  "browser": "151.0.7922.34",
+  "sourceManifestSha256": "231ea7dbde52b84a7945f87441bb5290f50a0976d5740b945f0a860f1b7f36f0",
+  "buildDigest": "e9b32d4ead1c81967446c014d9928f3fdd02095c0dcc2e4d7979e5f4d9b4e3e6",
+  "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "explicit-save",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    }
+  ],
+  "pageErrors": [],
+  "profileRestarted": true,
+  "oldLibraryBytesUnchangedOnRead": true,
+  "oldDesktopBytesUnchangedOnOpen": true,
+  "invalidRecordBytesRetained": true,
+  "frozenOldSchemaSha256": "a1cab2f42e1977c30038478bbbad3ba07c37a704cdbe84b7b5bb4b5d8edbe77f",
+  "historicalRunReadWithoutExecution": true,
+  "appliedDescription": "Describe intent before changing code.\nPreserve existing workflow data.",
+  "restoredLocalDescription": "Document the planning purpose.\nKeep applied work recoverable.",
+  "savedRevision": "9afe6af5-172d-4326-ad47-40fe1e48c6af",
+  "originalRevision": "45d93d47-fb1c-4343-9d25-9cc9e276f488",
+  "runPostCount": 0,
+  "modelCalls": 0,
+  "ownedResourcesClosed": true,
+  "temporaryProfileAndDataRemoved": true
+}

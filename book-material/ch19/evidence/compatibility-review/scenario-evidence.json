@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-28",
+  "kind": "Curated evidence map; not automatic semantic coverage proof",
+  "acceptedReceipt": "../materialization/ci-artifacts/summary.json",
+  "scenarios": [
+    {
+      "id": "old-record-new-reader",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "server/persistence.test.mjs",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "new recovery and desktop schemas accept old absence without adding a property",
+        "local reads preserve exact old bytes and reject bad nested description without deletion",
+        "old-reads-without-rewrite"
+      ],
+      "limits": "Selected schema/repository/browser inputs; not an inventory of user records."
+    },
+    {
+      "id": "canonical-input",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "normalizes explicit input without changing internal whitespace or composition",
+        "counts Unicode code points rather than UTF-16 units",
+        "description-apply-history-validation"
+      ],
+      "limits": "Unicode/composition edge cases are focused checks; browser uses bounded representative text."
+    },
+    {
+      "id": "invalid-input",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "clears blank input and rejects non-text values",
+        "does not change a session for unresolved input or invalid description",
+        "description-apply-history-validation"
+      ],
+      "limits": "Browser checks oversized raw form retention; non-string rejection is a pure-helper test."
+    },
+    {
+      "id": "description-only-history",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "description-only change adds one history frame and preserves selection and graph",
+        "state description edits use dirty state and scoped recovery without rewriting saved provenance",
+        "description-apply-history-validation"
+      ],
+      "limits": "History entry count and selection are focused assertions, not screenshot conclusions."
+    },
+    {
+      "id": "canonical-no-op",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts"
+      ],
+      "checks": [
+        "equivalent normalized descriptions are no-op"
+      ],
+      "limits": "Focused transition decision; no separate production-browser storage-write counter for this scenario."
+    },
+    {
+      "id": "clear-undo-redo",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "clear, undo and redo restore value or true absence",
+        "description-apply-history-validation"
+      ],
+      "limits": "Pure check covers complete clear/undo/redo; browser checks clear/undo plus earlier edit undo/redo."
+    },
+    {
+      "id": "local-restart",
+      "sourcePaths": [
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "desktop-restart-and-handoff"
+      ],
+      "limits": "Fresh current browser process, same owned profile, network online and test host/API running; not an old compiled PWA upgrade."
+    },
+    {
+      "id": "provenance-distinct",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "state description edits use dirty state and scoped recovery without rewriting saved provenance",
+        "confirmed desktop write and verified handoff retain distinct applied and saved descriptions",
+        "desktop-restart-and-handoff"
+      ],
+      "limits": "Focused handoff uses two nonempty values; browser checks applied text versus remembered old absence before restart."
+    },
+    {
+      "id": "explicit-save",
+      "sourcePaths": [
+        "server/persistence.test.mjs",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "description: local API and repository retain canonical Unicode text",
+        "explicit-save-roundtrip"
+      ],
+      "limits": "Matched current client/API; one Save PUT and changed revision. Not mixed-version deployment."
+    },
+    {
+      "id": "legacy-claim",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts"
+      ],
+      "checks": [
+        "legacy claim preserves description but still requires explicit verified operator scope"
+      ],
+      "limits": "Synthetic descriptive v1 input; selected access/scope/preservation assertions, no new atomic/readback guarantee or historical-writer claim."
+    },
+    {
+      "id": "old-run-read",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "server/runs.test.mjs",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "reads a historical run without adding metadata or changing input",
+        "retains new snapshot metadata without changing execution payloads",
+        "description: old and descriptive historical run snapshots read without execution",
+        "frozen-old-reader-and-historical-runs"
+      ],
+      "limits": "Historical fixture validation/read only; no new provider execution."
+    },
+    {
+      "id": "invalid-record-preserved",
+      "sourcePaths": [
+        "src/app/workflow-editor/state/workflow-description.spec.ts",
+        "server/persistence.test.mjs",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "local reads preserve exact old bytes and reject bad nested description without deletion",
+        "description: invalid input cannot replace an accepted saved workflow",
+        "invalid-record-preservation"
+      ],
+      "limits": "New checks select nested invalid description, invalid API values and controlled future desktop format. Not exhaustive JSON/scope/graph/size/storage fault injection."
+    },
+    {
+      "id": "pending-input",
+      "sourcePaths": [
+        "src/app/desktop-pwa/desktop-delivery.spec.ts",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "keeps unapplied local description when update discard is cancelled",
+        "keeps unapplied description when update discard is cancelled",
+        "description-apply-history-validation"
+      ],
+      "limits": "Selected update cancellation and browser Lock cancellation. Not exhaustive navigation and storage-failure permutations for description."
+    },
+    {
+      "id": "old-reader-new-record",
+      "sourcePaths": [
+        "server/persistence.test.mjs",
+        "scripts/verify-workflow-evolution.mjs"
+      ],
+      "checks": [
+        "description: frozen old strict reader rejects new metadata without mutation",
+        "frozen-old-reader-and-historical-runs"
+      ],
+      "limits": "Frozen previous draft schema, not an old compiled application or supported downgrade."
+    }
+  ]
+}

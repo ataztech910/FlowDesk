@@ -1,0 +1,290 @@
+{
+  "date": "2026-11-26",
+  "status": "passed",
+  "scope": "Curated source dependency/ownership inspection, not a complete reference graph or runtime compatibility test",
+  "sourcePathsMatched": 324,
+  "workspaceVersion": "1.14.0",
+  "workspaceEntries": 159,
+  "inventory": [
+    {
+      "path": "specs/artifacts/workflow-draft.yaml",
+      "sha256": "f2b63c80a6c89888fb220c3b709bd8f583ad3ac81f48f33666308f8a481ce710",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/artifacts/workflow-draft-recovery.yaml",
+      "sha256": "c4538d01b44d5a0462f92425e63d7414ba98ae86cf67acc1edb58e5eb609b036",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/artifacts/desktop-local-draft.yaml",
+      "sha256": "adb4b8003ef5a7a2173d2e53b208c2e31a9215639a3d4a5eae27282807029fb9",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/flows/apply-workflow-edit.yaml",
+      "sha256": "eadd123b88e88b1116ec865afd675bdc3fbf76a46b3a1bd0d51a0f5bb805a2cb",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/flows/move-workflow-history.yaml",
+      "sha256": "144de727fb4e843ff14d7c03723b8a8a0bf1bafca05254fe266759e5927658ae",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/flows/restore-workflow-draft.yaml",
+      "sha256": "086d7bc2f40757f023b3d8314fa97177f525ba1b0af3cfe5e404db702de773c7",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/flows/save-workflow-definition.yaml",
+      "sha256": "8c27800a129dcdaf3ba23f11436f65f5888e16e255282254353c8ca37d5053d0",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/flows/handoff-desktop-local-draft.yaml",
+      "sha256": "0da86775c63f070ab9bb0565a898920e4f3fa4834dd5f3d30597fd99f67180ab",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/interfaces/workflow-editor.yaml",
+      "sha256": "72042d3b1c28ef088a45fee1711e02e117165ed6c3009a4c51455bf84d02f8fe",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "specs/interfaces/desktop-local-workspace.yaml",
+      "sha256": "f9b00b190c5a49590d37d2ef83b3e8579e0d1829036bacd3487a10401a0ef799",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "src/app/workflow-editor/workflow-draft.schema.ts",
+      "sha256": "e7d2b530f7af2f074c66b90f7ea321f6b3b511b19cd30c47550efd07eaf44cb1",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/workflow-draft.ts",
+      "sha256": "6daa99174f3430a28527dc6fc7e403f1e1622cbcf65c411725fc512fe721ccb6",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-editing-frame.schema.ts",
+      "sha256": "1106dd3bb7d011230a10615a9a89cda7ce577e1404f020e750b12393d881b68f",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-editing-frame.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-editing-transitions.ts",
+      "sha256": "3df4d35970f779cd5ce0a37ed48a3f4c03dd1b3eafeaadab7e78194e91a5fc20",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/apply-workflow-edit.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-history-transitions.ts",
+      "sha256": "0731fa111e52355950374149f5e41e77581986e45b365d289adfeb72e2f984b0",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/move-workflow-history.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-draft-recovery.schema.ts",
+      "sha256": "1ba1f16fa179e023c426663678c3bfc3fb4e4c5caee09749be70b5f390becf6b",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-draft-recovery.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-draft-recovery-storage.ts",
+      "sha256": "d1e9f044b13d1d2ea716e867bc6f0927e14235c75e0510fe810e4a3029090e93",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/restore-workflow-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/state/workflow-editor-state.ts",
+      "sha256": "ac8281c835430b0a434752fc736363c9f2e5f7232e0007e34e0b00c097aa04a8",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/apply-workflow-edit.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/persistence/saved-workflow.schema.ts",
+      "sha256": "4bf9253d497f3a100bf091e49320c752f15c5dfcd541bed92f2435fbe3709a05",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/saved-workflow.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/persistence/save-workflow-definition.ts",
+      "sha256": "ae369e2faf8514a0e6f9a0fbea8fb84082d8c3406e517902bc2d48f93b356ba1",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/save-workflow-definition.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/persistence/load-workflow-library.ts",
+      "sha256": "90d08080f5285bbd693663fa44c131b717a75481c2db72becf4eaf85de570162",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/load-workflow-library.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/workflow-editor/runs/workflow-run.schema.ts",
+      "sha256": "5a47f91ad901c9f2286957011e98a1d90f5ba7a8d9b42c9339f6edea80d00006",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-run.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/desktop-pwa/desktop-draft.schema.ts",
+      "sha256": "ac91f8d4e7b00deda786c7f6d93e138ec06eb7d332e2dfa40c1ff83c5522b646",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/desktop-local-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/desktop-pwa/desktop-draft-storage.ts",
+      "sha256": "e528ff6e392140c0ee3f386fd8f42c8f914554e28fc48aae7a45372a4bcc0237",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/desktop-local-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/desktop-pwa/desktop-draft-reconnect.ts",
+      "sha256": "07cae3d2cd858a4c9217a85e15a878542bf0d78cb371f7b56d7d52b210d69b97",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/reconnect-desktop-local-draft.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "src/app/desktop-pwa/desktop-local-workspace.ts",
+      "sha256": "6960e9653288a36187c59541a4c0b2cee127c5c9c930ae2edc354ea4903823f9",
+      "primaryOwner": {
+        "kind": "interface",
+        "ref": "specs/interfaces/desktop-local-workspace.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "server/contracts.mjs",
+      "sha256": "a1cab2f42e1977c30038478bbbad3ba07c37a704cdbe84b7b5bb4b5d8edbe77f",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "server/repository.mjs",
+      "sha256": "69bdc671e7557dc2c4d0ab40d1c2b59a1cb26180e744bd9df5f075232261d2a0",
+      "primaryOwner": null,
+      "ownershipMeaning": "Not a generated output claimed by this Workspace map; no owner inferred"
+    },
+    {
+      "path": "server/run-contracts.mjs",
+      "sha256": "9ba0aabacc5e912422f46895b7ecb0333e442b5e667e99698257072db7b36b0b",
+      "primaryOwner": {
+        "kind": "artifact",
+        "ref": "specs/artifacts/workflow-run.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    },
+    {
+      "path": "server/run-repository.mjs",
+      "sha256": "7f5a39d2780ed8f7a5c85c9621cdffc5140d8952fd747c9cf83983d516756054",
+      "primaryOwner": {
+        "kind": "flow",
+        "ref": "specs/flows/submit-workflow-run.yaml"
+      },
+      "ownershipMeaning": "Declared Workspace primary owner"
+    }
+  ],
+  "interfaceMappings": [
+    {
+      "action": "rename-workflow",
+      "flow": "apply-workflow-edit",
+      "inputs": {
+        "editingSession": "context.editingSession",
+        "editRequest": "action.editRequest",
+        "inputDecision": "context.inputDecision"
+      }
+    },
+    {
+      "action": "apply-local-edit",
+      "flow": "apply-workflow-edit",
+      "inputs": {
+        "editingSession": "action.editingSession",
+        "editRequest": "action.editRequest",
+        "inputDecision": "action.inputDecision"
+      }
+    }
+  ],
+  "selectedEvolution": {
+    "status": "proposed-not-specified-or-implemented",
+    "field": "optional workflow description",
+    "newFlow": "apply-workflow-description",
+    "nextDecisions": [
+      "Input normalization and bounds",
+      "Supported old/new reader and writer directions",
+      "Stored format identification and conversion requirements",
+      "Explicit Interface actions and Flow input bindings",
+      "Affected owners and evidence for applied edits, history, restoration, save and old run records"
+    ]
+  },
+  "findings": [
+    "sameDraft compares declaredDraft, which enumerates existing fields and currently omits the proposed description.",
+    "Editing, persisted and backend draft schemas are separate consumers with strict boundaries.",
+    "Both frame.draft and optional rememberedSaved.draft must be considered in recovery/desktop records.",
+    "Legacy v1 claim requires writable verified scope and does not constitute a general future-format migration.",
+    "Run-record readers embed saved workflow shapes; metadata evolution must preserve old snapshots without re-execution."
+  ],
+  "applicationEdited": false,
+  "newSpecsInstalled": false,
+  "userBrowserRecordsRead": false,
+  "suitesRerun": false,
+  "buildRerun": false,
+  "cloudAccountsAccessed": false,
+  "modelCalls": 0
+}
