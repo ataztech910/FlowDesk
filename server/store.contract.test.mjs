@@ -26,6 +26,34 @@ export function registerStoreContract(name, create) {
     assert.deepEqual(await store.list('runs/'), ['runs/one.json', 'runs/two.json']);
     await store.flush();
   });
+  test(`${name}: workflow descriptions survive repository storage without rewriting old reads`, async (t) => {
+    const { Repository } = await import('./repository.mjs');
+    const store = assertStore(await create(t));
+    const repository = new Repository(undefined, { store });
+    const draft = { id: 'old-workflow', name: 'Old workflow', nodes: [], connections: [] };
+    const original = JSON.stringify(
+      { personas: [], workflows: [{ draft, revision: 'old' }] },
+      null,
+      3,
+    );
+    await store.write('library.json', original);
+    assert(!Object.hasOwn((await repository.read()).workflows[0].draft, 'description'));
+    assert.equal(await store.read('library.json'), original);
+    const description = '😀'.repeat(1000);
+    const saved = await repository.saveWorkflow({ ...draft, description });
+    await store.flush();
+    const reopened = new Repository(undefined, { store });
+    assert.deepEqual((await reopened.read()).workflows[0], saved);
+    assert.equal(
+      JSON.parse(await store.read('library.json')).workflows[0].draft.description,
+      description,
+    );
+    const before = await store.read('library.json');
+    for (const invalid of [null, '', ' padded ', 'a\rb', '😀'.repeat(1001)]) {
+      await assert.rejects(repository.saveWorkflow({ ...draft, description: invalid }));
+      assert.equal(await store.read('library.json'), before);
+    }
+  });
   test(`${name}: serialized updates do not lose writes and rejected work does not poison queue`, async (t) => {
     const store = await create(t);
     await store.write('counter.json', '0');
@@ -116,7 +144,10 @@ test('domain repositories accept a Store with no filesystem directory and replay
   ).initial;
   const library = new Repository(undefined, { store });
   for (const p of fixture.snapshot.personas) await library.savePersona(p);
-  const saved = await library.saveWorkflow(fixture.snapshot.workflow.draft);
+  const saved = await library.saveWorkflow({
+    ...fixture.snapshot.workflow.draft,
+    description: 'Store-backed run purpose',
+  });
   const runtime = {
     executor: 'educational-v1',
     admit() {},
@@ -141,5 +172,13 @@ test('domain repositories accept a Store with no filesystem directory and replay
     },
   });
   assert.deepEqual(await another.submit(request, scope), receipt);
+  assert.equal(
+    (await another.read(receipt.runId)).snapshot.workflow.draft.description,
+    saved.draft.description,
+  );
+  assert.equal(
+    JSON.parse(data.get('runs/' + receipt.runId + '.json')).snapshot.workflow.draft.description,
+    saved.draft.description,
+  );
   assert.equal(data.size, 2);
 });

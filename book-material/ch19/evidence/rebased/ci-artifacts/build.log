@@ -1,0 +1,30 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names                   |  Raw size | Estimated transfer size
+chunk-A43GIURD.js   | -                       | 545.70 kB |                99.37 kB
+chunk-R64QTTGX.js   | -                       | 146.03 kB |                43.05 kB
+chunk-TS4NHH7I.js   | -                       |  20.28 kB |                 5.74 kB
+chunk-GOEFO63F.js   | -                       |   8.36 kB |                 2.62 kB
+main-IOY23ODU.js    | main                    |   1.52 kB |               758 bytes
+chunk-Q7L6LLAK.js   | -                       | 687 bytes |               687 bytes
+styles-5INURTSO.css | styles                  |   0 bytes |                 0 bytes
+
+                    | Initial total           | 722.58 kB |               152.22 kB
+
+Lazy chunk files    | Names                   |  Raw size | Estimated transfer size
+chunk-F76WZXZW.js   | workflow-editor         |  82.67 kB |                19.90 kB
+chunk-JQP44HFM.js   | -                       |  35.27 kB |                 7.46 kB
+chunk-UALJWOFZ.js   | -                       |  24.80 kB |                 7.03 kB
+chunk-LVWBWAID.js   | desktop-local-workspace |  19.85 kB |                 5.52 kB
+chunk-SAVN5FYP.js   | task-dashboard          |   7.25 kB |                 2.04 kB
+chunk-ZQXAI6AH.js   | dashboard               |   6.35 kB |                 1.77 kB
+chunk-4GGKHLEU.js   | workspace-access-page   |   3.97 kB |                 1.59 kB
+chunk-AGOUSVBZ.js   | workflow-routes         | 225 bytes |               225 bytes
+
+Application bundle generation complete. [6.733 seconds] - 2026-12-06T15:09:10.517Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 222.58 kB with a total of 722.58 kB.
+
+
+Output location: <workspace>/dist/flowdesk
+

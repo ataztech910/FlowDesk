@@ -1,0 +1,59 @@
+{
+  "baseCommit": "341401eb3d4539732f357f47fbcbfb1c23ff1c9f",
+  "implementationSourceCommit": "cfe0e4c57ba5ccfb2bc2dced35f6d715489281f5",
+  "implementationSourceBaseCommit": "8ac103041a3bbdda94ed2e50ffa3236ba5505ec1",
+  "editorialCommit": "749679912da78d6306cdd81d32aafd17dc61099f",
+  "sourcePaths": 352,
+  "sourceDigest": "4cc00b918d7d17fc97d5daac0869fdebb3d5fa1ac4dce664dd30bbd1ecfd2d20",
+  "ciStatus": "passed",
+  "ciStages": [
+    "specifications",
+    "spec-tests",
+    "format",
+    "types",
+    "angular",
+    "backend",
+    "build",
+    "browser",
+    "desktop-shell",
+    "desktop-local",
+    "desktop-update",
+    "angular-delivery",
+    "workflow-evolution"
+  ],
+  "testCounts": {
+    "specDeliveryQualification": 90,
+    "angular": 219,
+    "backend": 95
+  },
+  "workspace": {
+    "version": "1.16.0",
+    "entries": 175,
+    "primaryOwnerAssignments": 175,
+    "current": 172,
+    "planned": 3,
+    "original159PrimaryOwnersPreserved": 159,
+    "mainPrimaryOwnersPreserved": 170,
+    "chapter19PrimaryOwnersPreserved": 164
+  },
+  "yamlSpecifications": 102,
+  "initialBundleKilobytes": 722.58,
+  "initialBudgetKilobytes": 500,
+  "standaloneEvolutionStatus": "passed",
+  "evolutionGroups": 6,
+  "releaseStatus": "blocked",
+  "releaseBlockers": [
+    "target.unverified:api-routing-and-access",
+    "target.unverified:claude-runtime-and-authentication",
+    "target.unverified:cloud-run-ingress",
+    "target.unverified:durable-data-and-concurrency",
+    "target.unverified:firebase-project-and-site",
+    "target.unverified:restart-and-termination"
+  ],
+  "publicationStatus": "not-published",
+  "screenshots": {
+    "19.4": "evolution-rerun/description-applied.png",
+    "19.5": "evolution-rerun/description-restored.png",
+    "19.6": "evolution-rerun/description-unsupported.png"
+  }
+}

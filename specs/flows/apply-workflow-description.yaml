@@ -1,0 +1,28 @@
+flow:
+  id: apply-workflow-description
+  description: Normalize description input and apply one edit through existing history coordination.
+  inputs:
+    - editingSession
+    - description
+    - inputDecision
+  outputs:
+    - updatedSession
+  steps:
+    - id: guard-and-normalize-description
+      requires:
+        - editingSession
+        - description
+        - inputDecision
+      provides:
+        - descriptionEditRequest
+      critical: true
+      onError: fail
+    - id: apply-existing-edit-transition
+      requires:
+        - editingSession
+        - descriptionEditRequest
+        - inputDecision
+      provides:
+        - updatedSession
+      critical: true
+      onError: fail

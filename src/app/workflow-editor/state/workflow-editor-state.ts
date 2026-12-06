@@ -1,3 +1,5 @@
+import { applyWorkflowDescription } from './apply-workflow-description';
+import type { EditingDecision } from './workflow-editing-transitions';
 import { DesktopDraftStorage } from '../../desktop-pwa/desktop-draft-storage';
 import { DesktopDraftHandoff } from '../../desktop-pwa/desktop-draft-reconnect';
 import type { EditorServiceFeedback } from '../feedback/service-feedback';
@@ -361,7 +363,14 @@ export class WorkflowEditorState {
     return true;
   }
   applyEdit(edit: WorkflowEdit): boolean {
-    const result = applyWorkflowEdit(this.sessionState(), edit);
+    return this.commitEditResult(applyWorkflowEdit(this.sessionState(), edit));
+  }
+  applyDescription(description: string, inputDecision: { resolved: boolean }): boolean {
+    return this.commitEditResult(
+      applyWorkflowDescription(this.sessionState(), description, inputDecision),
+    );
+  }
+  private commitEditResult(result: EditingDecision): boolean {
     if (result.kind === 'rejected') {
       this.showGraphFinding(result.message);
       return false;

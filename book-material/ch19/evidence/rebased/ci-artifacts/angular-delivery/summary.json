@@ -1,0 +1,232 @@
+{
+  "scope": "Selected configuration checked in a loopback-only Node rehearsal, not Firebase emulation or cloud acceptance",
+  "checks": [
+    "strict-declaration-and-unverified-target",
+    "api-root-subtree-query-and-controlled-post",
+    "static-assets-and-spa-navigation",
+    "native-angular-api-unavailable-feedback",
+    "worker-resource-cache-distinct-from-http-no-store",
+    "cached-fresh-page-and-local-route-after-host-stop"
+  ],
+  "modelCalls": 0,
+  "publicationStatus": "not-published",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/nested?value=1",
+      "status": 503
+    },
+    {
+      "method": "POST",
+      "path": "/api/probe",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace-access",
+      "status": 503
+    }
+  ],
+  "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+  "buildDigest": "cf2c9163b0743384ff21741d6c1bf2a40a65924d052b3b7249637e9d6b68ec11",
+  "buildFiles": [
+    {
+      "path": "chunk-4GGKHLEU.js",
+      "sha256": "dfbf9942805c593e68a84f6b0d73a72396bf92a23e34556897dc94688dfad942"
+    },
+    {
+      "path": "chunk-A43GIURD.js",
+      "sha256": "a0ba39194f9b4e74a307a9ced16140742d413940c00938737b04844241f4d123"
+    },
+    {
+      "path": "chunk-AGOUSVBZ.js",
+      "sha256": "0da008d68129b9703d88411bf0e54b8f09397bccbaa51c64de22ef99886e901a"
+    },
+    {
+      "path": "chunk-F76WZXZW.js",
+      "sha256": "d32533ecdbf15cd0953595dfaf5fda504c8321320dbe3faaa94f0e294c05aba4"
+    },
+    {
+      "path": "chunk-GOEFO63F.js",
+      "sha256": "3c58dfd11a027f3b5ab04755ad358c73fd15f5ac9acc2ba0589085191eea1cab"
+    },
+    {
+      "path": "chunk-JQP44HFM.js",
+      "sha256": "719e71fed704076b21d580e23390df4f659ea8392cd7e5a2887b574f18501136"
+    },
+    {
+      "path": "chunk-LVWBWAID.js",
+      "sha256": "cc3c1fdcc8b78435bce0d08a1551c03986edba8ab9da6787f85c93c41dfc0e6f"
+    },
+    {
+      "path": "chunk-Q7L6LLAK.js",
+      "sha256": "dc407ee5433c003730dec5c452f488bab1b4ba0ef749629eb0ba2c958635d4fc"
+    },
+    {
+      "path": "chunk-R64QTTGX.js",
+      "sha256": "f4cca7fd6b9841d9ed4fc14e7c8d1fd474cec2a2cfd1b176d3cc71ee80ef52d2"
+    },
+    {
+      "path": "chunk-SAVN5FYP.js",
+      "sha256": "82654074f78dddc79bc730813d77ec1967eb4ef2a3540bfae39e45e218c51b5f"
+    },
+    {
+      "path": "chunk-TS4NHH7I.js",
+      "sha256": "cb694a3658fe3c27a3f93d1bfb34c4b2999a3caa32fd73c022ef1e693f4237f7"
+    },
+    {
+      "path": "chunk-UALJWOFZ.js",
+      "sha256": "acab758492efccd879f293a26597f6aed47f91eec7b3bdf93a56c40e0fbf1041"
+    },
+    {
+      "path": "chunk-ZQXAI6AH.js",
+      "sha256": "970b8ea1cdae0b9f75612bf31394eb475f0f646da5138701e4cdb0f431220560"
+    },
+    {
+      "path": "favicon.ico",
+      "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f"
+    },
+    {
+      "path": "icons/flowdesk-192.png",
+      "sha256": "4c125ecabae8e03f05478a083e19ad2fac89136aaa0f904d990108bdf264c7b3"
+    },
+    {
+      "path": "icons/flowdesk-512.png",
+      "sha256": "8050de714dcfcbd7ee6cead967d4c5b65155e55dfe26e3be79db7631f6f69570"
+    },
+    {
+      "path": "index.html",
+      "sha256": "8d1213e7ad15439b240456e070905663fe3516efa0bc2bac6afd9935f8abe833"
+    },
+    {
+      "path": "main-IOY23ODU.js",
+      "sha256": "373718f41f43731a072cf70e90ab0e7a2570212f2c4e0800fe919a12ab0c6c17"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "44333e3d1a4e796571e64ca86ae280acd265ff3275894bd5335b80a75d76f57e"
+    },
+    {
+      "path": "ngsw-worker.js",
+      "sha256": "80a47b5fdb8ef916846367b05f641ef0d567ac77a5ae9cf90e16c10ef8b76f7d"
+    },
+    {
+      "path": "ngsw.json",
+      "sha256": "663f4ca03ca90ac9686bfb855c088895e0ea574dff6b1d337847843917d5e9e3"
+    },
+    {
+      "path": "safety-worker.js",
+      "sha256": "2df8905dc1736290ab3687df537c491ca59058cd0a1b903f93fb1fb596209cc3"
+    },
+    {
+      "path": "styles-5INURTSO.css",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tasks.json",
+      "sha256": "377d3dd423ff1b089dd1f79db74eb4116f9559482efc5e9c2f7a621a4b4a58d9"
+    },
+    {
+      "path": "worker-basic.min.js",
+      "sha256": "2df8905dc1736290ab3687df537c491ca59058cd0a1b903f93fb1fb596209cc3"
+    }
+  ],
+  "prerequisites": [
+    {
+      "id": "firebase-project-and-site",
+      "state": "unverified"
+    },
+    {
+      "id": "cloud-run-ingress",
+      "state": "unverified"
+    },
+    {
+      "id": "api-routing-and-access",
+      "state": "unverified"
+    },
+    {
+      "id": "durable-data-and-concurrency",
+      "state": "unverified"
+    },
+    {
+      "id": "claude-runtime-and-authentication",
+      "state": "unverified"
+    },
+    {
+      "id": "restart-and-termination",
+      "state": "unverified"
+    }
+  ],
+  "cloudRunTarget": {
+    "serviceId": "flowdesk-api",
+    "region": "europe-west1",
+    "pinTag": true,
+    "state": "proposed-not-provisioned"
+  },
+  "origin": "http://127.0.0.1:55918",
+  "apiSubstitution": "A test-owned plain loopback HTTP peer replaces the proposed Cloud Run target. No cloud request or credential is used.",
+  "browser": "151.0.7922.34",
+  "visibleError": "Access could not be verified. Check the credential and local API availability.",
+  "screenshot": {
+    "file": "delivery-access-unavailable.png",
+    "sha256": "49c68dafac0196fec20b4e3eaed77ebba81d0bc90bdd9b1dabb915c7f105e4e4",
+    "kind": "Native unchanged Angular access UI served by the bounded local config rehearsal; controlled API 503, no hosted/cloud observation"
+  },
+  "cache": {
+    "controller": "http://127.0.0.1:55918/ngsw-worker.js",
+    "caches": [
+      {
+        "name": "ngsw:/:db:control",
+        "urls": [
+          "/manifests",
+          "/assignments",
+          "/latest"
+        ]
+      },
+      {
+        "name": "ngsw:/:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:cache",
+        "urls": [
+          "/chunk-4GGKHLEU.js",
+          "/chunk-A43GIURD.js",
+          "/chunk-AGOUSVBZ.js",
+          "/chunk-F76WZXZW.js",
+          "/chunk-GOEFO63F.js",
+          "/chunk-JQP44HFM.js",
+          "/chunk-LVWBWAID.js",
+          "/chunk-Q7L6LLAK.js",
+          "/chunk-R64QTTGX.js",
+          "/chunk-SAVN5FYP.js",
+          "/chunk-TS4NHH7I.js",
+          "/chunk-UALJWOFZ.js",
+          "/chunk-ZQXAI6AH.js",
+          "/favicon.ico",
+          "/icons/flowdesk-192.png",
+          "/icons/flowdesk-512.png",
+          "/index.html",
+          "/main-IOY23ODU.js",
+          "/manifest.webmanifest",
+          "/styles-5INURTSO.css"
+        ]
+      },
+      {
+        "name": "ngsw:/:db:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:meta",
+        "urls": []
+      }
+    ]
+  },
+  "deliveryHostStopped": true,
+  "hostOutage": {
+    "serviceWorkerResponses": 12,
+    "online": true,
+    "route": "/local-drafts",
+    "condition": "Actual test delivery host stopped; no offline emulation; machine network unchanged"
+  },
+  "runPostCount": 0,
+  "status": "passed",
+  "ownedResourcesClosed": true
+}

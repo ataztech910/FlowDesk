@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "scope": "Two real SW shell versions with identical compiled JS and changed index/appData; real isolated educational API; no run submissions",
+  "checks": [
+    "real-version-ready-and-continue-preserves-input",
+    "cancelled-discard-keeps-input-and-version",
+    "controlled-storage-failure-blocks-reload",
+    "local-frame-restored-on-new-version-without-api",
+    "verified-v2-recovery-requires-fresh-access-without-local-opt-in",
+    "latest-worker-manifest-and-no-domain-writes"
+  ],
+  "browser": "151.0.7922.34",
+  "origin": "http://127.0.0.1:55900",
+  "versions": {
+    "A": {
+      "manifestHash": "628f2069f0da895493e61f0daede7370990aae5d",
+      "indexSha256": "efa14b99eea67465594ccb8673259999fef45a4cdc60f9a7257187854660aacc"
+    },
+    "B": {
+      "manifestHash": "4308a4d5e164977a8847cd8bd4210038ac4a6ec6",
+      "indexSha256": "c30b06fa6c0295debef4e019864dba251babb678ce548bafcc4d3db062bb2955"
+    }
+  },
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/personas/planner"
+    },
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/personas/reviewer"
+    },
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-setup",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "verified-setup",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-update",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "verified-update",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    }
+  ],
+  "pageErrors": [],
+  "runPostCount": 0,
+  "modelCalls": 0,
+  "compiledCodeIdentical": true,
+  "fixtureDifference": "Index release meta plus appData; both ngsw.json manifests generated with installed Angular SW CLI. No second source build or remote deployment.",
+  "storageFailure": "Controlled Storage.setItem refusal, not actual browser quota exhaustion",
+  "installedWindowObserved": false,
+  "finishedAt": "2026-12-06T15:09:29.818Z"
+}

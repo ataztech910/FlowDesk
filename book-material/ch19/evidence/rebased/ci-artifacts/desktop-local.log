@@ -1,0 +1,1 @@
+{"status":"passed","checks":["verified-operator-ui-opt-in","local-name-and-node-edit-without-api","fresh-browser-process-restores-applied-frame","reader-scope-rejected-before-library","explicit-revision-review-without-save","verified-editor-handoff-preserves-local-frame","explicit-save-only-and-cache-credential-isolation"]}

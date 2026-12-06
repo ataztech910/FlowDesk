@@ -1,3 +1,4 @@
+import { draftSchema as oldDraftSchema } from '../fixtures/ch19-old-contracts.mjs';
 import { testAccess, testAccessEnv, authorizedFetch as fetch } from './test-access.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -215,4 +216,43 @@ test('saved persona references survive a real backend process restart', async (t
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { personas: [persona], workflows: [saved] });
   await second.stop();
+});
+
+test('description: old library reads leave exact original bytes untouched', async (t) => {
+  const dir = await directory(t),
+    original = JSON.stringify({ personas: [], workflows: [{ draft, revision: 'old' }] }, null, 3);
+  await writeFile(join(dir, 'library.json'), original);
+  const result = await new Repository(dir).read();
+  assert(!Object.hasOwn(result.workflows[0].draft, 'description'));
+  assert.equal(await readFile(join(dir, 'library.json'), 'utf8'), original);
+});
+test('description: local API and repository retain canonical Unicode text', async (t) => {
+  const repository = new Repository(await directory(t)),
+    origin = await api(t, repository);
+  const description = '😀'.repeat(1000),
+    reply = await put(origin + '/api/workflows/' + draft.id, { ...draft, description });
+  assert.equal(reply.status, 200);
+  assert.equal((await reply.json()).draft.description, description);
+  assert.equal((await repository.read()).workflows[0].draft.description, description);
+});
+test('description: invalid input cannot replace an accepted saved workflow', async (t) => {
+  const repository = new Repository(await directory(t));
+  await repository.saveWorkflow({ ...draft, description: 'Keep' });
+  const before = await repository.read(),
+    origin = await api(t, repository);
+  for (const description of [null, 8, '', ' not canonical ', 'a\rb', '😀'.repeat(1001)]) {
+    assert.equal(
+      (await put(origin + '/api/workflows/' + draft.id, { ...draft, description })).status,
+      400,
+    );
+    assert.deepEqual(await repository.read(), before);
+  }
+});
+test('description: frozen old strict reader rejects new metadata without mutation', () => {
+  assert(oldDraftSchema.safeParse(draft).success);
+  const data = { ...draft, description: 'New notes' },
+    before = JSON.stringify(data);
+  assert(!oldDraftSchema.safeParse(data).success);
+  assert.equal(JSON.stringify(data), before);
+  assert(draftSchema.safeParse(data).success);
 });

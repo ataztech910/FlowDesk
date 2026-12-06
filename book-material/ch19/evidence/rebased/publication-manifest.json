@@ -1,0 +1,269 @@
+{
+  "scope": "SHA-256 of exact command outputs before and after local-path normalization. PNG images are unmodified. Qualification identity digests refer to original run artifacts, not normalized publication copies.",
+  "files": [
+    {
+      "path": "ci-artifacts/angular-delivery/delivery-access-unavailable.png",
+      "originalSha256": "49c68dafac0196fec20b4e3eaed77ebba81d0bc90bdd9b1dabb915c7f105e4e4",
+      "publishedSha256": "49c68dafac0196fec20b4e3eaed77ebba81d0bc90bdd9b1dabb915c7f105e4e4",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/angular-delivery/summary.json",
+      "originalSha256": "90f122b570104edf36a5abd543a6dae8e7134ba605b4762ba281dd0eb2664ad1",
+      "publishedSha256": "90f122b570104edf36a5abd543a6dae8e7134ba605b4762ba281dd0eb2664ad1",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/angular-delivery.log",
+      "originalSha256": "41d6b4e3caf187db0745a4644e09e599e6d812e12467902aada71dedf03bfd0d",
+      "publishedSha256": "41d6b4e3caf187db0745a4644e09e599e6d812e12467902aada71dedf03bfd0d",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/angular.log",
+      "originalSha256": "94ae5d2446b9ef7c471bcf2a32b24f0a1031642b8194a995e155bbb14a6fb816",
+      "publishedSha256": "05342ecb48b1fe0bc4646fd873a50de1d36b4ee14118f76934a7174b49d7e0ba",
+      "pathsNormalized": true
+    },
+    {
+      "path": "ci-artifacts/backend.log",
+      "originalSha256": "858783a664e98c9a2695115c1ee3a519f70678b934ceae60f7730357deb8a27e",
+      "publishedSha256": "858783a664e98c9a2695115c1ee3a519f70678b934ceae60f7730357deb8a27e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/browser.log",
+      "originalSha256": "3bf2d5974e36643e391207465ef0f5359e1412a184f8da986b9bbfa7a9e86c11",
+      "publishedSha256": "3bf2d5974e36643e391207465ef0f5359e1412a184f8da986b9bbfa7a9e86c11",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/build.log",
+      "originalSha256": "f7f859b2d408aed183cd3b5b58b6b9d00644fe33178809c9fe57571e77d616e2",
+      "publishedSha256": "49a1ec3a3fe6f33fefdee00c55d17aca3ee179071258e28b7f04c96ebee7eff3",
+      "pathsNormalized": true
+    },
+    {
+      "path": "ci-artifacts/desktop-local/offline-editor-full.png",
+      "originalSha256": "29254a0cb3d240a7234e3dff616d69eb135eca8e70c13094709fb68ee60bdd99",
+      "publishedSha256": "29254a0cb3d240a7234e3dff616d69eb135eca8e70c13094709fb68ee60bdd99",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-local/offline-editor.png",
+      "originalSha256": "27dadb1e9f462f8908e965f2430c5757220600daeb5f434f86547afe19434916",
+      "publishedSha256": "27dadb1e9f462f8908e965f2430c5757220600daeb5f434f86547afe19434916",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-local/revision-review.png",
+      "originalSha256": "0fb1df6ba3580916605a9e9b33fcdebc2c8d32ad4348f218d8eb95af78158046",
+      "publishedSha256": "0fb1df6ba3580916605a9e9b33fcdebc2c8d32ad4348f218d8eb95af78158046",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-local/summary.json",
+      "originalSha256": "9ff1a64e2a8c04ce1d2f48c309abacb017ba3f896fc3951dc84c605912c55d3d",
+      "publishedSha256": "9ff1a64e2a8c04ce1d2f48c309abacb017ba3f896fc3951dc84c605912c55d3d",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-local.log",
+      "originalSha256": "aba66c7fdb748521f4347d5de35d3a3467f747575eeb6e1ae6b0abb9f42e85b3",
+      "publishedSha256": "aba66c7fdb748521f4347d5de35d3a3467f747575eeb6e1ae6b0abb9f42e85b3",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-shell/offline-access-unavailable.png",
+      "originalSha256": "709b5268d5f4280134ceb20c49dd7084874221eda3c3dfa3e6b297c2435111de",
+      "publishedSha256": "709b5268d5f4280134ceb20c49dd7084874221eda3c3dfa3e6b297c2435111de",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-shell/shell-delivery-stopped.png",
+      "originalSha256": "5973dc76a58be12677e742a3cf57d9e16eb5dacc7ee026cc9c06683e9d2dc58a",
+      "publishedSha256": "5973dc76a58be12677e742a3cf57d9e16eb5dacc7ee026cc9c06683e9d2dc58a",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-shell/summary.json",
+      "originalSha256": "506493cefc7201378345eb78df46bdbef6522cdc10bbb7685b684eac4f7ff322",
+      "publishedSha256": "506493cefc7201378345eb78df46bdbef6522cdc10bbb7685b684eac4f7ff322",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-shell.log",
+      "originalSha256": "e08162df47c62aecfe8e0e53277a337152cc024f9ff64ced0cf1bd5b989869e8",
+      "publishedSha256": "e08162df47c62aecfe8e0e53277a337152cc024f9ff64ced0cf1bd5b989869e8",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update/local-restored-b.png",
+      "originalSha256": "2dc982021269aaca605f7ef46ce630f5eb63b908448624c363768002b47f25b5",
+      "publishedSha256": "2dc982021269aaca605f7ef46ce630f5eb63b908448624c363768002b47f25b5",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update/protection-blocked.png",
+      "originalSha256": "0f24d37e0d154433700c9acd83bf027d0696ebc0897f4bc9f424cfae3446195e",
+      "publishedSha256": "0f24d37e0d154433700c9acd83bf027d0696ebc0897f4bc9f424cfae3446195e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update/ready-continue.png",
+      "originalSha256": "0e39226756364dc85fbbd1eaff3be4163075f243e44bccf90dd6f1eaed8a6a0e",
+      "publishedSha256": "0e39226756364dc85fbbd1eaff3be4163075f243e44bccf90dd6f1eaed8a6a0e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update/summary.json",
+      "originalSha256": "ccd694b9abb35764a9bff880c23d6b22e1fd397beb3c81cfc52a208b0118797e",
+      "publishedSha256": "ccd694b9abb35764a9bff880c23d6b22e1fd397beb3c81cfc52a208b0118797e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update/verified-ready.png",
+      "originalSha256": "82ec4e33b91adb5c097cd822680ab6478fc70c68928e1dd6dec0c4085d55d63e",
+      "publishedSha256": "82ec4e33b91adb5c097cd822680ab6478fc70c68928e1dd6dec0c4085d55d63e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/desktop-update.log",
+      "originalSha256": "219ddb94853306cded238b888c2280d9dc166ddffdb17b678f977559e777637c",
+      "publishedSha256": "219ddb94853306cded238b888c2280d9dc166ddffdb17b678f977559e777637c",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/format.log",
+      "originalSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "publishedSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/source-manifest.json",
+      "originalSha256": "342c1b6d01f9763d77053b7a90b8d40e3efb22f313e8fd92b8d1cb8b44079ceb",
+      "publishedSha256": "342c1b6d01f9763d77053b7a90b8d40e3efb22f313e8fd92b8d1cb8b44079ceb",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/spec-tests.log",
+      "originalSha256": "ec03af7688ff6e9b9d56d985c59b544baaf93786ea05b33d8604ffb25c165811",
+      "publishedSha256": "ec03af7688ff6e9b9d56d985c59b544baaf93786ea05b33d8604ffb25c165811",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/specifications.json",
+      "originalSha256": "184e7859bf0211fe93b3a920c1123f044778f8cd3216b1a8366630744b708022",
+      "publishedSha256": "184e7859bf0211fe93b3a920c1123f044778f8cd3216b1a8366630744b708022",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/specifications.log",
+      "originalSha256": "8bd926bb1e9689019954090a2a27988090d0f56bb8048ef714b0341e010b2f61",
+      "publishedSha256": "8bd926bb1e9689019954090a2a27988090d0f56bb8048ef714b0341e010b2f61",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/summary.json",
+      "originalSha256": "19086b2020b4cbbf25b05623d0f505bb824c1a06d87b973d5334a8b970a7084b",
+      "publishedSha256": "44dfd332c49e5e74297be8fbc451ead2a3d55ee0d2f2e5259a6f687b5fba5b6e",
+      "pathsNormalized": true
+    },
+    {
+      "path": "ci-artifacts/types.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publishedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/workflow-evolution/description-applied.png",
+      "originalSha256": "82e232110ba54d65faa1164c46bda34ad04e7d6cfec31eaa5910b8397af5776c",
+      "publishedSha256": "82e232110ba54d65faa1164c46bda34ad04e7d6cfec31eaa5910b8397af5776c",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/workflow-evolution/description-restored.png",
+      "originalSha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "publishedSha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/workflow-evolution/description-unsupported.png",
+      "originalSha256": "0f5aae85850a207529ab4721e2cb9b6e6407b7de7528d8e42eea270b50852b22",
+      "publishedSha256": "0f5aae85850a207529ab4721e2cb9b6e6407b7de7528d8e42eea270b50852b22",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/workflow-evolution/summary.json",
+      "originalSha256": "5c6be4ab53a6d3c0e63a3f1100ea36b5dd33cb4f1c1dacfa25ca4f9b5b8c3445",
+      "publishedSha256": "5c6be4ab53a6d3c0e63a3f1100ea36b5dd33cb4f1c1dacfa25ca4f9b5b8c3445",
+      "pathsNormalized": false
+    },
+    {
+      "path": "ci-artifacts/workflow-evolution.log",
+      "originalSha256": "5caeace649158e1c1a63f4788ac7b829d15aff8f669e1e8c2128c65e573a394e",
+      "publishedSha256": "5caeace649158e1c1a63f4788ac7b829d15aff8f669e1e8c2128c65e573a394e",
+      "pathsNormalized": false
+    },
+    {
+      "path": "evolution-rerun/description-applied.png",
+      "originalSha256": "44af7ab9dafc2c8e7edfb94add27a1ac9bd554c20feece5437de979f41ed7ca4",
+      "publishedSha256": "44af7ab9dafc2c8e7edfb94add27a1ac9bd554c20feece5437de979f41ed7ca4",
+      "pathsNormalized": false
+    },
+    {
+      "path": "evolution-rerun/description-restored.png",
+      "originalSha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "publishedSha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "pathsNormalized": false
+    },
+    {
+      "path": "evolution-rerun/description-unsupported.png",
+      "originalSha256": "f8a635ab28ee793abe3ed7ed353f2a2ec646df9df68fd155e77ed15083885f94",
+      "publishedSha256": "f8a635ab28ee793abe3ed7ed353f2a2ec646df9df68fd155e77ed15083885f94",
+      "pathsNormalized": false
+    },
+    {
+      "path": "evolution-rerun/summary.json",
+      "originalSha256": "f3757e4ce515b9dd6052d14dea3feae1cdb38c43e6e97d580d7a2f5f59502a15",
+      "publishedSha256": "f3757e4ce515b9dd6052d14dea3feae1cdb38c43e6e97d580d7a2f5f59502a15",
+      "pathsNormalized": false
+    },
+    {
+      "path": "release-artifacts/candidate.json",
+      "originalSha256": "e3bdf7038e527c3e3390f64989ffe76e6d68c32dde079f137a8f01424fef08c1",
+      "publishedSha256": "e3bdf7038e527c3e3390f64989ffe76e6d68c32dde079f137a8f01424fef08c1",
+      "pathsNormalized": false
+    },
+    {
+      "path": "release-qualify.log",
+      "originalSha256": "bd41cc18363f819959f745de69a0693277ec9c85e7557c139182dd51530fcb34",
+      "publishedSha256": "bd41cc18363f819959f745de69a0693277ec9c85e7557c139182dd51530fcb34",
+      "pathsNormalized": false
+    },
+    {
+      "path": "validation-artifacts/specifications.json",
+      "originalSha256": "184e7859bf0211fe93b3a920c1123f044778f8cd3216b1a8366630744b708022",
+      "publishedSha256": "184e7859bf0211fe93b3a920c1123f044778f8cd3216b1a8366630744b708022",
+      "pathsNormalized": false
+    },
+    {
+      "path": "verify-ci.log",
+      "originalSha256": "b8c9f77c9a0bb87dd6b6e45a438ce5065b58624138acfb8cfa45d00a30e700a5",
+      "publishedSha256": "1e1829810d579ac48beef090d327103b1244fe014f7e495dcd5305be4c1dc4a0",
+      "pathsNormalized": true
+    },
+    {
+      "path": "verify-evolution.log",
+      "originalSha256": "488c577a9a91f03090f8773d7c142ada77d1fe725a68810674ac5655a3bc2845",
+      "publishedSha256": "488c577a9a91f03090f8773d7c142ada77d1fe725a68810674ac5655a3bc2845",
+      "pathsNormalized": false
+    },
+    {
+      "path": "verify-specs.log",
+      "originalSha256": "3eb9f857878cfb0cd2b1f9ff20ef253a450cdcf59936889a49f0bc045fac84c4",
+      "publishedSha256": "3eb9f857878cfb0cd2b1f9ff20ef253a450cdcf59936889a49f0bc045fac84c4",
+      "pathsNormalized": false
+    }
+  ]
+}

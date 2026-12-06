@@ -1,0 +1,1 @@
+{"status":"passed","checks":["complete-versioned-shell","same-origin-api-forwarding-and-rejections","navigation-exclusions","chromium-installability-and-manifest","fresh-page-with-delivery-host-stopped","offline-shell-without-api-or-legacy-data-fallback","cache-and-credential-isolation"]}

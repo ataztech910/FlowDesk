@@ -27,9 +27,19 @@ const connectionSchema = z.strictObject({
   targetPort: z.string(),
 });
 export const uniqueIds = (items) => new Set(items.map((item) => item.id)).size === items.length;
+export const workflowDescriptionSchema = z
+  .string()
+  .refine(
+    (value) =>
+      value.length > 0 &&
+      value === value.replace(/\r\n?/g, '\n').trim() &&
+      [...value].length <= 1000,
+    'Invalid workflow description.',
+  );
 export const draftSchema = z.strictObject({
   id: text,
   name: text,
+  description: workflowDescriptionSchema.optional(),
   nodes: z.array(nodeSchema).refine(uniqueIds, 'Duplicate node IDs'),
   connections: z.array(connectionSchema).refine(uniqueIds, 'Duplicate connection IDs'),
 });

@@ -1,0 +1,5 @@
+
+> flowdesk@0.0.0 verify:evolution
+> node scripts/verify-workflow-evolution.mjs
+
+{"status":"passed","checks":["old-reads-without-rewrite","desktop-restart-and-handoff","description-apply-history-validation","explicit-save-roundtrip","invalid-record-preservation","frozen-old-reader-and-historical-runs"]}

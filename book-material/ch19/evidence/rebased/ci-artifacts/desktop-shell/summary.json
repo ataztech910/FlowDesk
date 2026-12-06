@@ -1,0 +1,184 @@
+{
+  "scope": "Production shell and controlled API transport; no local editing or installed-window claim",
+  "status": "passed",
+  "checks": [
+    "complete-versioned-shell",
+    "same-origin-api-forwarding-and-rejections",
+    "navigation-exclusions",
+    "chromium-installability-and-manifest",
+    "fresh-page-with-delivery-host-stopped",
+    "offline-shell-without-api-or-legacy-data-fallback",
+    "cache-and-credential-isolation"
+  ],
+  "browser": "151.0.7922.34",
+  "origin": "http://127.0.0.1:55877",
+  "resources": [
+    "/chunk-4GGKHLEU.js",
+    "/chunk-A43GIURD.js",
+    "/chunk-AGOUSVBZ.js",
+    "/chunk-F76WZXZW.js",
+    "/chunk-GOEFO63F.js",
+    "/chunk-JQP44HFM.js",
+    "/chunk-LVWBWAID.js",
+    "/chunk-Q7L6LLAK.js",
+    "/chunk-R64QTTGX.js",
+    "/chunk-SAVN5FYP.js",
+    "/chunk-TS4NHH7I.js",
+    "/chunk-UALJWOFZ.js",
+    "/chunk-ZQXAI6AH.js",
+    "/favicon.ico",
+    "/icons/flowdesk-192.png",
+    "/icons/flowdesk-512.png",
+    "/index.html",
+    "/main-IOY23ODU.js",
+    "/manifest.webmanifest",
+    "/styles-5INURTSO.css"
+  ],
+  "statuses": [
+    {
+      "url": "/api/workspace-access",
+      "method": "GET",
+      "status": 503,
+      "contentType": "application/json"
+    },
+    {
+      "url": "/api/workflow-library",
+      "method": "GET",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "url": "/api/workflow-runs",
+      "method": "POST",
+      "status": 403,
+      "contentType": "application/json"
+    },
+    {
+      "url": "/tasks.json",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "method": "POST",
+      "path": "/api/workflow-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api"
+    },
+    {
+      "method": "GET",
+      "path": "/api/workspace-access"
+    }
+  ],
+  "cache": {
+    "controller": "http://127.0.0.1:55877/ngsw-worker.js",
+    "caches": [
+      {
+        "name": "ngsw:/:db:control",
+        "urls": [
+          "/manifests",
+          "/assignments",
+          "/latest"
+        ]
+      },
+      {
+        "name": "ngsw:/:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:cache",
+        "urls": [
+          "/chunk-4GGKHLEU.js",
+          "/chunk-A43GIURD.js",
+          "/chunk-AGOUSVBZ.js",
+          "/chunk-F76WZXZW.js",
+          "/chunk-GOEFO63F.js",
+          "/chunk-JQP44HFM.js",
+          "/chunk-LVWBWAID.js",
+          "/chunk-Q7L6LLAK.js",
+          "/chunk-R64QTTGX.js",
+          "/chunk-SAVN5FYP.js",
+          "/chunk-TS4NHH7I.js",
+          "/chunk-UALJWOFZ.js",
+          "/chunk-ZQXAI6AH.js",
+          "/favicon.ico",
+          "/icons/flowdesk-192.png",
+          "/icons/flowdesk-512.png",
+          "/index.html",
+          "/main-IOY23ODU.js",
+          "/manifest.webmanifest",
+          "/styles-5INURTSO.css"
+        ]
+      },
+      {
+        "name": "ngsw:/:db:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:meta",
+        "urls": []
+      }
+    ],
+    "localStorageKeys": []
+  },
+  "serviceWorkerResponsesAfterHostStopped": [
+    "/workspace-access",
+    "/styles-5INURTSO.css",
+    "/chunk-GOEFO63F.js",
+    "/chunk-Q7L6LLAK.js",
+    "/main-IOY23ODU.js",
+    "/chunk-TS4NHH7I.js",
+    "/chunk-R64QTTGX.js",
+    "/chunk-A43GIURD.js",
+    "/chunk-4GGKHLEU.js",
+    "/chunk-JQP44HFM.js",
+    "/workspace-access",
+    "/styles-5INURTSO.css",
+    "/chunk-GOEFO63F.js",
+    "/chunk-Q7L6LLAK.js",
+    "/main-IOY23ODU.js",
+    "/chunk-TS4NHH7I.js",
+    "/chunk-R64QTTGX.js",
+    "/chunk-A43GIURD.js",
+    "/chunk-4GGKHLEU.js",
+    "/chunk-JQP44HFM.js",
+    "/api/workspace-access",
+    "/api/workspace-access",
+    "/api/workflow-library",
+    "/tasks.json"
+  ],
+  "offlineRequests": [
+    {
+      "url": "/api/workspace-access",
+      "status": 504,
+      "type": null
+    },
+    {
+      "url": "/api/workflow-library",
+      "status": 504,
+      "type": null
+    },
+    {
+      "url": "/tasks.json",
+      "status": 504,
+      "type": null
+    }
+  ],
+  "installability": {
+    "installabilityErrors": []
+  },
+  "manifestUrl": "http://127.0.0.1:55877/manifest.webmanifest",
+  "pageErrors": [],
+  "modelCalls": 0,
+  "installedDesktopWindowObserved": false,
+  "screenshots": [
+    "shell-delivery-stopped.png",
+    "offline-access-unavailable.png"
+  ],
+  "finishedAt": "2026-12-06T15:09:23.144Z",
+  "sourceSha256": "be0eda771e70c0ec58d7789e27f26e42b694bc3739d78ea9f00f441514cca472"
+}

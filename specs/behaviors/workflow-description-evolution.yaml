@@ -1,0 +1,167 @@
+behavior:
+  id: workflow-description-evolution
+  version: 1.0.0
+  description: Directional workflow-description compatibility and applied Angular editing acceptance.
+  covers:
+    - kind: flow
+      ref: apply-workflow-description
+    - kind: flow
+      ref: apply-workflow-edit
+    - kind: artifact
+      ref: workflow-draft
+    - kind: interface
+      ref: workflow-editor
+    - kind: interface
+      ref: desktop-local-workspace
+  scenarios:
+    - id: old-record-new-reader
+      title: Old records remain readable without a write.
+      given:
+        - type: state
+          value: An accepted old library, frame, recovery or desktop record lacks description.
+      when: The new reader opens it.
+      then:
+        - type: expectation
+          value:
+            The field is displayed empty; original bytes, identity, revision and saved provenance remain
+            unchanged until a separate authorized action.
+    - id: canonical-input
+      title: Explicit input is normalized and bounded.
+      given:
+        - type: state
+          value: Raw description input is a string with CR/CRLF and outer whitespace.
+      when: Apply description is invoked.
+      then:
+        - type: expectation
+          value:
+            Line endings become LF, outer whitespace is trimmed, the limit is 1000 Unicode code points,
+            and canonical text becomes one applied edit.
+    - id: invalid-input
+      title: Invalid input retains work.
+      given:
+        - type: state
+          value: Input is non-string or exceeds 1000 code points after normalization.
+      when: The Flow evaluates the request.
+      then:
+        - type: expectation
+          value:
+            It rejects with field feedback and retains raw form input, applied frame, history and stored
+            bytes.
+    - id: description-only-history
+      title: Description participates in equality.
+      given:
+        - type: state
+          value: Only the canonical description differs from the applied draft.
+      when: The edit is committed.
+      then:
+        - type: expectation
+          value:
+            It creates one history entry and the existing protection/dirty-state path observes the
+            change.
+    - id: canonical-no-op
+      title: Equivalent values are no-op.
+      given:
+        - type: state
+          value: Input normalizes to the same description or absence.
+      when: Apply description is invoked.
+      then:
+        - type: expectation
+          value: History and stored data receive no new change.
+    - id: clear-undo-redo
+      title: Clearing preserves history meaning.
+      given:
+        - type: state
+          value: The applied draft has a description.
+      when: The user applies blank input and moves undo/redo.
+      then:
+        - type: expectation
+          value:
+            The field is omitted on clear, undo restores the prior text and redo restores absence without
+            changing graph, IDs or selection.
+    - id: local-restart
+      title: A new local value survives browser restart.
+      given:
+        - type: state
+          value: The user deliberately retains an accepted descriptive desktop frame.
+      when: The controlled browser process restarts and the local copy is reopened.
+      then:
+        - type: expectation
+          value:
+            The applied description is recovered without API authority or automatic saving; fixture
+            cleanup is confirmed.
+    - id: provenance-distinct
+      title: Unsaved metadata cannot rewrite saved history.
+      given:
+        - type: state
+          value: frame.draft differs from rememberedSaved.draft in description.
+      when: The record is protected, restored or handed off with verified access.
+      then:
+        - type: expectation
+          value:
+            Both descriptions and the remembered revision retain their distinct values; saving remains
+            explicit.
+    - id: explicit-save
+      title: Matched client/server preserve metadata.
+      given:
+        - type: state
+          value: An operator has applied a canonical description.
+      when: An explicit Save writes through the local API and reloads the library.
+      then:
+        - type: expectation
+          value:
+            The description survives validated request/response/storage with existing revision semantics;
+            reading old library data causes no write.
+    - id: legacy-claim
+      title: Legacy claim keeps its access conditions.
+      given:
+        - type: state
+          value: A valid v1 record is available and the verified operator has an empty scoped slot.
+      when: The user explicitly claims it.
+      then:
+        - type: expectation
+          value:
+            A valid scoped v2 record preserves the frame and provenance; no new automatic claim or
+            atomic/readback guarantee is introduced.
+    - id: old-run-read
+      title: Historical snapshots need no execution.
+      given:
+        - type: state
+          value: A retained accepted run snapshot lacks description.
+      when: New client/server readers validate it.
+      then:
+        - type: expectation
+          value:
+            It remains readable without issuing a run request or provider call; new valid descriptive
+            snapshots preserve metadata.
+    - id: invalid-record-preserved
+      title: Invalid and unknown data stays intact.
+      given:
+        - type: state
+          value: Stored JSON, outer format, scope, description, graph or size is invalid or unsupported.
+      when: The new reader evaluates the record.
+      then:
+        - type: expectation
+          value:
+            The record is rejected with bounded feedback; bytes and current work are preserved without
+            reset or deletion.
+    - id: pending-input
+      title: Unapplied description joins departure/update decisions.
+      given:
+        - type: state
+          value: The Description form differs from the applied draft.
+      when: Navigation, protected context change or update reload is requested.
+      then:
+        - type: expectation
+          value: The existing apply/discard/cancel decision includes description; storage failure or
+            unresolved work retains the existing protections.
+    - id: old-reader-new-record
+      title: Old strict readers are not promised forward compatibility.
+      given:
+        - type: state
+          value: A frozen old reader receives an otherwise valid new record with nonempty description.
+      when: The controlled fixture validates it.
+      then:
+        - type: expectation
+          value:
+            It rejects without mutation; the product does not strip metadata or claim a supported
+            downgrade.

@@ -40,6 +40,26 @@
         <label for="local-name">Workflow name</label
         ><input id="local-name" [formControl]="nameControl" [readOnly]="blocked()" />
         <button type="button" [disabled]="blocked()" (click)="rename()">Apply name</button>
+        <div class="workflow-description" aria-label="Workflow description editing">
+          <label for="local-description">Description</label>
+          <textarea
+            id="local-description"
+            rows="3"
+            [formControl]="descriptionControl"
+            [readOnly]="blocked()"
+            aria-describedby="local-description-help"
+            [attr.aria-invalid]="descriptionError() ? 'true' : null"
+          ></textarea>
+          <p id="local-description-help">
+            Optional workflow notes, up to 1000 Unicode code points. Apply to protect locally.
+          </p>
+          <button type="button" [disabled]="blocked()" (click)="describe()">
+            Apply description
+          </button>
+          @if (descriptionError()) {
+            <p role="alert">{{ descriptionError() }}</p>
+          }
+        </div>
         <div class="tools">
           <button
             type="button"

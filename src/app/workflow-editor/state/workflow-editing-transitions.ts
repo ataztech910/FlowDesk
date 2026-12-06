@@ -12,6 +12,7 @@ export interface EditingSession {
 }
 export type WorkflowEdit =
   | { kind: 'rename'; name: string }
+  | { kind: 'describe'; description: string | undefined }
   | { kind: 'add-node'; node: WorkflowNode }
   | { kind: 'configure-node'; node: WorkflowNode }
   | { kind: 'connect'; connection: Connection }
@@ -26,6 +27,7 @@ function declaredDraft(draft: WorkflowDraft) {
   return {
     id: draft.id,
     name: draft.name,
+    description: draft.description,
     nodes: draft.nodes.map((n) => ({
       id: n.id,
       label: n.label,
@@ -53,6 +55,10 @@ export function applyWorkflowEdit(session: EditingSession, edit: WorkflowEdit): 
   const candidate = structuredClone(session.frame);
   const draft = candidate.draft;
   switch (edit.kind) {
+    case 'describe':
+      if (edit.description === undefined) delete draft.description;
+      else draft.description = edit.description;
+      break;
     case 'rename':
       draft.name = edit.name;
       break;

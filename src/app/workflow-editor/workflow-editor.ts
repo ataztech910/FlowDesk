@@ -1,3 +1,4 @@
+import { normalizeWorkflowDescription } from './workflow-description.schema';
 import { DesktopDelivery } from '../desktop-pwa/desktop-delivery';
 import { DesktopUpdateBanner } from '../desktop-pwa/desktop-update-banner';
 import { classifyServiceFeedback } from './feedback/service-feedback';
@@ -95,6 +96,12 @@ export class WorkflowEditor {
   protected readonly sources = this.state.sources;
   protected readonly targets = this.state.targets;
   protected readonly nodeEdits = signal(false);
+  protected readonly descriptionInput = signal('');
+  protected readonly descriptionControl = new FormControl('', { nonNullable: true });
+  protected readonly descriptionError = signal('');
+  protected readonly descriptionEdits = computed(
+    () => this.hasDraft() && this.descriptionInput() !== (this.draft().description ?? ''),
+  );
   protected readonly nameInput = signal('Untitled workflow');
   protected readonly nameControl = new FormControl('Untitled workflow', { nonNullable: true });
   protected readonly nameEdits = computed(
@@ -107,7 +114,7 @@ export class WorkflowEditor {
       this.access.canRun() &&
       this.state.runReady() &&
       !this.nodeEdits() &&
-      !this.nameEdits(),
+      !(this.nameEdits() || this.descriptionEdits()),
   );
   protected readonly kinds = ['input', 'agent', 'condition', 'output'] as const;
   protected readonly nodeForm = new FormGroup({
@@ -129,6 +136,13 @@ export class WorkflowEditor {
       if (this.blocked() || this.formOpen()) this.nameControl.disable({ emitEvent: false });
       else this.nameControl.enable({ emitEvent: false });
     });
+    effect(() => {
+      if (this.blocked() || this.formOpen()) this.descriptionControl.disable({ emitEvent: false });
+      else this.descriptionControl.enable({ emitEvent: false });
+    });
+    this.descriptionControl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value) => this.descriptionInput.set(value));
     this.nameControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((value) => this.nameInput.set(value));
@@ -213,7 +227,8 @@ export class WorkflowEditor {
   protected loadLibrary(): void {
     if (
       this.busy() ||
-      (this.ready() && (this.dirty() || this.nodeEdits() || this.nameEdits())) ||
+      (this.ready() &&
+        (this.dirty() || this.nodeEdits() || this.nameEdits() || this.descriptionEdits())) ||
       this.formOpen()
     )
       return;
@@ -265,6 +280,7 @@ export class WorkflowEditor {
       this.formOpen() ||
       this.nodeEdits() ||
       this.nameEdits() ||
+      this.descriptionEdits() ||
       !!this.connectionForm.controls.source.value ||
       !!this.connectionForm.controls.target.value ||
       !!this.idea().trim() ||
@@ -292,7 +308,7 @@ export class WorkflowEditor {
     if (!this.access.active()) return true;
     if (this.busy()) return false;
     if (
-      (this.formOpen() || this.nodeEdits() || this.nameEdits()) &&
+      (this.formOpen() || this.nodeEdits() || this.nameEdits() || this.descriptionEdits()) &&
       !window.confirm(
         'Discard unapplied form input before leaving? Applied edits will be protected locally.',
       )
@@ -303,7 +319,7 @@ export class WorkflowEditor {
   protected lockWorkspace(): void {
     if (this.busy()) return;
     if (
-      (this.formOpen() || this.nodeEdits() || this.nameEdits()) &&
+      (this.formOpen() || this.nodeEdits() || this.nameEdits() || this.descriptionEdits()) &&
       !window.confirm(
         'Discard unapplied form input before locking? Applied edits will be protected locally.',
       )
@@ -322,7 +338,7 @@ export class WorkflowEditor {
 
   private discardAllowed(): boolean {
     return (
-      !(this.dirty() || this.nodeEdits() || this.nameEdits()) ||
+      !(this.dirty() || this.nodeEdits() || this.nameEdits() || this.descriptionEdits()) ||
       window.confirm('Discard unsaved workflow and unapplied node edits?')
     );
   }
@@ -336,12 +352,15 @@ export class WorkflowEditor {
     });
     this.nodeEdits.set(false);
     this.nameControl.setValue(this.draft().name);
+    this.descriptionControl.setValue(this.draft().description ?? '');
+    this.descriptionError.set('');
     this.state.clearGraphFinding();
   }
 
   private resolveInput(): boolean {
-    if (!(this.nodeEdits() || this.nameEdits())) return true;
-    if (!window.confirm('Discard unapplied workflow name and node settings?')) return false;
+    if (!(this.nodeEdits() || this.nameEdits() || this.descriptionEdits())) return true;
+    if (!window.confirm('Discard unapplied workflow name, description and node settings?'))
+      return false;
     this.resetForms();
     return true;
   }
@@ -387,6 +406,32 @@ export class WorkflowEditor {
     )
       this.state.makeAvailableLocally(true, true);
   }
+  protected commitDescription(): void {
+    if (this.blocked() || this.formOpen() || !this.hasDraft()) return;
+    const raw = this.descriptionControl.value;
+    const normalized = normalizeWorkflowDescription(raw);
+    if (!normalized.ok) {
+      this.descriptionError.set(normalized.message);
+      return;
+    }
+    if (this.nodeEdits() || this.nameEdits()) {
+      if (!window.confirm('Discard other unapplied form input before applying description?'))
+        return;
+      this.resetForms();
+    }
+    this.descriptionControl.setValue(raw);
+    if (this.state.applyDescription(raw, { resolved: true })) {
+      this.descriptionControl.setValue(this.draft().description ?? '');
+      this.descriptionError.set('');
+    }
+  }
+  private resolveDescriptionInput(): boolean {
+    if (!this.descriptionEdits()) return true;
+    if (!window.confirm('Discard unapplied workflow description?')) return false;
+    this.descriptionControl.setValue(this.draft().description ?? '');
+    this.descriptionError.set('');
+    return true;
+  }
   protected commitName(): void {
     this.renameWorkflow(this.nameInput());
   }
@@ -401,6 +446,7 @@ export class WorkflowEditor {
       this.formOpen() ||
       this.nodeEdits() ||
       this.nameEdits() ||
+      this.descriptionEdits() ||
       !this.hasDraft() ||
       !this.draft().name.trim()
     )
@@ -540,7 +586,8 @@ export class WorkflowEditor {
       this.formOpen() ||
       !this.hasDraft() ||
       this.nodeEdits() ||
-      this.nameEdits()
+      this.nameEdits() ||
+      this.descriptionEdits()
     )
       return;
     const prefix = kind[0].toUpperCase() + kind.slice(1);
@@ -557,7 +604,7 @@ export class WorkflowEditor {
   }
 
   protected configureNode(): void {
-    if (this.blocked() || this.formOpen()) return;
+    if (this.blocked() || this.formOpen() || !this.resolveDescriptionInput()) return;
     const current = this.selectedNode();
     if (!current) return;
     const value = this.nodeForm.getRawValue();

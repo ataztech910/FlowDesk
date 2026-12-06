@@ -152,6 +152,18 @@ describe('Local update protection', () => {
     );
     expect(reload).not.toHaveBeenCalled();
   });
+  it('keeps unapplied local description when update discard is cancelled', () => {
+    const { f, el, service } = setup();
+    events.next(ready);
+    const input = el.querySelector<HTMLTextAreaElement>('#local-description')!;
+    input.value = 'Unapplied local purpose';
+    input.dispatchEvent(new Event('input'));
+    f.detectChanges();
+    vi.mocked(window.confirm).mockReturnValueOnce(true).mockReturnValueOnce(false);
+    expect(service.requestReload(() => f.componentInstance.prepareUpdateReload())).toBe(false);
+    expect(input.value).toBe('Unapplied local purpose');
+    expect(reload).not.toHaveBeenCalled();
+  });
   it('does not accept protection of a frame that changed during confirmation', () => {
     const { f, el, service } = setup();
     const input = el.querySelector<HTMLInputElement>('#local-name')!;
@@ -216,6 +228,20 @@ describe('Verified update protection', () => {
     localStorage.removeItem(testRecoveryKey);
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => undefined);
     expect(service.requestReload(() => f.componentInstance.prepareUpdateReload())).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+  it('keeps unapplied description when update discard is cancelled', () => {
+    const { f, service } = setup();
+    events.next(ready);
+    const input = (f.nativeElement as HTMLElement).querySelector<HTMLTextAreaElement>(
+      '#workflow-description',
+    )!;
+    input.value = 'Unapplied purpose';
+    input.dispatchEvent(new Event('input'));
+    f.detectChanges();
+    vi.mocked(window.confirm).mockReturnValueOnce(true).mockReturnValueOnce(false);
+    expect(service.requestReload(() => f.componentInstance.prepareUpdateReload())).toBe(false);
+    expect(input.value).toBe('Unapplied purpose');
     expect(reload).not.toHaveBeenCalled();
   });
   it('blocks in-flight and uncertain submissions', () => {

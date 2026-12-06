@@ -1,7 +1,7 @@
 behavior:
   id: backend-portability
   description: Local acceptance of replaceable backend adapters and bounded termination.
-  version: 1.0.0
+  version: 1.1.0
   covers:
     - kind: flow
       ref: operate-portable-backend
@@ -29,7 +29,9 @@ behavior:
         - type: expectation
           value:
             JSON and future Store adapters share contained read, atomic write, listing, serialized
-            transaction and flush semantics; a failed write preserves old bytes.
+            transaction and flush semantics; a failed write preserves old bytes. Canonical workflow
+            descriptions survive library and run storage through the Store interface; old reads
+            and rejected noncanonical descriptions leave stored bytes unchanged.
     - id: runtime-selection
       title: runtime selection
       given:

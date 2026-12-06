@@ -1,7 +1,7 @@
 artifact:
   id: desktop-local-draft
   description: Explicitly retained browser-profile draft with historical scope and saved provenance.
-  version: 1.0.0
+  version: 1.1.0
   fields:
     - name: formatVersion
       type: enum
@@ -37,6 +37,9 @@ artifact:
             - name: name
               type: string
               required: true
+            - name: description
+              type: string
+              required: false
             - name: nodes
               type: array
               required: true
@@ -110,6 +113,9 @@ artifact:
             - name: name
               type: string
               required: true
+            - name: description
+              type: string
+              required: false
             - name: nodes
               type: array
               required: true

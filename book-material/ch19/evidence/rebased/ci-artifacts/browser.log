@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:21456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/workflow-regression.spec.ts:163:7 › approved-saved-result (3.4s)
+  ✓  2 e2e/workflow-regression.spec.ts:163:7 › revision-saved-result (1.2s)
+  ✓  3 e2e/workflow-regression.spec.ts:218:5 › recorded-node-failure (1.2s)
+  ✓  4 e2e/workflow-regression.spec.ts:254:5 › invalid-connection-preserves-draft (946ms)
+  ✓  5 e2e/workflow-regression.spec.ts:292:5 › invalid-persona-preserves-library (965ms)
+  ✓  6 e2e/workflow-regression.spec.ts:322:5 › restore-scoped-applied-draft (1.4s)
+
+  6 passed (10.2s)

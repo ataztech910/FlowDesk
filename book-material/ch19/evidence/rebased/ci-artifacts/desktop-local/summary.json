@@ -1,0 +1,126 @@
+{
+  "status": "passed",
+  "scope": "Real isolated educational API for setup/library/save; zero run POST and zero provider calls",
+  "checks": [
+    "verified-operator-ui-opt-in",
+    "local-name-and-node-edit-without-api",
+    "fresh-browser-process-restores-applied-frame",
+    "reader-scope-rejected-before-library",
+    "explicit-revision-review-without-save",
+    "verified-editor-handoff-preserves-local-frame",
+    "explicit-save-only-and-cache-credential-isolation"
+  ],
+  "browser": "151.0.7922.34",
+  "origin": "http://127.0.0.1:55887",
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/personas/planner"
+    },
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/personas/reviewer"
+    },
+    {
+      "phase": "setup",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "setup-revision",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    },
+    {
+      "phase": "reader-rejection",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "reconciliation",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "reconciliation",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "handoff",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "explicit-save",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    },
+    {
+      "phase": "explicit-save",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    }
+  ],
+  "cachedResources": [
+    {
+      "key": "ngsw:/:db:control",
+      "urls": [
+        "/manifests",
+        "/assignments",
+        "/latest"
+      ]
+    },
+    {
+      "key": "ngsw:/:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:cache",
+      "urls": [
+        "/chunk-4GGKHLEU.js",
+        "/chunk-A43GIURD.js",
+        "/chunk-AGOUSVBZ.js",
+        "/chunk-F76WZXZW.js",
+        "/chunk-GOEFO63F.js",
+        "/chunk-JQP44HFM.js",
+        "/chunk-LVWBWAID.js",
+        "/chunk-Q7L6LLAK.js",
+        "/chunk-R64QTTGX.js",
+        "/chunk-SAVN5FYP.js",
+        "/chunk-TS4NHH7I.js",
+        "/chunk-UALJWOFZ.js",
+        "/chunk-ZQXAI6AH.js",
+        "/favicon.ico",
+        "/icons/flowdesk-192.png",
+        "/icons/flowdesk-512.png",
+        "/index.html",
+        "/main-IOY23ODU.js",
+        "/manifest.webmanifest",
+        "/styles-5INURTSO.css"
+      ]
+    },
+    {
+      "key": "ngsw:/:db:4d1214ed27b187958148e4900ebcdfe79b9b6169:assets:flowdesk-shell:meta",
+      "urls": []
+    }
+  ],
+  "originalRevision": "f091cada-295a-4eb6-af34-689bd44155b3",
+  "changedRevision": "d6c927c6-abd5-4307-a68f-111152fac873",
+  "savedRevision": "ad87da64-f6d0-4aa6-9820-a036c5c01e6e",
+  "profileRestarted": true,
+  "networkCondition": "Explicit browser offline emulation; actual machine network unchanged",
+  "setup": "Personas and initial graph seeded through API; opt-in, local editing, reconnection and save performed through native Angular UI",
+  "pageErrors": [],
+  "runPostCount": 0,
+  "modelCalls": 0,
+  "finishedAt": "2026-12-06T15:09:26.106Z"
+}

@@ -1,0 +1,78 @@
+❯ Building...
+✔ Building...
+Initial chunk files                                           | Names                                                      |  Raw size
+chunk-Y2A4P4UQ.js                                             | -                                                          | 155.97 kB | 
+chunk-DQRHR3SM.js                                             | -                                                          |  55.09 kB | 
+chunk-2C5LBHLO.js                                             | -                                                          |  31.12 kB | 
+chunk-I4TFH54W.js                                             | -                                                          |  24.29 kB | 
+chunk-HEPP7IQY.js                                             | -                                                          |  22.91 kB | 
+chunk-Q42DMEER.js                                             | -                                                          |  19.34 kB | 
+chunk-VXRKVLRZ.js                                             | -                                                          |  19.20 kB | 
+chunk-N4LGEUSG.js                                             | -                                                          |  16.83 kB | 
+spec-app-workflow-editor-infrastructure-integration.js        | spec-app-workflow-editor-infrastructure-integration        |  15.35 kB | 
+spec-app-workflow-editor-state-editor-service-context.js      | spec-app-workflow-editor-state-editor-service-context      |  14.00 kB | 
+spec-app-workflow-editor-state-editor-history-recovery.js     | spec-app-workflow-editor-state-editor-history-recovery     |  13.92 kB | 
+spec-app-workflow-editor-workflow-graph.js                    | spec-app-workflow-editor-workflow-graph                    |  13.14 kB | 
+spec-app-desktop-pwa-desktop-delivery.js                      | spec-app-desktop-pwa-desktop-delivery                      |  12.16 kB | 
+spec-app-desktop-pwa-desktop-draft.js                         | spec-app-desktop-pwa-desktop-draft                         |  11.70 kB | 
+spec-app-workflow-editor-service-backed-editor.js             | spec-app-workflow-editor-service-backed-editor             |  10.96 kB | 
+chunk-LBDH65TW.js                                             | -                                                          |  10.77 kB | 
+spec-app-workflow-editor-state-workflow-description.js        | spec-app-workflow-editor-state-workflow-description        |  10.42 kB | 
+chunk-U2BZGNQH.js                                             | -                                                          |  10.00 kB | 
+spec-app-workspace-access-workspace-access.js                 | spec-app-workspace-access-workspace-access                 |   9.97 kB | 
+spec-app-workflow-editor-state-editor-state-core.js           | spec-app-workflow-editor-state-editor-state-core           |   9.01 kB | 
+spec-app-workflow-editor-persona-editor.js                    | spec-app-workflow-editor-persona-editor                    |   8.08 kB | 
+spec-app-workflow-editor-runs-run-services.js                 | spec-app-workflow-editor-runs-run-services                 |   6.36 kB | 
+spec-app-workflow-editor-persistence-persistence-services.js  | spec-app-workflow-editor-persistence-persistence-services  |   6.23 kB | 
+spec-app-workflow-editor-feedback-service-feedback.js         | spec-app-workflow-editor-feedback-service-feedback         |   5.62 kB | 
+spec-app-workflow-editor-workflow-editor.js                   | spec-app-workflow-editor-workflow-editor                   |   5.21 kB | 
+chunk-JBWBLPNK.js                                             | -                                                          |   5.19 kB | 
+spec-app-task-dashboard-task-dashboard-loading.js             | spec-app-task-dashboard-task-dashboard-loading             |   5.11 kB | 
+chunk-XRYVWSK4.js                                             | -                                                          |   4.82 kB | 
+chunk-5YU3ERIW.js                                             | -                                                          |   4.80 kB | 
+chunk-IVVXXUXS.js                                             | -                                                          |   4.68 kB | 
+spec-app-workflow-editor-runs-adk-run-contracts.js            | spec-app-workflow-editor-runs-adk-run-contracts            |   4.15 kB | 
+chunk-O4RTENIG.js                                             | -                                                          |   3.86 kB | 
+spec-app-workflow-editor-runs-run-contracts.js                | spec-app-workflow-editor-runs-run-contracts                |   3.67 kB | 
+chunk-DOPPQYNT.js                                             | -                                                          |   3.52 kB | 
+spec-app-workflow-editor-persistence-persistence-contracts.js | spec-app-workflow-editor-persistence-persistence-contracts |   3.48 kB | 
+chunk-GVSHY353.js                                             | -                                                          |   3.43 kB | 
+spec-app-task-ingest-task-ingest.js                           | spec-app-task-ingest-task-ingest                           |   3.10 kB | 
+spec-app-workflow-editor-runs-workflow-run-retry.js           | spec-app-workflow-editor-runs-workflow-run-retry           |   2.30 kB | 
+chunk-MWM6CY6D.js                                             | -                                                          |   2.18 kB | 
+chunk-6WFVN6WY.js                                             | -                                                          |   2.03 kB | 
+spec-app-task-dashboard-task-dashboard.js                     | spec-app-task-dashboard-task-dashboard                     |   1.84 kB | 
+spec-app-app.js                                               | spec-app-app                                               |   1.60 kB | 
+chunk-ZLIBPSID.js                                             | -                                                          |   1.45 kB | 
+spec-app-dashboard-dashboard.js                               | spec-app-dashboard-dashboard                               |   1.39 kB | 
+chunk-NIGB7DGT.js                                             | -                                                          |   1.37 kB | 
+chunk-NGBUJNOQ.js                                             | -                                                          |   1.25 kB | 
+init-testbed.js                                               | init-testbed                                               |   1.21 kB | 
+chunk-S7IFKGK7.js                                             | -                                                          |   1.18 kB | 
+chunk-YWTBYX56.js                                             | -                                                          |   1.13 kB | 
+vitest-mock-patch.js                                          | vitest-mock-patch                                          | 974 bytes | 
+chunk-77ASSNAR.js                                             | -                                                          | 892 bytes | 
+chunk-HSSSA7V6.js                                             | -                                                          | 368 bytes | 
+styles.css                                                    | styles                                                     |  57 bytes | 
+
+                                                              | Initial total                                              | 588.66 kB
+
+Lazy chunk files                                              | Names                                                      |  Raw size
+chunk-UR57QC76.js                                             | workflow-editor                                            | 668 bytes | 
+chunk-VGWMQMA4.js                                             | desktop-local-workspace                                    | 442 bytes | 
+chunk-QNWP2WYF.js                                             | workflow-routes                                            | 390 bytes | 
+chunk-O3V4KXTH.js                                             | workspace-access-page                                      | 198 bytes | 
+chunk-FVY2ELLR.js                                             | task-dashboard                                             | 156 bytes | 
+chunk-NUIHUGUR.js                                             | dashboard                                                  | 148 bytes | 
+
+Application bundle generation complete. [4.368 seconds] - 2026-12-06T15:08:40.215Z
+
+
+ RUN  v4.1.11 <workspace>
+
+
+ Test Files  24 passed (24)
+      Tests  219 passed (219)
+   Start at  16:08:40
+   Duration  5.39s (transform 1.89s, setup 4.46s, import 6.27s, tests 12.84s, environment 31.55s)
+

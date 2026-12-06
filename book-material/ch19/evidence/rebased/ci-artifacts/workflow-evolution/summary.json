@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "checks": [
+    "old-reads-without-rewrite",
+    "desktop-restart-and-handoff",
+    "description-apply-history-validation",
+    "explicit-save-roundtrip",
+    "invalid-record-preservation",
+    "frozen-old-reader-and-historical-runs"
+  ],
+  "screenshots": [
+    {
+      "file": "description-restored.png",
+      "condition": "Fresh browser process, same owned profile, local copy reopened; network online and test host/API running",
+      "sha256": "1c6c6b76b21a7f12f75744c260524c9fe5f96e598329a1ec546ffe9310123bf3",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    },
+    {
+      "file": "description-applied.png",
+      "condition": "Verified editor after explicit Apply; description-only history and clear/undo checked; server Save not yet performed",
+      "sha256": "82e232110ba54d65faa1164c46bda34ad04e7d6cfec31eaa5910b8397af5776c",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    },
+    {
+      "file": "description-unsupported.png",
+      "condition": "Controlled future-format desktop record rejected in native Angular UI; exact original bytes retained",
+      "sha256": "0f5aae85850a207529ab4721e2cb9b6e6407b7de7528d8e42eea270b50852b22",
+      "kind": "Native unchanged Angular DOM; no reconstruction"
+    }
+  ],
+  "scope": "Actual built Angular application with isolated API/library and browser profile; old-shape fixtures, no cross-version deployment or model execution",
+  "origin": "http://127.0.0.1:55929",
+  "browser": "151.0.7922.34",
+  "sourceManifestSha256": "4cc00b918d7d17fc97d5daac0869fdebb3d5fa1ac4dce664dd30bbd1ecfd2d20",
+  "buildDigest": "cf2c9163b0743384ff21741d6c1bf2a40a65924d052b3b7249637e9d6b68ec11",
+  "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "setup",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workspace-access"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "verified-handoff",
+      "method": "GET",
+      "path": "/api/workflow-library"
+    },
+    {
+      "phase": "explicit-save",
+      "method": "PUT",
+      "path": "/api/workflows/product-plan"
+    }
+  ],
+  "pageErrors": [],
+  "profileRestarted": true,
+  "oldLibraryBytesUnchangedOnRead": true,
+  "oldDesktopBytesUnchangedOnOpen": true,
+  "invalidRecordBytesRetained": true,
+  "frozenOldSchemaSha256": "a1cab2f42e1977c30038478bbbad3ba07c37a704cdbe84b7b5bb4b5d8edbe77f",
+  "historicalRunReadWithoutExecution": true,
+  "appliedDescription": "Describe intent before changing code.\nPreserve existing workflow data.",
+  "restoredLocalDescription": "Document the planning purpose.\nKeep applied work recoverable.",
+  "savedRevision": "0d92fa60-0a2a-4e2c-b69f-d1ddb264c622",
+  "originalRevision": "03088956-bdff-46ae-bb83-edf97cebb4d6",
+  "runPostCount": 0,
+  "modelCalls": 0,
+  "ownedResourcesClosed": true,
+  "temporaryProfileAndDataRemoved": true
+}

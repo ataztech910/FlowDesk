@@ -1,8 +1,10 @@
 import { z } from 'zod';
+import { workflowDescriptionSchema } from './workflow-description.schema';
 
 export const workflowDraftSchema = z.object({
   id: z.string(),
   name: z.string(),
+  description: workflowDescriptionSchema.optional(),
   nodes: z.array(
     z.object({
       id: z.string(),

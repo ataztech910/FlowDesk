@@ -1,7 +1,7 @@
 artifact:
   id: workflow-draft-recovery
   description: Scoped v2 applied draft recovery with deliberate legacy claim.
-  version: 1.0.0
+  version: 1.1.0
   fields:
     - name: formatVersion
       type: enum
@@ -34,6 +34,9 @@ artifact:
             - name: name
               type: string
               required: true
+            - name: description
+              type: string
+              required: false
             - name: nodes
               type: array
               required: true
@@ -107,6 +110,9 @@ artifact:
             - name: name
               type: string
               required: true
+            - name: description
+              type: string
+              required: false
             - name: nodes
               type: array
               required: true
