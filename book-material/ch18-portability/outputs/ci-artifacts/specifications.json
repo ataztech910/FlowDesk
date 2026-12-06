@@ -1,0 +1,38 @@
+{
+  "profile": "flowdesk-spec-validation-v1",
+  "profileDigest": "2ce5eb2b181e447cf70d0a8b5de4b67dce39d067a3ae309d3ea6d4ca296fcfbf",
+  "inputDigest": "5f20b1ae3af0328509ae775c164e8940f62401ff320592237e749ae2f29f3157",
+  "status": "passed",
+  "checkedRules": [
+    "document-shape",
+    "artifact-structure-references",
+    "flow-token-graph",
+    "interface-behavior-references",
+    "workspace-map",
+    "policy-profile-vocabulary"
+  ],
+  "excludedClaims": [
+    "complete-prose-requirements",
+    "meaningful-component-placement",
+    "runtime-value-compatibility",
+    "named-operation-semantic-correctness",
+    "global-orphan-and-unowned-file-discovery",
+    "all-cross-policy-semantic-compositions",
+    "angular-zod-equivalence",
+    "browser-access-behavior",
+    "provider-quality",
+    "merge-enforcement",
+    "deployment-success",
+    "legacy-dashboard-current-interface-conformance"
+  ],
+  "plannedOutputs": [
+    "src/app/auth/require-task-dashboard-auth.guard.ts",
+    "src/app/task-dashboard/task-dashboard-cache.ts",
+    "src/app/task-ingest/task-ingest-rate-limit.ts"
+  ],
+  "plannedPrerequisites": [],
+  "legacySnapshots": [
+    "specs/dashboard.interface.yaml"
+  ],
+  "diagnostics": []
+}

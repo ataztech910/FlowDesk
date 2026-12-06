@@ -1,0 +1,12 @@
+
+> flowdesk@0.0.0 release:qualify
+> node scripts/qualify-release.mjs
+
+Angular release qualification: blocked / release-artifacts/candidate.json
+target.unverified:api-routing-and-access
+target.unverified:claude-runtime-and-authentication
+target.unverified:cloud-run-ingress
+target.unverified:durable-data-and-concurrency
+target.unverified:firebase-project-and-site
+target.unverified:restart-and-termination
+Publication: not-published

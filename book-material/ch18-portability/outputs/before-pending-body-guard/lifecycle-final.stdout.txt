@@ -1,0 +1,11 @@
+✔ health is public and minimal; API access remains required (26.786375ms)
+✔ SIGTERM: real process stops work, persists interrupted and flushes before exit (1124.167167ms)
+✔ SIGINT: real process stops work, persists interrupted and flushes before exit (1126.597292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2372.883458

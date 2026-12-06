@@ -1,0 +1,100 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 463B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:26-bookworm-slim
+#2 DONE 1.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 137B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 500.23kB 0.0s done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+#5 resolve docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c 0.0s done
+#5 sha256:6bcd6451be959ce6cd08cc2220cda3aabf5053f231d94e1fcb6a88600629b028 444B / 444B 0.1s done
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 0B / 56.41MB 0.3s
+#5 sha256:822406436bc037797e39afc120acf07d8f269005d4ec501a497c8ee6757ea55b 0B / 3.31kB 0.2s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 0B / 28.14MB 0.2s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 4.19MB / 56.41MB 0.5s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 10.49MB / 56.41MB 0.6s
+#5 sha256:822406436bc037797e39afc120acf07d8f269005d4ec501a497c8ee6757ea55b 3.31kB / 3.31kB 0.5s done
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 14.68MB / 56.41MB 0.8s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 18.87MB / 56.41MB 0.9s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 23.07MB / 56.41MB 1.1s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 3.15MB / 28.14MB 0.9s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 27.26MB / 56.41MB 1.2s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 5.24MB / 28.14MB 1.1s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 32.51MB / 56.41MB 1.4s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 7.34MB / 28.14MB 1.2s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 35.65MB / 56.41MB 1.5s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 9.44MB / 28.14MB 1.4s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 38.80MB / 56.41MB 1.7s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 42.99MB / 56.41MB 1.8s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 12.58MB / 28.14MB 1.7s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 47.19MB / 56.41MB 2.0s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 14.68MB / 28.14MB 1.8s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 51.38MB / 56.41MB 2.1s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 16.78MB / 28.14MB 2.0s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 55.57MB / 56.41MB 2.3s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 18.87MB / 28.14MB 2.1s
+#5 sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 56.41MB / 56.41MB 2.3s done
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 24.12MB / 28.14MB 2.4s
+#5 sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 28.14MB / 28.14MB 2.5s done
+#5 extracting sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e
+#5 extracting sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e 1.2s done
+#5 DONE 3.8s
+
+#5 [1/6] FROM docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+#5 extracting sha256:822406436bc037797e39afc120acf07d8f269005d4ec501a497c8ee6757ea55b 0.0s done
+#5 extracting sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19
+#5 extracting sha256:fc01327d1a66bb990108431d24ff43dfd7aab847b36ab9a9935a1fbdc4d7ab19 2.4s done
+#5 DONE 6.3s
+
+#5 [1/6] FROM docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+#5 extracting sha256:6bcd6451be959ce6cd08cc2220cda3aabf5053f231d94e1fcb6a88600629b028 0.0s done
+#5 DONE 6.3s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 0.5s
+
+#7 [3/6] COPY --chown=node:node package.json package-lock.json ./
+#7 DONE 0.0s
+
+#8 [4/6] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
+#8 3.891 npm warn deprecated @opentelemetry/sdk-trace-node@2.12.0: Use @opentelemetry/sdk-trace package
+#8 3.952 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+#8 4.562 npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+#8 4.581 npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#8 7.934 
+#8 7.934 added 308 packages in 7s
+#8 7.939 npm notice
+#8 7.939 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#8 7.939 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 7.939 npm notice To update run: npm install -g npm@12.2.3
+#8 7.939 npm notice
+#8 8.083 npm warn using --force Recommended protections disabled.
+#8 DONE 8.8s
+
+#9 [5/6] COPY --chown=node:node server ./server
+#9 DONE 0.1s
+
+#10 [6/6] RUN mkdir -p /app/.flowdesk-data && chown node:node /app/.flowdesk-data
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 4.4s done
+#11 exporting manifest sha256:5e5e3ae8ef53208ef2178a8741c7dbccdcf4011ac8a362987dfd584ca93297a5 done
+#11 exporting config sha256:d827980f6a6c0f1ca690fb76c07ff54165ca66fecc1d0efdb7b69355591e2ad1 done
+#11 exporting attestation manifest sha256:2c8458b79ecc8c9f77cce56d3513a7aa84dfd5e749621364995b114b3a68423c done
+#11 exporting manifest list sha256:a8ee14dc289cb3b3bfa2139d3b238db44b05fb94f268b9c26b9e6c7fa8bd8353 done
+#11 naming to docker.io/library/flowdesk-ch18-portability:local done
+#11 unpacking to docker.io/library/flowdesk-ch18-portability:local
+#11 unpacking to docker.io/library/flowdesk-ch18-portability:local 5.2s done
+#11 DONE 9.7s

@@ -58,8 +58,10 @@ export async function runAgentProcess(
     settlementMs = 5000,
     hostURL = new URL(import.meta.url),
     kill = process.kill,
+    signal,
   } = {},
 ) {
+  signal?.throwIfAborted();
   if (process.platform === 'win32') throw new AgentCompletionError();
   const directory = await mkdtemp(join(tmpdir(), 'flowdesk-agent-'));
   let child,
@@ -97,9 +99,18 @@ export async function runAgentProcess(
       exitCode = code;
     });
     try {
-      child.send({ payload, cli: config.cli, directory }, (error) => {
-        if (error) processFailed = true;
-      });
+      child.send(
+        {
+          payload,
+          cli: config.cli,
+          directory,
+          transport: config.transport ?? 'local-cli',
+          ...(config.transport === 'api-key' ? { apiKey: config.apiKey } : {}),
+        },
+        (error) => {
+          if (error) processFailed = true;
+        },
+      );
     } catch {
       processFailed = true;
     }
@@ -111,11 +122,15 @@ export async function runAgentProcess(
     // All OS control operations are awaited here, never thrown from timer/data callbacks.
     while (!settled) {
       const now = performance.now();
-      if (!stopping && (exited || processFailed || outputBytes > 262144 || now >= deadline)) {
+      if (
+        !stopping &&
+        (signal?.aborted || exited || processFailed || outputBytes > 262144 || now >= deadline)
+      ) {
         timedOut = !exited && now >= deadline;
         stopping = true;
-        killAt = now + graceMs;
-        confirmationLimit = killAt + settlementMs;
+        killAt = now + (signal?.aborted ? Math.min(graceMs, 1000) : graceMs);
+        confirmationLimit =
+          killAt + (signal?.aborted ? Math.min(settlementMs, 1000) : settlementMs);
       }
       if (stopping) {
         let exists;
@@ -150,6 +165,7 @@ export async function runAgentProcess(
       }
       await delay(25);
     }
+    signal?.throwIfAborted();
     if (timedOut) throw new ExecutionDeadlineError('The Agent deadline elapsed.');
     if (processFailed || exitCode !== 0 || !answer || outputBytes > 262144)
       throw new AgentCompletionError();
@@ -178,72 +194,96 @@ export async function runAgentProcess(
   }
 }
 
-async function agentHost({ payload, cli, directory }) {
-  await access(cli, constants.X_OK);
+async function agentHost({ payload, cli, directory, transport = 'local-cli', apiKey }) {
+  if (transport === 'local-cli') await access(cli, constants.X_OK);
+  else if (transport !== 'api-key' || !apiKey) throw new AgentCompletionError();
   const require = createRequire(import.meta.url);
   const platform = require(join(dirname(require.resolve('@kitana-sdk/core')), 'platform.js'));
   let modelNames = [],
     calls = 0,
     protocolError;
   platform.isBinaryAvailable = (binary) => binary === 'claude';
-  platform.spawnAsync = (binary, args) => {
-    if (
-      binary !== 'claude' ||
-      ++calls !== 1 ||
-      !args.includes('--model') ||
-      args[args.indexOf('--model') + 1] !== 'sonnet'
-    )
-      throw new AgentCompletionError();
-    const child = spawn(cli, [...args, ...completionFlags], {
-      cwd: directory,
-      env: { ...runtimeEnvironment(), TMPDIR: directory },
-      detached: false,
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-    let stdout = '',
-      bytes = 0,
-      errors = 0;
-    child.stdout.on('data', (chunk) => {
-      bytes += Buffer.byteLength(chunk);
-      if (bytes > 262144) {
-        protocolError = 'invalid-model-output';
-        child.kill('SIGKILL');
-      } else stdout += chunk;
-    });
-    child.stderr.on('data', (chunk) => {
-      errors += chunk.length;
-      if (errors > 8192) {
-        protocolError = 'provider-failure';
-        child.kill('SIGKILL');
-      }
-    });
-    child.once('close', (code, signal) => {
-      try {
-        const value = JSON.parse(stdout);
-        if (
-          code !== 0 ||
-          signal ||
-          value.is_error ||
-          value.num_turns !== 1 ||
-          value.type !== 'result'
-        )
+  if (transport === 'local-cli')
+    platform.spawnAsync = (binary, args) => {
+      if (
+        binary !== 'claude' ||
+        ++calls !== 1 ||
+        !args.includes('--model') ||
+        args[args.indexOf('--model') + 1] !== 'sonnet'
+      )
+        throw new AgentCompletionError();
+      const child = spawn(cli, [...args, ...completionFlags], {
+        cwd: directory,
+        env: { ...runtimeEnvironment(), TMPDIR: directory },
+        detached: false,
+        stdio: ['pipe', 'pipe', 'pipe'],
+      });
+      let stdout = '',
+        bytes = 0,
+        errors = 0;
+      child.stdout.on('data', (chunk) => {
+        bytes += Buffer.byteLength(chunk);
+        if (bytes > 262144) {
+          protocolError = 'invalid-model-output';
+          child.kill('SIGKILL');
+        } else stdout += chunk;
+      });
+      child.stderr.on('data', (chunk) => {
+        errors += chunk.length;
+        if (errors > 8192) {
           protocolError = 'provider-failure';
-        modelNames = Object.keys(value.modelUsage ?? {});
-      } catch {
-        protocolError = 'provider-failure';
-      }
-    });
-    return child;
-  };
+          child.kill('SIGKILL');
+        }
+      });
+      child.once('close', (code, signal) => {
+        try {
+          const value = JSON.parse(stdout);
+          if (
+            code !== 0 ||
+            signal ||
+            value.is_error ||
+            value.num_turns !== 1 ||
+            value.type !== 'result'
+          )
+            protocolError = 'provider-failure';
+          modelNames = Object.keys(value.modelUsage ?? {});
+        } catch {
+          protocolError = 'provider-failure';
+        }
+      });
+      return child;
+    };
   // No alternate HTTP transport is allowed in the runtime host.
-  globalThis.fetch = async () => {
-    throw new AgentCompletionError();
-  };
+  if (transport === 'local-cli')
+    globalThis.fetch = async () => {
+      throw new AgentCompletionError();
+    };
+  if (transport === 'api-key') {
+    // Use the documented SDK fetch shim so the host transport is explicit and testable.
+    const fromCore = createRequire(require.resolve('@kitana-sdk/core'));
+    fromCore('@anthropic-ai/sdk/shims/web');
+  }
   const { LlmAgent, Runner, InMemorySessionService, StreamingMode } = await import('@google/adk');
   const { KitanaLlm } = await import('@kitana-sdk/adk');
+  const model = new KitanaLlm(
+    transport === 'api-key'
+      ? { model: 'claude-sonnet-4-6', chain: ['api-key'], apiKeys: { anthropic: apiKey } }
+      : { model: 'sonnet', chain: ['claude'] },
+  );
+  if (transport === 'api-key') {
+    const complete = model.router.complete.bind(model.router);
+    model.router.complete = async (request) => {
+      if (++calls !== 1) throw new AgentCompletionError();
+      const result = await complete(request);
+      if (result.provider !== 'api-key' || typeof result.model !== 'string')
+        throw new AgentCompletionError();
+      modelNames = [result.model];
+      return result;
+    };
+  }
   const agent = new LlmAgent({
     name: payload.name,
-    model: new KitanaLlm({ model: 'sonnet', chain: ['claude'] }),
+    model,
     instruction: payload.instruction,
   });
   const appName = 'flowdesk_runtime',

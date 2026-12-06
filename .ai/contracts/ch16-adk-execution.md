@@ -157,3 +157,7 @@ isolated increments, check the tested Node/package combination against the
 whole application, preserve the Chapter 15 baseline and only then transfer
 reviewed files. Screenshots must follow actual asserted states and identify
 whether they show a controlled result, a live provider result or a specification.
+
+## Chapter 18 portability increment
+
+The later ch18-backend-portability.md supersedes the earlier educational default and CLI-only authentication clause for new admissions. Historical records retain their captured metadata.

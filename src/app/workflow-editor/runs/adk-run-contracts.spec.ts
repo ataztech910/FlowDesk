@@ -45,6 +45,18 @@ describe('Claude recorded-run contract', () => {
         workflowRunReceiptSchema.safeParse({ runId: r.id, executor, status: 'completed' }).success,
       ).toBe(true);
   });
+  it('accepts API transport metadata without inventing a CLI version', () => {
+    const r = claudeRecord();
+    const { claudeCliVersion: _cli, ...metadata } = r.runtime!;
+    expect(
+      workflowRunSchema.safeParse({ ...r, runtime: { ...metadata, transport: 'api-key' } }).success,
+    ).toBe(true);
+    expect(workflowRunSchema.safeParse({ ...r, runtime: metadata }).success).toBe(false);
+    expect(
+      workflowRunSchema.safeParse({ ...r, runtime: { ...r.runtime, transport: 'api-key' } })
+        .success,
+    ).toBe(false);
+  });
   it('rejects a Claude record without runtime metadata', () => {
     const r = claudeRecord();
     delete r.runtime;

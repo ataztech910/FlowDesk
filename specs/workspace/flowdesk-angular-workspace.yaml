@@ -1,7 +1,7 @@
 workspace:
   id: flowdesk-angular-workspace
   description: Generated Angular file map for the FlowDesk application.
-  version: 1.14.0
+  version: 1.14.1
   structure:
     - path: src/app/workflow-editor/workflow-draft.ts
       generated_from:
@@ -1214,3 +1214,69 @@ workspace:
       depends_on:
         - .ai/contracts/ch18-validation-release.md
         - specs/artifacts/angular-release-candidate.yaml
+    - path: server/store.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: server-module
+      status: current
+    - path: server/json-store.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: server-module
+      status: current
+    - path: server/agent-runtime.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: server-module
+      status: current
+    - path: server/backend-config.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: server-module
+      status: current
+    - path: server/lifecycle.mjs
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: server-module
+      status: current
+    - path: server/store.contract.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/backend-portability.yaml
+      generate_with: server-test
+      status: current
+    - path: server/agent-runtime.contract.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/backend-portability.yaml
+      generate_with: server-test
+      status: current
+    - path: server/backend-config.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/backend-portability.yaml
+      generate_with: server-test
+      status: current
+    - path: server/lifecycle.test.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/backend-portability.yaml
+      generate_with: server-test
+      status: current
+    - path: Dockerfile
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: backend-configuration
+      status: current
+    - path: .dockerignore
+      generated_from:
+        kind: flow
+        ref: specs/flows/operate-portable-backend.yaml
+      generate_with: backend-configuration
+      status: current

@@ -1,0 +1,1358 @@
+[
+  {
+    "path": ".ai/contracts/ch14-feedback.md",
+    "sha256": "155f3ff28f3b6976611275f4d57c4acc793435e70103a6f55f5bf5f836d0fbe3"
+  },
+  {
+    "path": ".ai/contracts/ch16-adk-execution.md",
+    "sha256": "143c900048b2fc2a9281a00f8907b48aa4e4a6aaf02cee46a331808c8b7501e4"
+  },
+  {
+    "path": ".ai/contracts/ch17-desktop-shell.md",
+    "sha256": "913b0fab6d707b33c33077001e655fab73b3c062735fe2ebcdf74370e697cf34"
+  },
+  {
+    "path": ".ai/contracts/ch17-desktop-updates.md",
+    "sha256": "69a0cb5b04297510357c086d1037ab90d8bbee3f6f9ad8d8f817f910e38f3f09"
+  },
+  {
+    "path": ".ai/contracts/ch17-local-drafts.md",
+    "sha256": "e669431eb41ab052cafc58d9fb161bba5539aa4af137347474c46baa54ab4760"
+  },
+  {
+    "path": ".ai/contracts/ch18-angular-delivery.md",
+    "sha256": "333e8ab59bb699fb6dd83cfda2ac572a243f0ec861b755a4833752daa5a35b5d"
+  },
+  {
+    "path": ".ai/contracts/ch18-backend-portability.md",
+    "sha256": "a4394122848fb1f0f4d23f33d978475d59fa903ebecb8bbcffd7da894bdc7d29"
+  },
+  {
+    "path": ".ai/contracts/ch18-validation-release.md",
+    "sha256": "5de59805bc03369c704cf258cb1828750faba401d337dcd28ab070a9bd357ab9"
+  },
+  {
+    "path": ".ai/dsl/artifact.md",
+    "sha256": "bc86c8daf78064256e816cde330ffb2cbebe6ad3a0fc65de8e060cd3d0bea52c"
+  },
+  {
+    "path": ".ai/dsl/behavior.md",
+    "sha256": "8e0e5530b0718c86dca4949bd93450df25911c8fb7f53b8361ed9035836cc725"
+  },
+  {
+    "path": ".ai/dsl/data-ch18.md",
+    "sha256": "092d6d64a779670ea15e2eccf2ee842da2278274b532a8e64ea1d99c8bd91015"
+  },
+  {
+    "path": ".ai/dsl/flow.md",
+    "sha256": "f56500b0b4fd71af211668420da6dcf16a5ddbd72dd4560acc230613291f4089"
+  },
+  {
+    "path": ".ai/dsl/interface.md",
+    "sha256": "b2084a688ff34f45eee57d161232bca95b6e39255352c18795fedd469ffa95f8"
+  },
+  {
+    "path": ".ai/dsl/policy-ch14.md",
+    "sha256": "b15ee2e15fed416d22183f819460060ccfda03fcc99cbb7913dbfc8af8e2f927"
+  },
+  {
+    "path": ".ai/dsl/policy-ch16.md",
+    "sha256": "8319f8f1147a93af3290c110beaab82813b6bfa77bbe8aee1d2ad620745f100e"
+  },
+  {
+    "path": ".ai/dsl/policy-ch17.md",
+    "sha256": "f7a4a48d37b6c067e98a177da8fde1a39ed8457f836e744b678e0c64a73afdc7"
+  },
+  {
+    "path": ".ai/dsl/policy-ch18-portability.md",
+    "sha256": "e5b2a303f8c3e44a4f4e7ab579b44669f22b56af6be2450cf436d19e1d6b805e"
+  },
+  {
+    "path": ".ai/dsl/policy-ch18.md",
+    "sha256": "a5a90353742c86ee7b560809e5b44f1f40fc7e4c68d819c41d688d64f2ffeb63"
+  },
+  {
+    "path": ".ai/dsl/policy.md",
+    "sha256": "3f38da9b2f76f1904000a9939117e6f192d788369f773a5e8f84d1459441e9d4"
+  },
+  {
+    "path": ".ai/dsl/workspace-ch15.md",
+    "sha256": "e3fb95f053701dc68b5fd067de376eeb7acc43dbb638511c1adbdb1544b9f4b1"
+  },
+  {
+    "path": ".ai/dsl/workspace-ch16.md",
+    "sha256": "0f514c4e8db0623e6a57aa1cd398836466f763cfbe0e6fc3ff493de1cf36c264"
+  },
+  {
+    "path": ".ai/dsl/workspace-ch17.md",
+    "sha256": "85c3ad9f9e47061a54243fd518026ae69080dd0deb114fd46bfb9997fa4399eb"
+  },
+  {
+    "path": ".ai/dsl/workspace-ch18.md",
+    "sha256": "84b6616a9b46e863502250585e2892e831653c2c9e5f0e4dd3b7ddf5683eab73"
+  },
+  {
+    "path": ".ai/dsl/workspace.md",
+    "sha256": "2dacaf91468e0505a4f6f85b31c4169998631e18a042127a4b25b2b7dd76dd38"
+  },
+  {
+    "path": ".ai/materialization/ch10-load-tasks.md",
+    "sha256": "a2405ece5bd5f052eca362980a1ea9a2f7ca96f6648b58ef05ba58506a31b383"
+  },
+  {
+    "path": ".ai/materialization/ch11-persona-editor.md",
+    "sha256": "896ad99170e593953f8b62df14434d392f2bc6b699c55d7986570886ac793291"
+  },
+  {
+    "path": ".ai/materialization/ch11-workflow-editor.md",
+    "sha256": "45281c6166e8539e8abdc7288be040e1dc01f87389201627dff5464df4df2578"
+  },
+  {
+    "path": ".ai/materialization/ch11-workspace-shell.md",
+    "sha256": "f7e1967de96fef5a67e4e5ee7c5a9ab4b82ea017014cc211e099bbb3bfbd16d2"
+  },
+  {
+    "path": ".ai/materialization/ch12-editor-integration.md",
+    "sha256": "054b792e450fd219c0cbbe7700e4b185da923a3e90f849a6ba074653adda4be2"
+  },
+  {
+    "path": ".ai/materialization/ch12-persistence.md",
+    "sha256": "cafd45857b19546a761e7cb4fb8096f9c9bf00f209d87ce3078e9dcc8111feed"
+  },
+  {
+    "path": ".ai/materialization/ch12-runs.md",
+    "sha256": "06cc5f395687905665f20081cefc9bd8b6c1db1a68de9cb2bac1b7bd9f0977c8"
+  },
+  {
+    "path": ".ai/materialization/ch13-history-recovery.md",
+    "sha256": "d1cc12db170921a1b9a03bb0b6f04d65bc9323f3054ab0dc011701104bad5b72"
+  },
+  {
+    "path": ".ai/materialization/ch13-service-context.md",
+    "sha256": "4ed8ae723554d605ca10bfbb52bfbb582e0bf6614fc9c7a78ac2cedc00aecd5d"
+  },
+  {
+    "path": ".ai/materialization/ch13-state-core.md",
+    "sha256": "070ac016463aafe86fecf0e3e0a20d7e9abd6a59c5308e6c2155e1bc8e883d0f"
+  },
+  {
+    "path": ".ai/materialization/ch14-access.md",
+    "sha256": "9cd68c987f5176395e98662e1dbe0a4b39b1c4d054555f306402332126e9b819"
+  },
+  {
+    "path": ".ai/materialization/ch14-execution.md",
+    "sha256": "28ac2c44b0df691afd9c737a87fab1afe3d1fc3676a68d22846064c380139db5"
+  },
+  {
+    "path": ".ai/materialization/ch14-feedback.md",
+    "sha256": "841121db1be63e658bfe8f436e57e03b7d72775b7eb88a8f8a231364ee79c526"
+  },
+  {
+    "path": ".ai/materialization/ch14-verification.md",
+    "sha256": "0d6735488bc78657ea68d12bd866734f491647a397f415e7b3d3a3d3c73039d3"
+  },
+  {
+    "path": ".ai/materialization/ch15-browser.md",
+    "sha256": "7c6532dcf83ac75a28fbb4c3380a51102dc5e6815d0327a1abe4c42e24459e88"
+  },
+  {
+    "path": ".ai/materialization/ch15-ci.md",
+    "sha256": "29c80b815dbdaaaaa5ad692a652734a58c791730bc76d800d1473ad98c65577d"
+  },
+  {
+    "path": ".ai/materialization/ch15-focused-tests.md",
+    "sha256": "b875c21b6a096ce5c14a5f62782e015a0ee74caca4d0b2e767778cfdd5b0e8de"
+  },
+  {
+    "path": ".ai/materialization/ch16-adk-runtime.md",
+    "sha256": "79747094adaac1f284b985009eb0a8f611cc6e6be691409c1439025fdbc96431"
+  },
+  {
+    "path": ".ai/validation/flowdesk-spec-validation-v1.json",
+    "sha256": "226a354cb6be51574ddd527b63a427d54f8cd992bc17ea1ed50b575df3b68bc3"
+  },
+  {
+    "path": ".dockerignore",
+    "sha256": "3ec67db00548c8a353b798f437556260f31d9d45cba8cc60d57d668cb7200100"
+  },
+  {
+    "path": ".github/workflows/verification.yml",
+    "sha256": "a8a2e5b3ca8453e98e83bfdf2950c0de4db9b4684e2c75dea83a1c39458851d1"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "6f0f5e04cb80ebc6bc7292b313b44d6bed017387a8cb576ac5b3cd7bfd90975c"
+  },
+  {
+    "path": ".prettierrc",
+    "sha256": "8cd4a6408c3eadd007f0e8986754f4f03e6f2ea451a0181040555671491069a9"
+  },
+  {
+    "path": "Dockerfile",
+    "sha256": "65e6f63758909a9e6b2402b64a79ff9b314198e2e959230241287cb363d6e5e4"
+  },
+  {
+    "path": "angular.json",
+    "sha256": "ae989223a89d15f6c13a92b3f65e4cb03feabd5792ab536f52e6cbb6faf81e00"
+  },
+  {
+    "path": "docs/adk-runtime.md",
+    "sha256": "338b465306d4f32cb08b5a26cb62e618699bf5a62251640e93eddf479fd1ad79"
+  },
+  {
+    "path": "docs/desktop-pwa.md",
+    "sha256": "6395a8363a70ec5f81a19435ca45afc8b57cfe30c6973ffe77f69ab58e4d2555"
+  },
+  {
+    "path": "docs/release-delivery.md",
+    "sha256": "33e7e483dd8696d05fec965d9ae7fc63d333e52ca5b31b368caf61c21b5d895c"
+  },
+  {
+    "path": "docs/release-qualification.md",
+    "sha256": "f296caa5ebe6105991c336ed87c72b87b03bb70cb34798fb6fc023aea3e0b79e"
+  },
+  {
+    "path": "docs/specification-validation.md",
+    "sha256": "fa49fcb62d582e37d33f61b065712147870d5615f638b1c3e7a682e6c6d69964"
+  },
+  {
+    "path": "docs/verification-ci.md",
+    "sha256": "f45adc6eb0da76de5ff43dcbd76f4a04eb04a0fd05b5069d8b8c6294e96c3b48"
+  },
+  {
+    "path": "e2e/README.md",
+    "sha256": "a3902ab12d5c40917505f41d77ade7f759f95bc7be151067b465513af4b5bc3a"
+  },
+  {
+    "path": "e2e/fixtures.ts",
+    "sha256": "eb040cfc2c8cf0608932f9aacaa3d5623d0e2d8ae3013bc30dfcabf00ba797bb"
+  },
+  {
+    "path": "e2e/server.mjs",
+    "sha256": "fae0afeff9b741aebbda1040704333c204bdffb8f5c8ff3b95ccd005c7631701"
+  },
+  {
+    "path": "e2e/tsconfig.json",
+    "sha256": "2a55e7e079d984b3e9b7cbf04ae32d7bf6cbab090442a6d29b5820d3728f6f5d"
+  },
+  {
+    "path": "e2e/workflow-regression.spec.ts",
+    "sha256": "344576ca58ef4facc9824c393d3663aae58779e4cf83e1b76cf23443638764c5"
+  },
+  {
+    "path": "firebase.json",
+    "sha256": "d0e4b96595064f17e18152a018fe2f37e7333791e3f6d84f8b0a8dd8821e706e"
+  },
+  {
+    "path": "fixtures/ch12-persistence.json",
+    "sha256": "fea99b77b326f0ed8c5b2867c83b057c6e5556f28ed91d7f83a0de86260e7e2d"
+  },
+  {
+    "path": "fixtures/ch12-runs.json",
+    "sha256": "ef97510ed7be5e77fe7fe5fc8c43ed857e842f11544de8f359fb1501ab9409ae"
+  },
+  {
+    "path": "ngsw-config.json",
+    "sha256": "be0eda771e70c0ec58d7789e27f26e42b694bc3739d78ea9f00f441514cca472"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "fb30289286faa839843cafc838f641781e788ccf00d589744a6b73bdb4155281"
+  },
+  {
+    "path": "package.json",
+    "sha256": "9eea2536fac8e23330985cf713b78008f77903451e23a8581da532a9933f5ba9"
+  },
+  {
+    "path": "playwright.config.ts",
+    "sha256": "417cdcab45d58ed13e7b67ec0465d6ebf2d90ca18353de2f6e9ab29fd83fbc85"
+  },
+  {
+    "path": "proxy.conf.json",
+    "sha256": "eb1a2b4ad0b316d056122c2228d5cf87c3ca5c7781636eec2c0adcd210f471b9"
+  },
+  {
+    "path": "public/favicon.ico",
+    "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f"
+  },
+  {
+    "path": "public/icons/flowdesk-192.png",
+    "sha256": "4c125ecabae8e03f05478a083e19ad2fac89136aaa0f904d990108bdf264c7b3"
+  },
+  {
+    "path": "public/icons/flowdesk-512.png",
+    "sha256": "8050de714dcfcbd7ee6cead967d4c5b65155e55dfe26e3be79db7631f6f69570"
+  },
+  {
+    "path": "public/manifest.webmanifest",
+    "sha256": "44333e3d1a4e796571e64ca86ae280acd265ff3275894bd5335b80a75d76f57e"
+  },
+  {
+    "path": "public/tasks.json",
+    "sha256": "377d3dd423ff1b089dd1f79db74eb4116f9559482efc5e9c2f7a621a4b4a58d9"
+  },
+  {
+    "path": "release-profile.json",
+    "sha256": "516fd344fbb6173e1b035ce4562ba6e823c750ba01f207289c5b51b027b1bf63"
+  },
+  {
+    "path": "scripts/angular-delivery.mjs",
+    "sha256": "dd56f4ae0cbb63fc056d12bc57fea839edfc75366a72987b526170e4bb761150"
+  },
+  {
+    "path": "scripts/angular-delivery.test.mjs",
+    "sha256": "b48625247b637d229eb911ac3e17307a0e2cbe32c66b435665c2e731c3ea314d"
+  },
+  {
+    "path": "scripts/ch12-editor.playwright.js",
+    "sha256": "25bebc608e9a15fe5002e3bb78085f3ed7b718b90981d0f7d960f2e963bb3320"
+  },
+  {
+    "path": "scripts/ch13-history-recovery.playwright.js",
+    "sha256": "6fa7c8cc08b31f6ebc3c67fa4a5233369f78081d1dd3e93c408e18286bc7fe44"
+  },
+  {
+    "path": "scripts/ch13-service-context.playwright.js",
+    "sha256": "c50d93da80bc066bb6d77ebc79d7fdb1c42698c17a8a2fc1c092949cd10ec6e7"
+  },
+  {
+    "path": "scripts/ch13-state-core.playwright.js",
+    "sha256": "d26405b01edb4bfdaadcb800034e365e20527547e45b17272fc4095bca968845"
+  },
+  {
+    "path": "scripts/ch14-access.playwright.js",
+    "sha256": "db86a303dea16b5a24537d428fb5c38aedf2dc6f5109497b6a43882656b71863"
+  },
+  {
+    "path": "scripts/ch14-execution.playwright.js",
+    "sha256": "19a455d47d15b6515aaed021e4bfdebfe793acc2dbb2fc202505644da6612849"
+  },
+  {
+    "path": "scripts/ch14-feedback.playwright.js",
+    "sha256": "9bf2ff7a4455c67b3515d1332da888a6ef728a064d13c0add1ba53ffed1ae07e"
+  },
+  {
+    "path": "scripts/ch14-infrastructure.playwright.js",
+    "sha256": "2a839934a8df4946b740a9a171df3eab7973395e338e77d8087c7122083c920f"
+  },
+  {
+    "path": "scripts/ci-specification-gate.mjs",
+    "sha256": "14c06e74a7702fb08a1938adf4aa9f1ee73b947f63cea1ad0463ec3b2d282cdf"
+  },
+  {
+    "path": "scripts/ci-specification-gate.test.mjs",
+    "sha256": "eb7633362259408265a52509bdf892b4903693db9b7ced8583c84be505453e63"
+  },
+  {
+    "path": "scripts/qualify-release.mjs",
+    "sha256": "e03a98503b2fae2f3f8f9661976cc4fa34de300ec26d8be917dd69e82adeb8e7"
+  },
+  {
+    "path": "scripts/release-contract.mjs",
+    "sha256": "82d1502cc589d8be3f1d0edb034d0d9d75280946b395c0640c64832abb971d7f"
+  },
+  {
+    "path": "scripts/release-contract.test.mjs",
+    "sha256": "15678877a495a595d9e5eaec69779c4f547e099f4dc2e82056524a995161fc2b"
+  },
+  {
+    "path": "scripts/serve-desktop.mjs",
+    "sha256": "370313fb1247f68e8f6c62ccd7ee3aa8b9410bdf37b6526a5226467b8b7fcb03"
+  },
+  {
+    "path": "scripts/spec-validation.mjs",
+    "sha256": "449c222ed37caebda4912a73db205dcd9a68e2235313775f422f9eed872c753a"
+  },
+  {
+    "path": "scripts/spec-validation.test.mjs",
+    "sha256": "8f1ddb40054967acdb1426a22f8fd41e1e40bc4d952ab9f047f0a502ee89a586"
+  },
+  {
+    "path": "scripts/test-angular.mjs",
+    "sha256": "aa6388cff91b6438383a674c013c63fa2ddbf8735c631c53d4a0b5262a9ee1a7"
+  },
+  {
+    "path": "scripts/validate-specs.mjs",
+    "sha256": "2e47d63110c14bf910b8aed5b28e587ce95af168e18287cb59bba3cedb89f4dc"
+  },
+  {
+    "path": "scripts/verify-adk-live.mjs",
+    "sha256": "7231a38b384f7447b054655f0e77cc6d2fd22858336d5a75dcf17c1370ada6b7"
+  },
+  {
+    "path": "scripts/verify-angular-delivery.mjs",
+    "sha256": "713c5881ee52bfd5fcfbfdac47e909806085723e867b33a464edf425c3f36dc5"
+  },
+  {
+    "path": "scripts/verify-ci.mjs",
+    "sha256": "c48910561ce25b6836e95df8d36247542f8f4451b441cea8b38a555fa7b064df"
+  },
+  {
+    "path": "scripts/verify-desktop-local.mjs",
+    "sha256": "87ef6e65595d14c903bf98968f95b83fe997d5120cb221e234a6874e64d9ec3b"
+  },
+  {
+    "path": "scripts/verify-desktop-shell.mjs",
+    "sha256": "916ae71d5cedfc605fd871798c244d998c1031ef96d4cb09070bf1a17d7372d6"
+  },
+  {
+    "path": "scripts/verify-desktop-update.mjs",
+    "sha256": "d3c89062970db44d338ed5f2584c5e09d84b86719c8084bc9d64d822074f2860"
+  },
+  {
+    "path": "server/README.md",
+    "sha256": "1a77e84ee9f003e7abafff8a8d1d8992f6a0bf191e2829d3e6a08123e4b5d1ed"
+  },
+  {
+    "path": "server/access.mjs",
+    "sha256": "674e3c3747849a6445acd3b85c9ecb8ab74b416bf8c1482e0a78953ffa369cb9"
+  },
+  {
+    "path": "server/access.test.mjs",
+    "sha256": "9c8b18eee52c840f26f9b56f7b7112166c4f9d09198ad5d00fd61e9951d935eb"
+  },
+  {
+    "path": "server/adk-process.mjs",
+    "sha256": "071b8392909181bacb95d55500a20830c1c78fe36cb52c4420d4fd96c577aa97"
+  },
+  {
+    "path": "server/adk-runtime.mjs",
+    "sha256": "134070fc7a54076dd3df1d6cb61b962d03d1633611633206fd9fdf9db2d6d30d"
+  },
+  {
+    "path": "server/adk-runtime.test.mjs",
+    "sha256": "279c29739934b575994704c0318bf66bd0cc8f4fa1438ea0acfe71780fa6f0ca"
+  },
+  {
+    "path": "server/agent-runtime.contract.test.mjs",
+    "sha256": "a5b8b701538a8724da518e3830748e5e42e52abef23d1249b3c03fe2f3c82e94"
+  },
+  {
+    "path": "server/agent-runtime.mjs",
+    "sha256": "536888943d9936b52fd8e2f858b16082d4ba525a4b96060cdfc4c279780893d2"
+  },
+  {
+    "path": "server/backend-config.mjs",
+    "sha256": "365a1df9e7701fe310fe639ff18c64f87a7822b3845c454e02e950bbccb54ec9"
+  },
+  {
+    "path": "server/backend-config.test.mjs",
+    "sha256": "325d27ef6662427719591cfa37d3463e234caaea7c2b07afe44b9b7b45c2d398"
+  },
+  {
+    "path": "server/contracts.mjs",
+    "sha256": "a1cab2f42e1977c30038478bbbad3ba07c37a704cdbe84b7b5bb4b5d8edbe77f"
+  },
+  {
+    "path": "server/educational-executor.mjs",
+    "sha256": "e2672521b648960cd4a76bcfe37c2728c12b0af1439718540b3659e7b4ecd5bc"
+  },
+  {
+    "path": "server/execution-policy.test.mjs",
+    "sha256": "4a57c7a54e452d44ecc738c250d0315753b6004e4b2470bfe985d5941c4da167"
+  },
+  {
+    "path": "server/execution-worker.mjs",
+    "sha256": "d4e7a4151fb2b7569fb7fa862df5156a872577766e35e1778c8ab90a27ee2b0d"
+  },
+  {
+    "path": "server/infrastructure-integration.test.mjs",
+    "sha256": "dbbce50a51fbbe262e2d6ecb3f699342fecb4fcbe8637d6749c459bdc57e2069"
+  },
+  {
+    "path": "server/isolated-executor.mjs",
+    "sha256": "b515b881f79f8669ce49bdffcbd985f93cd2d8872a31d086005c0e8e08863e34"
+  },
+  {
+    "path": "server/json-store.mjs",
+    "sha256": "b63e179a78b1f9a230d5e96340e6f0914e04a4f9660afa510ded91d0592a7861"
+  },
+  {
+    "path": "server/lifecycle.mjs",
+    "sha256": "31493aeff802f4dbe346cb9340fd43f9ad1a6209476d732f6594f55b53f1b088"
+  },
+  {
+    "path": "server/lifecycle.test.mjs",
+    "sha256": "5d747a71c329ffae4d105cbfe4179c300e8c2650dde14455696e06796c14caed"
+  },
+  {
+    "path": "server/persistence.test.mjs",
+    "sha256": "2134dfd69184cfc91396293ef7e6619c77a1dee5aab5b87bfee88066d3152c5e"
+  },
+  {
+    "path": "server/repository.mjs",
+    "sha256": "302f8368e867ab1fb3b9306673954c90aeb6f017acc85252c5ac8beeede4e2e4"
+  },
+  {
+    "path": "server/response-policy.test.mjs",
+    "sha256": "7f04e454b79ec2ce7c3feefae3056ccea46e104a97cacf04819ac41489e7496c"
+  },
+  {
+    "path": "server/run-contracts.mjs",
+    "sha256": "3a0b6e305596587c09c21e8b79ebaf800635f2f77760675034ade8ccf58a3a1b"
+  },
+  {
+    "path": "server/run-repository.mjs",
+    "sha256": "dfbea6adb02d217404573c4e08ec1f25ee45fbb678a6f7de2308e90f98396d91"
+  },
+  {
+    "path": "server/runs.test.mjs",
+    "sha256": "606677ae22ad951e62ce91b20a0c3f508ccd994b653a730d59f5ade27f8ee32e"
+  },
+  {
+    "path": "server/runtime-configuration.mjs",
+    "sha256": "d320692ca928bcf757b8ff780e538adfaf035ec527536789a103c40406800507"
+  },
+  {
+    "path": "server/server.mjs",
+    "sha256": "bab3e95602b9a2d7f57fc9ebddefcbb32166fd41945596067e417035e65b61d8"
+  },
+  {
+    "path": "server/store.contract.test.mjs",
+    "sha256": "9fea1669b88679eb4d38ecb3c10a7a930b28afefade8c55b3be10635c2e16b98"
+  },
+  {
+    "path": "server/store.mjs",
+    "sha256": "cc8acd0d98ccd1bb62fea92cdbbfa420a4a9740f187a9432375cfaec8272ef8e"
+  },
+  {
+    "path": "server/test-access.mjs",
+    "sha256": "a3925d11677b1867775fb6873dc17a23c1d5ce91f9838c18df9c1393d61def47"
+  },
+  {
+    "path": "specs/artifacts/agent-persona.yaml",
+    "sha256": "e12f9afee3b1a440639c7c2bb6220ef65e7223791e105f739421289fa918f89c"
+  },
+  {
+    "path": "specs/artifacts/angular-release-candidate.yaml",
+    "sha256": "b13820b02b20199dd2f9119d23521a8e9966e6a0109f890265350990639bb1f0"
+  },
+  {
+    "path": "specs/artifacts/desktop-local-draft.yaml",
+    "sha256": "adb4b8003ef5a7a2173d2e53b208c2e31a9215639a3d4a5eae27282807029fb9"
+  },
+  {
+    "path": "specs/artifacts/editor-request-context.yaml",
+    "sha256": "68bf12ed841821387b8d36916867796487a43169a6160d609833cfe4acc38ccc"
+  },
+  {
+    "path": "specs/artifacts/editor-service-feedback.yaml",
+    "sha256": "881a4eba047a77450d329c03138bbec2ba78cc58273cc0b423bb9f4ee0797be4"
+  },
+  {
+    "path": "specs/artifacts/persistence-error.yaml",
+    "sha256": "f3ed64e1bfbf7d8e688d4831cb15b6128a652a878900dc499944dcc627ec3a43"
+  },
+  {
+    "path": "specs/artifacts/run-service-error.yaml",
+    "sha256": "65a5aa5b72a4dba80c0dc8c4a2beafaa0e3787609838e29269dd75690a0973be"
+  },
+  {
+    "path": "specs/artifacts/saved-workflow.yaml",
+    "sha256": "0592eb2bc75a8d900b7d674047f04693a76b75788a73a36e6f5cfffd75ba2739"
+  },
+  {
+    "path": "specs/artifacts/specification-validation-report.yaml",
+    "sha256": "9cb49d61a9a2cba0650e844aaa0a5d2bf69b3f83bee2e2a0acaedd3cf67d6d4a"
+  },
+  {
+    "path": "specs/artifacts/workflow-draft-recovery.yaml",
+    "sha256": "c4538d01b44d5a0462f92425e63d7414ba98ae86cf67acc1edb58e5eb609b036"
+  },
+  {
+    "path": "specs/artifacts/workflow-draft.yaml",
+    "sha256": "f2b63c80a6c89888fb220c3b709bd8f583ad3ac81f48f33666308f8a481ce710"
+  },
+  {
+    "path": "specs/artifacts/workflow-editing-frame.yaml",
+    "sha256": "1edb3e974c7cb430f81ed6daaff1952a879d00adfc0460904017b33b2a42e205"
+  },
+  {
+    "path": "specs/artifacts/workflow-library.yaml",
+    "sha256": "ae074cdc32d49032ac791b825f4ad8d7ed4e0c5ed0d7ac0a6b3fb562afa75d61"
+  },
+  {
+    "path": "specs/artifacts/workflow-payloads.yaml",
+    "sha256": "fe8bd75121dfa3ec4cf1b6f33be087b710f953d5b46840c6458fba8b894fbe7d"
+  },
+  {
+    "path": "specs/artifacts/workflow-run-receipt.yaml",
+    "sha256": "785e8aa2cde1c598b621ba652faf68b1a21840842d14b308476aed1b00f32a6b"
+  },
+  {
+    "path": "specs/artifacts/workflow-run-request.yaml",
+    "sha256": "23b6a37ebe29bf591db26fbd7adcb4da6832e24333d403db44bf5c25c31df6d9"
+  },
+  {
+    "path": "specs/artifacts/workflow-run.yaml",
+    "sha256": "d9bb3efd849c6930f7c877c62dbf652d2baf7980b088916b3e2223707d92451b"
+  },
+  {
+    "path": "specs/artifacts/workspace-access-context.yaml",
+    "sha256": "ec431b572e9d50f9baa837a442088e369da014763dabb02897a4f2d7e3750fba"
+  },
+  {
+    "path": "specs/behaviors/adk-workflow-execution.yaml",
+    "sha256": "e9c1e8aab63fc9e55d391c88b8d5563c2be9f3684b9119b7324badc5554aec19"
+  },
+  {
+    "path": "specs/behaviors/angular-delivery-acceptance.yaml",
+    "sha256": "8663f686ed0ba60ff553f1da6d13dde4290dded0762cc73cb9cc2edd018cef21"
+  },
+  {
+    "path": "specs/behaviors/angular-release-acceptance.yaml",
+    "sha256": "6315c72d242be45b2483746df6da1eb8f27671045881f2acf36eab7aefc38219"
+  },
+  {
+    "path": "specs/behaviors/backend-portability.yaml",
+    "sha256": "5798462bc9b9b64ae60c6ffcf36e6d13660a84534ded9ddbbc820743df28ec5e"
+  },
+  {
+    "path": "specs/behaviors/desktop-local-drafts.yaml",
+    "sha256": "3d7ddb39d0232bc5f96a8f3cfd2d0408aaf83ebfa53447edabcb5eaeb120cb94"
+  },
+  {
+    "path": "specs/behaviors/desktop-shell-delivery.yaml",
+    "sha256": "776a1105de8bf3a499b27440666c38c8e2380acbaa502135ceb56f05dae9b2f6"
+  },
+  {
+    "path": "specs/behaviors/desktop-update-coordination.yaml",
+    "sha256": "f976e7dfba30552654a50af9b142f8b6e947d7c9e3d13b7f4893c1ab5644b737"
+  },
+  {
+    "path": "specs/behaviors/editor-history-recovery.yaml",
+    "sha256": "743c295f883fd0f0412f16834b43fad198ba5660eb43102a113d39fa6d1fe036"
+  },
+  {
+    "path": "specs/behaviors/editor-service-context.yaml",
+    "sha256": "0230f1374d718096ddd45a3c0d37f7ece242bc726b31dfacabb10ec0bae09074"
+  },
+  {
+    "path": "specs/behaviors/editor-state-consistency.yaml",
+    "sha256": "2537da39f0c52035805a8f266b23f1535a144ba648ba40c9a05a937026d88491"
+  },
+  {
+    "path": "specs/behaviors/editor-state-core.yaml",
+    "sha256": "013918bb1de8758bd316a07489ff0be52c6889067808334b2731970010f2ba83"
+  },
+  {
+    "path": "specs/behaviors/persona-editor.yaml",
+    "sha256": "23e6b00689890f768c49fb5b5f57bf792e1c4d619a42b6a36cb3cda9488fde1d"
+  },
+  {
+    "path": "specs/behaviors/regression-verification.yaml",
+    "sha256": "b4a179afaaff34cdcc561d2588cd9d68f8dd5c610d474a14086a256fde168aff"
+  },
+  {
+    "path": "specs/behaviors/service-backed-editor.yaml",
+    "sha256": "07b193f735581ac30a1e3977d1631b96166b3ee3d738e8c0603c679f8ceda214"
+  },
+  {
+    "path": "specs/behaviors/specification-ci-acceptance.yaml",
+    "sha256": "f5c38a147b29d91c6fe7223ddff8ab939715192de59220487db5b250421199d7"
+  },
+  {
+    "path": "specs/behaviors/specification-validation-acceptance.yaml",
+    "sha256": "2bf5e7292da94adc7fc73d9ab4a435032373ea10d31db03785b38fd0094e2943"
+  },
+  {
+    "path": "specs/behaviors/task-dashboard-empty-state.yaml",
+    "sha256": "39946508adb17e829d878a6f8f1310a9c1bc0a8b2747d65296e39c9268912f70"
+  },
+  {
+    "path": "specs/behaviors/task-dashboard-loading.yaml",
+    "sha256": "c3bc303015d842afed9fb10d1ce68ac3d3f8bce47ee26c1e8706268334da62be"
+  },
+  {
+    "path": "specs/behaviors/task-ingest-validation.yaml",
+    "sha256": "6180aa41c6fcd95b235538eceafb5e7ea3c5c48512602d206ba74c946f6889bc"
+  },
+  {
+    "path": "specs/behaviors/workflow-access-boundaries.yaml",
+    "sha256": "2385e950632c1c7e11fe2a707675b938efbcd3c93ea1cdb28fcdec12f8d38f18"
+  },
+  {
+    "path": "specs/behaviors/workflow-execution-boundaries.yaml",
+    "sha256": "2d8f401faefc8e8d6f38c96e28d970c2a6634758357aac49bd648eb68347cc53"
+  },
+  {
+    "path": "specs/behaviors/workflow-graph.yaml",
+    "sha256": "4865cc851646b382bc428ac811b0bfae456494baf78ed964221af9ac2c10151f"
+  },
+  {
+    "path": "specs/behaviors/workflow-infrastructure.yaml",
+    "sha256": "a51bee207ae3398bccc6df0ca2f66b1736b12602fb01d30176a2bfc5d1a3b948"
+  },
+  {
+    "path": "specs/behaviors/workflow-persistence.yaml",
+    "sha256": "4c5ce609149f6c00bc15de606c1a90583e27dded423ead4ca14c3f728c64dd0b"
+  },
+  {
+    "path": "specs/behaviors/workflow-regression-acceptance.yaml",
+    "sha256": "9b9cb155f2ce23edc0be770ffc57465b3e8c6970f37afe4b23b61e3113b20361"
+  },
+  {
+    "path": "specs/behaviors/workflow-response-feedback.yaml",
+    "sha256": "6d43246faa59b8d8ad79fd137db06059b4f9fb1f6c05290433cf0d72516c0194"
+  },
+  {
+    "path": "specs/behaviors/workflow-runs.yaml",
+    "sha256": "95932e955b59bce436f83eff929cb5fd8b29ff393a06f6c922adf5cdb18ba3fa"
+  },
+  {
+    "path": "specs/behaviors/workflow-shell.yaml",
+    "sha256": "328925469dd7cfedbbc2d0bf0ca9f5cc1927b828b5d6707935cf18bc9e78c9f0"
+  },
+  {
+    "path": "specs/ch13-state-transition-rules.md",
+    "sha256": "5819cfda10827694c23a2e6d4a55ce8f62d56863bdb9079c9410a6fe342e54df"
+  },
+  {
+    "path": "specs/ch14-infrastructure-contract.md",
+    "sha256": "d8bb2bc9dc978b1d2a6a9db6a6d0e96c9adf3badbc51b0dd7cfea7b87d801a0e"
+  },
+  {
+    "path": "specs/dashboard.interface.yaml",
+    "sha256": "dc3630ce203dbf725341564dbe4b8e7584792d7f4b5391979a3acb30d19dedd8"
+  },
+  {
+    "path": "specs/flows/accept-editor-service-result.yaml",
+    "sha256": "6addb2c1cf7a6f6f922d47fbd849c37cf1c7d5209f4c5f6792394e1fca348509"
+  },
+  {
+    "path": "specs/flows/apply-desktop-update.yaml",
+    "sha256": "f0121f10274ceb89f50fea3e6525cf02d2ccee80a6e6a8e21ab87541afc3ddfe"
+  },
+  {
+    "path": "specs/flows/apply-workflow-edit.yaml",
+    "sha256": "eadd123b88e88b1116ec865afd675bdc3fbf76a46b3a1bd0d51a0f5bb805a2cb"
+  },
+  {
+    "path": "specs/flows/check-desktop-update.yaml",
+    "sha256": "12356f2e4313cc79bd350b349b7104fc36b1a5c593b7e419ae658c5d3a0093cf"
+  },
+  {
+    "path": "specs/flows/classify-workflow-service-feedback.yaml",
+    "sha256": "e4b342c9522cb6a8e36a05e47e29a7705528d620b9d99cbfa5fe2c5dbc1a0735"
+  },
+  {
+    "path": "specs/flows/discard-desktop-local-draft.yaml",
+    "sha256": "f3f1f01644a9bca32e0a281272de93e45c92da829aadcdc7be73716dea093265"
+  },
+  {
+    "path": "specs/flows/execute-adk-workflow.yaml",
+    "sha256": "a3976d90e5f63e918181f6ccbbddf23e6a139c975ba168c7e25661fb46fd6d7e"
+  },
+  {
+    "path": "specs/flows/get-workflow-run.yaml",
+    "sha256": "f8556e0ac436c2d8347989601ca1b5019155594c4c2c7a225ebddf739a620b86"
+  },
+  {
+    "path": "specs/flows/handoff-desktop-local-draft.yaml",
+    "sha256": "0da86775c63f070ab9bb0565a898920e4f3fa4834dd5f3d30597fd99f67180ab"
+  },
+  {
+    "path": "specs/flows/load-tasks.yaml",
+    "sha256": "eef67b2635e0e701016247255f832bd6265c1ff82131112cd202554830ff96c3"
+  },
+  {
+    "path": "specs/flows/load-workflow-library.yaml",
+    "sha256": "9f8758179273477ed474916a972ba022054213a496f51842494278fd908372c1"
+  },
+  {
+    "path": "specs/flows/move-workflow-history.yaml",
+    "sha256": "144de727fb4e843ff14d7c03723b8a8a0bf1bafca05254fe266759e5927658ae"
+  },
+  {
+    "path": "specs/flows/open-desktop-local-draft.yaml",
+    "sha256": "d5011769ff2d77094065325c3a8bffedb8a002e46c48ace32dc94d6019d30189"
+  },
+  {
+    "path": "specs/flows/operate-portable-backend.yaml",
+    "sha256": "9afe87c2760b1724aec090ba8806effda04c40e08eb98df595aabb4f590eeae1"
+  },
+  {
+    "path": "specs/flows/prepare-desktop-local-draft.yaml",
+    "sha256": "e97929c772c2843b856a0fee7949edc2d50d1ab9a59168f3edc56d922b0cc156"
+  },
+  {
+    "path": "specs/flows/qualify-angular-release.yaml",
+    "sha256": "f65d82f8f050272571baa51fbb8402e97ddacdf288197d012130df3472f482a2"
+  },
+  {
+    "path": "specs/flows/reconnect-desktop-local-draft.yaml",
+    "sha256": "1195982bcdf144f77cd884d0a86b73f7779f52d8b2cea6b013c504d8a938813c"
+  },
+  {
+    "path": "specs/flows/rehearse-angular-delivery.yaml",
+    "sha256": "81092d39cc69f2b534e1ea69041d2d671b7f6d1bc625578c538ae0f9a66e4f12"
+  },
+  {
+    "path": "specs/flows/restore-workflow-draft.yaml",
+    "sha256": "086d7bc2f40757f023b3d8314fa97177f525ba1b0af3cfe5e404db702de773c7"
+  },
+  {
+    "path": "specs/flows/save-agent-persona.yaml",
+    "sha256": "8a2c164094ec32835232363e80a38c631d7b5c990d2549bb471007e8ca2150ad"
+  },
+  {
+    "path": "specs/flows/save-workflow-definition.yaml",
+    "sha256": "8c27800a129dcdaf3ba23f11436f65f5888e16e255282254353c8ca37d5053d0"
+  },
+  {
+    "path": "specs/flows/submit-workflow-run.yaml",
+    "sha256": "102ebc81c946a1ef2d8603a4313232946613ddd4b4d93340acd4eecb074f37f1"
+  },
+  {
+    "path": "specs/flows/task-ingest.yaml",
+    "sha256": "17f2325db76fe94b495fcdb5dc97212510edb0716a06d9667c5c38d313c6db23"
+  },
+  {
+    "path": "specs/flows/transition-workspace-access.yaml",
+    "sha256": "8e8156911f05952673637bfc06747a5b594f322443df42e0ae8362d124492324"
+  },
+  {
+    "path": "specs/flows/validate-workspace-specifications.yaml",
+    "sha256": "791e1ff6da2769605130ef0e890391faa9a26e552523050660d521e524689c8f"
+  },
+  {
+    "path": "specs/flows/verify-specification-ci-evidence.yaml",
+    "sha256": "71b432574d05e5d929dbca13f7051d6d28133c0a9098190c6774e955f0020a87"
+  },
+  {
+    "path": "specs/flows/verify-workspace-access.yaml",
+    "sha256": "80d1c9eb66c11c35783fcdd87a4ed58dbb8ff5cbbadb34dcce79144d719bbe55"
+  },
+  {
+    "path": "specs/interfaces/desktop-local-workspace.yaml",
+    "sha256": "f9b00b190c5a49590d37d2ef83b3e8579e0d1829036bacd3487a10401a0ef799"
+  },
+  {
+    "path": "specs/interfaces/task-dashboard.yaml",
+    "sha256": "1faf1a5f9e0ac03ce4b6f0748edcb1fa245ddfdc5a422c580632e433bd02f7b8"
+  },
+  {
+    "path": "specs/interfaces/workflow-editor.yaml",
+    "sha256": "72042d3b1c28ef088a45fee1711e02e117165ed6c3009a4c51455bf84d02f8fe"
+  },
+  {
+    "path": "specs/interfaces/workspace-access.yaml",
+    "sha256": "45fa1d0cbb2af33e8bf5cf033d16eca249853245ca8a21e80bc62784b1e1dfd1"
+  },
+  {
+    "path": "specs/policies/allow-desktop-local-draft.yaml",
+    "sha256": "9b11d4b835cb0e5705789b05de874997cbcbd8ef9f5245c6f927b1b9c037a311"
+  },
+  {
+    "path": "specs/policies/bound-adk-workflow-execution.yaml",
+    "sha256": "666d5840b6ce34446d33e0d940ed50fdd3801c9b366ae5c1a2d296b156c84e34"
+  },
+  {
+    "path": "specs/policies/bound-workflow-execution.yaml",
+    "sha256": "85d6e2c05ee533a115be7bb2327998ddb786d07051cc2b08a83cf5165f002ac2"
+  },
+  {
+    "path": "specs/policies/bound-workflow-result-retry.yaml",
+    "sha256": "f6192f34c4ced6feff175911793c4ecc65f914bb0d1293b2b859cfc34e08db7b"
+  },
+  {
+    "path": "specs/policies/bound-workflow-submission-retry.yaml",
+    "sha256": "2f622400ad77d400c5f2e1cbdb333e0be352c7650bae4860462f9680b8f03ebc"
+  },
+  {
+    "path": "specs/policies/cache-desktop-application-shell.yaml",
+    "sha256": "76e988fd776ec3b74a7a098b26e9790515ddb3a33f0c3c400e00d7c62c178a52"
+  },
+  {
+    "path": "specs/policies/cache-task-dashboard-data.yaml",
+    "sha256": "23692aed89ac019e830610c8d2a8eca5ea3a9e81272b70714adc491ce1416346"
+  },
+  {
+    "path": "specs/policies/deduplicate-workflow-submission.yaml",
+    "sha256": "1d3f7788e10782b6ceb7040e65e1c68dbf63ca8a184771caa60e058099978ad6"
+  },
+  {
+    "path": "specs/policies/exclude-workflow-runtime-secrets.yaml",
+    "sha256": "f81ab18b37780ac20424feabf21764cbfa76eea2c36f229d573228e6025cba2e"
+  },
+  {
+    "path": "specs/policies/isolate-adk-agent-execution.yaml",
+    "sha256": "682b9bb6dd843115053090e4ed06e56e582ad099a8f615dd0e3b5205092a7762"
+  },
+  {
+    "path": "specs/policies/isolate-workflow-access-context.yaml",
+    "sha256": "ac4aa9a9d60dc1f7c8c12fecd30661ee18088c6f9fa8ce8af6f5c2728075ca82"
+  },
+  {
+    "path": "specs/policies/preserve-angular-delivery-boundaries.yaml",
+    "sha256": "2ebb5e889cd565dc93e8eef0629b92c1a0a31c5ea078bedd26f517562e9270d3"
+  },
+  {
+    "path": "specs/policies/prevent-workflow-response-storage.yaml",
+    "sha256": "4194c2feb7ff868399ea80aeeef3ede9b4e6794f65293de9fb3e3968564ca589"
+  },
+  {
+    "path": "specs/policies/protect-desktop-update-reload.yaml",
+    "sha256": "4918a98eff4ac7bdb6aa48bb4bda52527dd3dbf342f80efc5e8acd2bcd15b871"
+  },
+  {
+    "path": "specs/policies/rate-limit-task-ingest.yaml",
+    "sha256": "d36d64edf405834b38b76f97478f30e0b16995e504f0310fb6da1e1959410802"
+  },
+  {
+    "path": "specs/policies/require-angular-release-evidence.yaml",
+    "sha256": "ab4d8542cbece35969bcda8ad1456a872beb018c332daec9cbf523454cb2413c"
+  },
+  {
+    "path": "specs/policies/require-specification-validation.yaml",
+    "sha256": "c6bb6210be670d46342835a1a1b58d4382e816ab53a1da9c2ff4d50d5edf52a0"
+  },
+  {
+    "path": "specs/policies/require-task-dashboard-auth.yaml",
+    "sha256": "0d9836277a45ced00b75e5854d8ea50d02623e901680c54453a772ee25a39dab"
+  },
+  {
+    "path": "specs/policies/require-workflow-api-access.yaml",
+    "sha256": "b729fc3d9641ba07dcdf2813874bdbb49847056dc92b795cbfdadeb06ea68134"
+  },
+  {
+    "path": "specs/policies/require-workflow-route-access.yaml",
+    "sha256": "fcbbbb2da339333723908f4f7580028a885a41713ba8c77fb2c7100d880789f5"
+  },
+  {
+    "path": "specs/policies/select-workflow-runtime.yaml",
+    "sha256": "2ed78c2b4e89f92db740aa7263c1aa56390b0d52e7c5efbf83ad37f8112bd391"
+  },
+  {
+    "path": "specs/workspace/flowdesk-angular-workspace.yaml",
+    "sha256": "aa72b0ba8ce8816af554e2bd4c27431342d41538f9d98f2f2ea64623bb411942"
+  },
+  {
+    "path": "src/app/app.config.ts",
+    "sha256": "8f218f29e0f6068c74a184264447ab0698fca00cf827bcf82feada76115eaedf"
+  },
+  {
+    "path": "src/app/app.html",
+    "sha256": "e49ed22c5950dea51898393ce00c3caa9e0de07e9d179ff62b963e0977909a1c"
+  },
+  {
+    "path": "src/app/app.routes.ts",
+    "sha256": "5eff1cb3d8e6443bc63dbb92319d11beafeb1ab2d22a35f35d44b52713a6770e"
+  },
+  {
+    "path": "src/app/app.scss",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/app/app.spec.ts",
+    "sha256": "f27592e2bfea05985b1950b9777372b6f67a3e742f649fc9e90e99b537897480"
+  },
+  {
+    "path": "src/app/app.ts",
+    "sha256": "622d48ec21e26c103e0ad7d2e109d64ce94f0335521544e2521a239942095f05"
+  },
+  {
+    "path": "src/app/dashboard/activity-feed/activity-feed.ts",
+    "sha256": "6295ec322480f7cfec8592f930840a877380856d107ddb1ebd878439891324be"
+  },
+  {
+    "path": "src/app/dashboard/dashboard.html",
+    "sha256": "c0ae91cbedb016fbb648f83630ad12c9f2b23b04dd7baa52cfebae3b30037b14"
+  },
+  {
+    "path": "src/app/dashboard/dashboard.scss",
+    "sha256": "c032c7d9bf5533d50aac716f730b8efc29c2a01969013f566ca84692e2209022"
+  },
+  {
+    "path": "src/app/dashboard/dashboard.spec.ts",
+    "sha256": "4796a243423750a693b95e5d77855cf53a510cdd2cbd0b36e7eb59b5cc23b946"
+  },
+  {
+    "path": "src/app/dashboard/dashboard.ts",
+    "sha256": "35ca2eeb1b92cd625350767b424aa4976e540856435925439ed9e93f1f2f6806"
+  },
+  {
+    "path": "src/app/dashboard/statistics-cards/statistics-cards.ts",
+    "sha256": "514e6efe3b97d0a0c4a6baa0b12586ea4b1138716c0df1c7f35d9412a7b8ab0c"
+  },
+  {
+    "path": "src/app/dashboard/task-list/task-list.ts",
+    "sha256": "d032d50d7bf6dd69ee006dba544e93276bb1e20d54bb6d5feb28bf0a51c66be1"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-delivery.spec.ts",
+    "sha256": "24ccf7e826cea3558a10e7cdd1174973137eef96475eee0134cf9af496536c99"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-delivery.ts",
+    "sha256": "1260e5efae3c8e3cfef0e64e53722347ed6fa9cbdc50a9ded57692ca927c574d"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-draft-reconnect.ts",
+    "sha256": "07cae3d2cd858a4c9217a85e15a878542bf0d78cb371f7b56d7d52b210d69b97"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-draft-storage.ts",
+    "sha256": "e528ff6e392140c0ee3f386fd8f42c8f914554e28fc48aae7a45372a4bcc0237"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-draft.schema.ts",
+    "sha256": "ac91f8d4e7b00deda786c7f6d93e138ec06eb7d332e2dfa40c1ff83c5522b646"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-draft.spec.ts",
+    "sha256": "6ed818218f63069be73e41f9dcab6a30bb9404609ccb2f906312c87f79e01c14"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-draft.ts",
+    "sha256": "8977b50d31ae30142de65369f83bd0cb8eef5c0cf4975603c4a890542f159817"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-local-workspace.html",
+    "sha256": "a340c572a3e161c1bb7133b0fd33f1d721eb0a9cc0599cc67931d8099930574e"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-local-workspace.scss",
+    "sha256": "c37dfc3324c775431640c1fdede5b2a481feee6e74b7d280346dea20756f4211"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-local-workspace.ts",
+    "sha256": "6960e9653288a36187c59541a4c0b2cee127c5c9c930ae2edc354ea4903823f9"
+  },
+  {
+    "path": "src/app/desktop-pwa/desktop-update-banner.ts",
+    "sha256": "594a5943207fcda436afad3cb5d37b52b9db9f49badc4fc32225c12c05e79a6d"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard-data.ts",
+    "sha256": "8adb5fdc368931ac703ab91be02aef66e37d952cc5e34869469abdd371d8a4e0"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard-loading.spec.ts",
+    "sha256": "0bd82ebb8ec1a70f0b1b388ec02a20e3329f1994c8f82fee1ef588e22c8273ac"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard.html",
+    "sha256": "a6134be1f94b9f1988c05cb4c5f1e5be73ba9873f33eba9b414a1d0690efe0f7"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard.scss",
+    "sha256": "14bc883947848d80f3fabc4e12e0a01f58923d4e92f6fed7aa6fdbae0b944f7d"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard.spec.ts",
+    "sha256": "3bf60d784669ac0b2a2949fc40d24085df548652fda1042d1a1ba40bdb90be31"
+  },
+  {
+    "path": "src/app/task-dashboard/task-dashboard.ts",
+    "sha256": "388e92db98724de575c404df1b7c14914a6191fc00461306582b85beca95bad3"
+  },
+  {
+    "path": "src/app/task-dashboard/task-list/task-list.ts",
+    "sha256": "a84caac971f088c291811bd901fb8dc4e517186f34a69e85cdefa60b6aa503bf"
+  },
+  {
+    "path": "src/app/task-dashboard/task-status/task-status.ts",
+    "sha256": "4daa908e9fa6aecde8b78314f41aebe77bdbf5253eef07f41baf900cd814b632"
+  },
+  {
+    "path": "src/app/task-dashboard/task-toolbar/task-toolbar.ts",
+    "sha256": "13254ce9688f1b9314dfb9f65485b7ee6ad294b46ffe565c10db7f984bf5e805"
+  },
+  {
+    "path": "src/app/task-ingest/task-id-generator.ts",
+    "sha256": "7e64c3741dda24511a9b0d34b836af6fe2dce734223d64fbe73f39c89ed1face"
+  },
+  {
+    "path": "src/app/task-ingest/task-ingest.spec.ts",
+    "sha256": "7b89599e108a782ad3ca3d07f2042ffe7a746bd017e2656bcb839c3bee7bead0"
+  },
+  {
+    "path": "src/app/task-ingest/task-ingest.ts",
+    "sha256": "751acf97687b2e0eb2921520569d41354e72884285395670a47cf8d51bd92590"
+  },
+  {
+    "path": "src/app/workflow-editor/agent-persona.schema.ts",
+    "sha256": "d2a0d7f77c382708cee4f0148b2a268072289352308747718be2be41b0cf43af"
+  },
+  {
+    "path": "src/app/workflow-editor/agent-persona.ts",
+    "sha256": "157e6aec39b62b4dd4510934f66e491939480ed70d386da16a8259b8988ad696"
+  },
+  {
+    "path": "src/app/workflow-editor/feedback/service-feedback.spec.ts",
+    "sha256": "9215241f1f2fd2624f58af27c88e330d5cea53dae2e7a82f52714c556dfa554d"
+  },
+  {
+    "path": "src/app/workflow-editor/feedback/service-feedback.ts",
+    "sha256": "0c2e64e12c8f6d714797a3c7fd68377f63f0be40a533068e42122ca9f3b84ee5"
+  },
+  {
+    "path": "src/app/workflow-editor/infrastructure-integration.spec.ts",
+    "sha256": "38ebf77626d9fe667bd487160638f4438282db40c5d1161eac044c2f7bdc9ff5"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/load-workflow-library.ts",
+    "sha256": "90d08080f5285bbd693663fa44c131b717a75481c2db72becf4eaf85de570162"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/persistence-contracts.spec.ts",
+    "sha256": "960d66e5c5b192f3715cb44aadffc3ec4002cb8f08139dc55384f1208af654fb"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/persistence-error.schema.ts",
+    "sha256": "a38a02f509d1559b95802f83e54cb1857ee6592c95364584a58e161526a29045"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/persistence-services.spec.ts",
+    "sha256": "3ce975c30ceac98ec6c24a52f8dd0c436a7cec0f398c43ecc96ea549dc2c74f8"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/save-agent-persona.ts",
+    "sha256": "4f9afcb19cdfc8c494a9dfb724e07a3a0e1ee10d28684e6cf505bfc9953d49e7"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/save-workflow-definition.ts",
+    "sha256": "ae369e2faf8514a0e6f9a0fbea8fb84082d8c3406e517902bc2d48f93b356ba1"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/saved-workflow.schema.ts",
+    "sha256": "4bf9253d497f3a100bf091e49320c752f15c5dfcd541bed92f2435fbe3709a05"
+  },
+  {
+    "path": "src/app/workflow-editor/persistence/workflow-library.schema.ts",
+    "sha256": "2cda29e2ebf3825e0487324bb5f515aeab59865bd2c6bfcc6ba0133208da8a80"
+  },
+  {
+    "path": "src/app/workflow-editor/persona-editor.spec.ts",
+    "sha256": "2868b4825c5653254b8b5267bb1cadb49c50b5b7b152ede382d56d00123a8911"
+  },
+  {
+    "path": "src/app/workflow-editor/persona-form.html",
+    "sha256": "ca6bfcec3e5778f4af4b5c5c47efc018c7011e389e73a4b3ef5350a7294ea940"
+  },
+  {
+    "path": "src/app/workflow-editor/persona-form.schema.ts",
+    "sha256": "0441feff1f6125623472a7cc2d3d67f3dba2fc65aabaed75bf38ca37b3c7ac3f"
+  },
+  {
+    "path": "src/app/workflow-editor/persona-form.scss",
+    "sha256": "a1c3a4a3ef50519a3259a1619ecf7597bbbf24bdaf3c5564367220cce1ef80e8"
+  },
+  {
+    "path": "src/app/workflow-editor/persona-form.ts",
+    "sha256": "293fe92d58f1727bb248d988f4ccf51703e0ad87b31bba345534ab2159c54110"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/adk-run-contracts.spec.ts",
+    "sha256": "c92b564f95a1faf425a3e279f79c08bd30b64f0822c9d42261ca0fc1ff2dd73c"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/get-workflow-run.ts",
+    "sha256": "94fd5762bc7049a581fa8eb7ce7da1f5ddb0bcb342124c3e33479e17e3de74c8"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/run-contracts.spec.ts",
+    "sha256": "d6b98a6e36c2a2fb5914326d1943956cfe1a2eccfeafd215c163b4e11622cd17"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/run-service-error.schema.ts",
+    "sha256": "53d10a2eeb83de01545aaefe3e1ed66c6c28c9a1ac898ae48ddfc4b030549673"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/run-services.spec.ts",
+    "sha256": "b501227f198b4cf61c17a8033e534bfd95bda3cae467a16bfc90207abb6f7edc"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/submit-workflow-run.ts",
+    "sha256": "b1796513e897a81c356511bc1d65ec9740d4d8c2b8a04f592347006e1108e6ae"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/workflow-run-receipt.schema.ts",
+    "sha256": "389dcfaead70faa576f66c9436a6f347cc96a947e3a6d66a9cb02d8cd1f9368d"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/workflow-run-request.schema.ts",
+    "sha256": "420d46ef4faf7ec7ca66d1437dadb84618910b3ca593d3e6688a4cdf7d10a6d6"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/workflow-run-retry.spec.ts",
+    "sha256": "bce493d66554b7daae6d71886654d6d02b8ac65a9a1ac7ef9e2a9945361b2158"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/workflow-run-retry.ts",
+    "sha256": "b8b0cd2b033840878915d8621bec5b347bd4144c72e2833a48b954c1b2f2a099"
+  },
+  {
+    "path": "src/app/workflow-editor/runs/workflow-run.schema.ts",
+    "sha256": "c4072e159e688c42012debdd19178ee476ab47b1c35b8069991211625f0faafa"
+  },
+  {
+    "path": "src/app/workflow-editor/service-backed-editor.spec.ts",
+    "sha256": "94342dc6d18eb1d1e95ac7bc8e47d385229ecc3886ba1e0dae82fbd23ac381e2"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-history-recovery.spec.ts",
+    "sha256": "f7acf1dc12999accc7ef59a21cb5d1851dde8f0e8a0daeb83174960b1e16fd2f"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-request-context.schema.ts",
+    "sha256": "e3842276d2645de017e9654947cdd8ca5be3f2b39328e409c4ea81570045adba"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-request-context.ts",
+    "sha256": "1510a8d2a22407b3d070fb569ccc73bba20949bd68703ffe19170cee62cfef72"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-service-completion.ts",
+    "sha256": "356f64fa360c5c6cb4c0f75868da8d7cb7d6b1185b8d2ec507d96883994cb4bd"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-service-context.spec.ts",
+    "sha256": "bb29fd4587078e92695b5f18a47da07fb9fa63bf15940521271d30c6bbac6db5"
+  },
+  {
+    "path": "src/app/workflow-editor/state/editor-state-core.spec.ts",
+    "sha256": "a4f5888f239f568dbc1404f83f7ef78e64e62739c10927bc6310166584977c36"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-draft-recovery-storage.ts",
+    "sha256": "d1e9f044b13d1d2ea716e867bc6f0927e14235c75e0510fe810e4a3029090e93"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-draft-recovery.schema.ts",
+    "sha256": "1ba1f16fa179e023c426663678c3bfc3fb4e4c5caee09749be70b5f390becf6b"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-draft-recovery.ts",
+    "sha256": "dadb2aa1d89d8d3862afb9fdf443aa55676a5f96cc565fdc3356ffe48ecf18cc"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-editing-frame.schema.ts",
+    "sha256": "1106dd3bb7d011230a10615a9a89cda7ce577e1404f020e750b12393d881b68f"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-editing-frame.ts",
+    "sha256": "43a0ee0ccebb6d2f501006deaaafa4ce14e30cc01c0ce97086d8e534b2e8ba1b"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-editing-transitions.ts",
+    "sha256": "3df4d35970f779cd5ce0a37ed48a3f4c03dd1b3eafeaadab7e78194e91a5fc20"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-editor-state.ts",
+    "sha256": "ac8281c835430b0a434752fc736363c9f2e5f7232e0007e34e0b00c097aa04a8"
+  },
+  {
+    "path": "src/app/workflow-editor/state/workflow-history-transitions.ts",
+    "sha256": "0731fa111e52355950374149f5e41e77581986e45b365d289adfeb72e2f984b0"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-canvas.html",
+    "sha256": "52eee2991768e34bca2ced1353335908ae9cc19b4e25e0b15044cb6234c1f7f5"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-canvas.scss",
+    "sha256": "4e49fc647bc6e659075093187b41edf79f207087882097694698f6c4db44a044"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-canvas.ts",
+    "sha256": "f87e108409025077cc95c9833f77a8234aba4f0650fb9c23897493d8bae54e56"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-demo.ts",
+    "sha256": "31eca9e45f05aeaff1c3fdb5720304321c840a37ded0708da8d1ad9c9a812406"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-draft.schema.ts",
+    "sha256": "e7d2b530f7af2f074c66b90f7ea321f6b3b511b19cd30c47550efd07eaf44cb1"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-draft.ts",
+    "sha256": "6daa99174f3430a28527dc6fc7e403f1e1622cbcf65c411725fc512fe721ccb6"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-editor.html",
+    "sha256": "e36cfbe18cc6589a09703527e1eca86955ad6682b5218f909b2de1b75ec75416"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-editor.scss",
+    "sha256": "8bda542f689bec1728906836d3f2f093df481a4190047ed85276960612a0d28d"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-editor.spec.ts",
+    "sha256": "f9953a83f94a5a52a49d6efea02a56a490b46675e2483d3bbee2950302cc0523"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-editor.ts",
+    "sha256": "9f349d9bf9d9e71f9e8ef2146f354c657372ee34683eb5d19f79fbb6e243207d"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-graph.rules.ts",
+    "sha256": "66b79af7e12aa7b160fc16b81a75c8680574391cce947b97ba36605fa5c5e100"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-graph.spec.ts",
+    "sha256": "4ba9e8100c67630afa0e84566ab8b091650c29cc238242d2471deedb26babc09"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow-payloads.schema.ts",
+    "sha256": "2a5d0765bef35a67098090f8ac678a8cd9486c63839c04aec0ffc3daf685d59c"
+  },
+  {
+    "path": "src/app/workflow-editor/workflow.routes.ts",
+    "sha256": "604be1fac7431a0c9d34c4fa3e0efe2f7d173573f3692099b439651fee8d99b5"
+  },
+  {
+    "path": "src/app/workspace-access/access-context.schema.ts",
+    "sha256": "20fdec0dba7cb9a331c7ae75ef3515b2a7fd85c182dcc6cba803765668b7745a"
+  },
+  {
+    "path": "src/app/workspace-access/access.testing.ts",
+    "sha256": "e4277af6f817b8c7086de5a150d1985c841b66ef7f1efbde6e0b56d3e0fa97d6"
+  },
+  {
+    "path": "src/app/workspace-access/workflow-access.guard.ts",
+    "sha256": "8d6e70b61f903f9e0ec28d55ab5e793af22ac20f76c09411a52f00f73e1d154d"
+  },
+  {
+    "path": "src/app/workspace-access/workspace-access-page.ts",
+    "sha256": "3cb36623bb9a00f3072b2e66c060167f7f2e2cde06439b4e2368a29d4d6e9efc"
+  },
+  {
+    "path": "src/app/workspace-access/workspace-access.interceptor.ts",
+    "sha256": "a5296fedfb01d67ba09916fca41e8778d3943d3874ba7a27a5d00599aa396646"
+  },
+  {
+    "path": "src/app/workspace-access/workspace-access.spec.ts",
+    "sha256": "d3378a36fc431f51cdd0c0fe07053ae89a4249914230aa6fd4c418949283c16b"
+  },
+  {
+    "path": "src/app/workspace-access/workspace-access.ts",
+    "sha256": "1e266e4b93c17c671d07db75c0350340300a453823b4f9fedd3d26bfc771d32c"
+  },
+  {
+    "path": "src/index.html",
+    "sha256": "89ae2e5164f79491e8cdeb192444d8902fcb128817321234747595e3f6fc23cf"
+  },
+  {
+    "path": "src/main.ts",
+    "sha256": "2341253f1a947c37dfa27838951cf7e224f7abb32dff45a8d425f042b5eeed13"
+  },
+  {
+    "path": "src/styles.scss",
+    "sha256": "c7295b915b6a250b910d30ff3b9d1991b6f43c9474d3afafc6cba59eee44383e"
+  },
+  {
+    "path": "tsconfig.app.json",
+    "sha256": "5fd4b1994fe3c2d0d4e2e9f3c21a54912765a4948d0d2048ddf96726889f4692"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "b6445b51aafffbe2fed1026bbe83c8bdf1f9194c928f6bad0db9bad66fa10b4a"
+  },
+  {
+    "path": "tsconfig.spec.json",
+    "sha256": "1e90321d1afed110a815a62074d8b96558ffddabbb87d4a3df6c5de8c372b422"
+  }
+]

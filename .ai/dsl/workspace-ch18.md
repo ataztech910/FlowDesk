@@ -27,3 +27,5 @@ Explicitly register three retained legacy strategies for this bounded profile:
 checks; `angular-state` is Flow- or Policy-owned state coordination. These names
 were already present in the installed map. This declaration accepts their
 placement/ownership vocabulary without claiming a review of their implementation.
+
+Portability adds backend-configuration for Flow- or Policy-owned container inputs.

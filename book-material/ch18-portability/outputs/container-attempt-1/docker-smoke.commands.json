@@ -1,0 +1,59 @@
+[
+  {
+    "name": "docker-run",
+    "args": [
+      "docker",
+      "run",
+      "--detach",
+      "--cpus=1",
+      "--memory=512m",
+      "--publish",
+      "127.0.0.1::8080",
+      "--env",
+      "HOST=0.0.0.0",
+      "--env",
+      "PORT=8080",
+      "--env",
+      "FLOWDESK_WORKSPACE_ID=portability-smoke",
+      "--env",
+      "FLOWDESK_READER_KEY=test-reader-RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "--env",
+      "FLOWDESK_OPERATOR_KEY=test-operator-OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+      "flowdesk-ch18-portability:local"
+    ]
+  },
+  {
+    "name": "docker-ports",
+    "args": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{json .NetworkSettings.Ports}}",
+      "5a18cf37ca2bbf58242ccd6f23b22ac306a7cd5cf8d2b1a39bb782df546ad2a3"
+    ]
+  },
+  {
+    "name": "curl-healthz",
+    "args": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--retry",
+      "10",
+      "--retry-connrefused",
+      "--retry-delay",
+      "1",
+      "--include",
+      "http://127.0.0.1:53431/healthz"
+    ]
+  },
+  {
+    "name": "docker-remove",
+    "args": [
+      "docker",
+      "rm",
+      "--force",
+      "5a18cf37ca2bbf58242ccd6f23b22ac306a7cd5cf8d2b1a39bb782df546ad2a3"
+    ]
+  }
+]

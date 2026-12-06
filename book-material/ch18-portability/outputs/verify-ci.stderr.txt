@@ -1,0 +1,5 @@
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 222.58 kB with a total of 722.58 kB.
+
+
+(node:11217) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

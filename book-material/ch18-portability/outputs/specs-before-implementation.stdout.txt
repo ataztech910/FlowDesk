@@ -1,0 +1,7 @@
+
+> flowdesk@0.0.0 verify:specs
+> node scripts/validate-specs.mjs
+
+Specification validation: failed / validation-artifacts/specifications.json
+Rules: 0; errors: 1; planned outputs: 0; legacy snapshots: 0
+.ai/validation/flowdesk-spec-validation-v1.json [profile.invalid] The registry does not match the supported validation profile.

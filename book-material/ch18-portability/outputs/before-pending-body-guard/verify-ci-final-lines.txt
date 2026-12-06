@@ -1,0 +1,16 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 e2e/workflow-regression.spec.ts:163:7 › approved-saved-result (3.0s)
+  ✓  2 e2e/workflow-regression.spec.ts:163:7 › revision-saved-result (879ms)
+  ✓  3 e2e/workflow-regression.spec.ts:218:5 › recorded-node-failure (950ms)
+  ✓  4 e2e/workflow-regression.spec.ts:254:5 › invalid-connection-preserves-draft (681ms)
+  ✓  5 e2e/workflow-regression.spec.ts:292:5 › invalid-persona-preserves-library (640ms)
+  ✓  6 e2e/workflow-regression.spec.ts:322:5 › restore-scoped-applied-draft (1.0s)
+
+  6 passed (7.9s)
+{"status":"passed","checks":["complete-versioned-shell","same-origin-api-forwarding-and-rejections","navigation-exclusions","chromium-installability-and-manifest","fresh-page-with-delivery-host-stopped","offline-shell-without-api-or-legacy-data-fallback","cache-and-credential-isolation"]}
+{"status":"passed","checks":["verified-operator-ui-opt-in","local-name-and-node-edit-without-api","fresh-browser-process-restores-applied-frame","reader-scope-rejected-before-library","explicit-revision-review-without-save","verified-editor-handoff-preserves-local-frame","explicit-save-only-and-cache-credential-isolation"]}
+{"status":"passed","checks":["real-version-ready-and-continue-preserves-input","cancelled-discard-keeps-input-and-version","controlled-storage-failure-blocks-reload","local-frame-restored-on-new-version-without-api","verified-v2-recovery-requires-fresh-access-without-local-opt-in","latest-worker-manifest-and-no-domain-writes"]}
+{"status":"passed","checks":["strict-declaration-and-unverified-target","api-root-subtree-query-and-controlled-post","static-assets-and-spa-navigation","native-angular-api-unavailable-feedback","worker-resource-cache-distinct-from-http-no-store","cached-fresh-page-and-local-route-after-host-stop"],"modelCalls":0,"publicationStatus":"not-published"}
+Verification: passed / ci-artifacts/summary.json

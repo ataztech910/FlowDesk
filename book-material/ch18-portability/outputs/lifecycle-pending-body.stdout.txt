@@ -1,0 +1,11 @@
+✔ health is public and minimal; API access remains required (33.011292ms)
+✔ SIGTERM: real process rejects a pending-body write, interrupts work and flushes before exit (1135.371791ms)
+✔ SIGINT: real process rejects a pending-body write, interrupts work and flushes before exit (1141.013083ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2425.73675

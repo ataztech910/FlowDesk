@@ -19,7 +19,7 @@ const reviewSchema = z.strictObject({
 export async function executeAdkWorkflow(
   initial,
   config,
-  { call = runAgentProcess, deadlineMs = 120000, nodeDeadlineMs = 45000 } = {},
+  { call = runAgentProcess, deadlineMs = 120000, nodeDeadlineMs = 45000, signal } = {},
 ) {
   const run = workflowRunSchema.parse(initial),
     started = Date.now(),
@@ -44,6 +44,7 @@ export async function executeAdkWorkflow(
       continue;
     }
     try {
+      signal?.throwIfAborted();
       if (Date.now() - started >= deadlineMs) throw new ExecutionDeadlineError();
       let output, selectedOutput, reportedModels;
       if (node.kind === 'input' || node.kind === 'output') output = structuredClone(input);
@@ -60,7 +61,7 @@ export async function executeAdkWorkflow(
         const response = await call(
           { name: node.operation === 'plan' ? 'Analyst' : 'Reviewer', instruction, input },
           config,
-          { timeoutMs: Math.min(nodeDeadlineMs, deadlineMs - (Date.now() - started)) },
+          { timeoutMs: Math.min(nodeDeadlineMs, deadlineMs - (Date.now() - started)), signal },
         );
         let value;
         try {

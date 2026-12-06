@@ -1,0 +1,44 @@
+flow:
+  id: operate-portable-backend
+  description: Configure replaceable storage and Agent runtime adapters, serve local API and health,
+    then interrupt owned work and flush accepted writes on termination.
+  inputs:
+    - hostEnvironment
+  outputs:
+    - stoppedBackend
+  steps:
+    - id: validate-backend-configuration
+      requires:
+        - hostEnvironment
+      provides:
+        - backendConfiguration
+      critical: true
+      onError: fail
+    - id: open-adapters-and-recover
+      requires:
+        - backendConfiguration
+      provides:
+        - readyBackend
+      critical: true
+      onError: fail
+    - id: serve-api-and-health
+      requires:
+        - readyBackend
+      provides:
+        - servingBackend
+      critical: true
+      onError: fail
+    - id: stop-admissions-and-interrupt
+      requires:
+        - servingBackend
+      provides:
+        - interruptedBackend
+      critical: true
+      onError: fail
+    - id: flush-and-close
+      requires:
+        - interruptedBackend
+      provides:
+        - stoppedBackend
+      critical: true
+      onError: fail

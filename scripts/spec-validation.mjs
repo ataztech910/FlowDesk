@@ -50,6 +50,8 @@ const SOURCES = [
   '.ai/contracts/ch17-local-drafts.md',
   '.ai/contracts/ch17-desktop-updates.md',
   '.ai/dsl/data-ch18.md',
+  '.ai/contracts/ch18-backend-portability.md',
+  '.ai/dsl/policy-ch18-portability.md',
 ];
 const kinds = ['artifact', 'flow', 'interface', 'policy', 'behavior', 'workspace'];
 const str = z.string().min(1),
@@ -221,7 +223,7 @@ const policyActions = z.discriminatedUnion('type', [
     termination_grace_ms: int,
     automatic_retries: z.literal(0),
     tool_access: z.literal('none'),
-    authentication_owner: z.literal('host-claude-cli'),
+    authentication_owner: z.enum(['host-claude-cli', 'host-selected-claude-auth']),
     completion_mode: z.literal('nonstreaming'),
     invalid_output: z.literal('invalid-model-output'),
   }),
@@ -343,6 +345,7 @@ const projectStrategies = {
   'verification-module': ['artifact', 'flow', 'policy'],
   'node-test': ['behavior'],
   'release-configuration': ['policy'],
+  'backend-configuration': ['flow', 'policy'],
 };
 const pointer = (parts) =>
   '/' + parts.map((v) => String(v).replaceAll('~', '~0').replaceAll('/', '~1')).join('/');

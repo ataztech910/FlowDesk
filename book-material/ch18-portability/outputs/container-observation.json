@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "image": "sha256:55f590bb9c895a4ae52dd7e0e5a7abbe24784a0ac88800595d1833d518189562",
+  "origin": "http://127.0.0.1:53799",
+  "containerPort": 8080,
+  "hostBinding": "0.0.0.0",
+  "processUid": "1000",
+  "healthStatus": 200,
+  "unauthenticatedApiStatus": 401,
+  "shutdownExit": 0,
+  "accessValues": "explicit non-secret test fixtures",
+  "providerInvoked": false
+}

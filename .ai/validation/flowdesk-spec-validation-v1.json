@@ -26,7 +26,9 @@
     ".ai/contracts/ch17-desktop-shell.md",
     ".ai/contracts/ch17-local-drafts.md",
     ".ai/contracts/ch17-desktop-updates.md",
-    ".ai/dsl/data-ch18.md"
+    ".ai/dsl/data-ch18.md",
+    ".ai/contracts/ch18-backend-portability.md",
+    ".ai/dsl/policy-ch18-portability.md"
   ],
   "checkedRules": [
     "document-shape",
@@ -62,7 +64,8 @@
     "release-configuration": ["policy"],
     "test-helper": ["behavior"],
     "browser-companion": ["behavior"],
-    "angular-state": ["flow", "policy"]
+    "angular-state": ["flow", "policy"],
+    "backend-configuration": ["flow", "policy"]
   },
   "legacyDocuments": [
     {

@@ -143,15 +143,20 @@ const runPayload = z
     review: runReview.optional(),
 })
     .refine((value) => Object.values(value).filter((item) => item !== undefined).length === 1, 'Exactly one payload contract is required.');
-const runtimeMetadataSchema = z.strictObject({
+const runtimeMetadataSchema = z
+    .strictObject({
     provider: z.literal('claude'),
     requestedModel: z.literal('sonnet'),
     adkVersion: z.string().min(1),
     kitanaAdkVersion: z.string().min(1),
     kitanaCoreVersion: z.string().min(1),
-    claudeCliVersion: z.string().min(1),
+    claudeCliVersion: z.string().min(1).optional(),
+    transport: z.enum(['local-cli', 'api-key']).optional(),
     nodeVersion: z.string().min(1),
-});
+})
+    .refine((value) => value.transport === 'api-key'
+    ? value.claudeCliVersion === undefined
+    : !!value.claudeCliVersion, 'Runtime metadata must match its authentication transport.');
 const executionErrorSchema = z.strictObject({
     code: z.enum([
         'execution-failed',

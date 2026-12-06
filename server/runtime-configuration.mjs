@@ -1,5 +1,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { backendConfig } from './backend-config.mjs';
 import { resolve, dirname, join, isAbsolute } from 'node:path';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -84,7 +86,8 @@ async function packageVersion(name) {
   }
 }
 export function runtimeFromEnvironment(environment = process.env) {
-  const executor = environment.FLOWDESK_EXECUTOR || 'educational-v1';
+  const { agentRuntime } = backendConfig(environment);
+  const executor = environment.FLOWDESK_EXECUTOR || 'adk-kitana-claude-v1';
   if (executor === 'educational-v1')
     return {
       executor,
@@ -97,7 +100,40 @@ export function runtimeFromEnvironment(environment = process.env) {
   if (executor !== 'adk-kitana-claude-v1' || process.platform === 'win32')
     throw Error('Unsupported execution runtime selection.');
   const cli = environment.FLOWDESK_CLAUDE_BIN || '';
-  const config = { cli, environment: runtimeEnvironment(environment) };
+  const config = {
+    cli,
+    environment: runtimeEnvironment(environment),
+    transport: agentRuntime,
+    ...(agentRuntime === 'api-key' ? { apiKey: environment.ANTHROPIC_API_KEY } : {}),
+  };
+  if (agentRuntime === 'api-key')
+    return {
+      executor,
+      admit: assertClaudeProfile,
+      async ready() {
+        if (typeof config.apiKey !== 'string' || !config.apiKey.trim())
+          throw new RuntimeAdmissionError(
+            'runtime-unavailable',
+            'Anthropic API runtime is not configured.',
+          );
+        const versions = await Promise.all(
+          ['@google/adk', '@kitana-sdk/adk', '@kitana-sdk/core'].map(packageVersion),
+        );
+        return {
+          provider: 'claude',
+          requestedModel: 'sonnet',
+          adkVersion: versions[0],
+          kitanaAdkVersion: versions[1],
+          kitanaCoreVersion: versions[2],
+          nodeVersion: process.versions.node,
+          transport: 'api-key',
+        };
+      },
+      async execute(run, options) {
+        const { executeAdkWorkflow } = await import('./adk-runtime.mjs');
+        return executeAdkWorkflow(run, config, options);
+      },
+    };
   return {
     executor,
     admit: assertClaudeProfile,
@@ -109,7 +145,7 @@ export function runtimeFromEnvironment(environment = process.env) {
           const r = spawnSync(cli, args, {
             encoding: 'utf8',
             env: config.environment,
-            cwd: resolve('/private/tmp'),
+            cwd: tmpdir(),
             timeout: 10000,
             maxBuffer: 65536,
           });
@@ -132,7 +168,7 @@ export function runtimeFromEnvironment(environment = process.env) {
         );
         if (
           JSON.stringify(versions) !== JSON.stringify(['2.3.0', '0.1.11', '0.1.8']) ||
-          process.versions.node !== '26.8.1'
+          Number(process.versions.node.split('.')[0]) !== 26
         )
           throw Error();
         return {
@@ -151,9 +187,9 @@ export function runtimeFromEnvironment(environment = process.env) {
         );
       }
     },
-    async execute(run) {
+    async execute(run, options) {
       const { executeAdkWorkflow } = await import('./adk-runtime.mjs');
-      return executeAdkWorkflow(run, config);
+      return executeAdkWorkflow(run, config, options);
     },
   };
 }

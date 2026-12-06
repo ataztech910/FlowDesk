@@ -1,0 +1,322 @@
+
+> flowdesk@0.0.0 verify:ci
+> node scripts/verify-ci.mjs
+
+Specification validation: passed / ci-artifacts/specifications.json
+Rules: 6; errors: 0; planned outputs: 3; legacy snapshots: 1
+✔ selected declarations preserve proposed target and unverified prerequisites (13.324541ms)
+✔ API ordering, public directory and HTTP cache treatment cannot drift silently (8.876958ms)
+✔ unrecognized provider features and mismatched target references fail selected-profile checks (7.592167ms)
+✔ a local declaration cannot upgrade its own unverified cloud state (2.624875ms)
+✔ configuration bytes and semantic companion bytes change target identity (3.800416ms)
+✔ captured build identity changes with publishable bytes and does not expose mutable storage (2.925375ms)
+✔ static API and provider-reserved files cannot shadow route behavior (7.852083ms)
+✔ hidden and dependency files are excluded from the captured publishable set (3.235625ms)
+✔ symlinked build and declaration inputs are rejected (2.431042ms)
+✔ a missing browser entry document cannot produce a deployable build snapshot (2.1995ms)
+✔ rehearsal rejects cloud URLs and credential-bearing or non-loopback upstreams (0.2245ms)
+✔ API root/subtree/query/status/type use the local substitution, not the shell (34.436083ms)
+✔ real static bytes take precedence and selected SPA fallback remains HTML (21.382042ms)
+✔ unreachable loopback peer produces a JSON transport failure (4.752959ms)
+✔ new root delivery inputs are included in verification source capture (49.985709ms)
+✔ a complete matching report admits the captured input with no source rewrite (638.651417ms)
+✔ missing reports are rejected (284.853708ms)
+✔ malformed and null JSON reports cannot admit input (424.911375ms)
+✔ report status, scope, diagnostics and identities are compared rather than trusted (1284.641042ms)
+✔ a forged passed report cannot override fresh invalid specifications (505.106208ms)
+✔ added and removed source inputs invalidate the captured manifest (362.448917ms)
+✔ changed implementation bytes reject an otherwise unchanged passed specification report (367.274458ms)
+✔ source snapshots reject symlinked input files (133.522417ms)
+✔ report symlinks are rejected even when their target contains a matching report (275.194792ms)
+✔ the real runner stops at invalid input and discards prior artifact success (519.770208ms)
+✔ the real runner rejects zero exit with no report before starting test/build stages (293.090875ms)
+✔ the real runner rejects zero exit with corrupt JSON and retains the admission log (292.567792ms)
+✔ the real runner rejects a stale passed report after specification input changes (556.901042ms)
+✔ changing either new root delivery declaration invalidates captured source evidence (704.072625ms)
+✔ explicit verified facts yield eligible, always not-published (2.11575ms)
+✔ an identity failure changes synthetic eligible to blocked (0.137041ms)
+✔ eligible requires all six identities; invalid values are omitted (0.592708ms)
+✔ missing, duplicate or unverified prerequisites block the pure decision (0.223416ms)
+✔ real strict profile stays blocked by exactly six prerequisites (601.303542ms)
+✔ changed bytes rejected: src/index.html (522.801792ms)
+✔ changed bytes rejected: specs/flows/qualify-angular-release.yaml (575.39375ms)
+✔ changed bytes rejected: package-lock.json (558.292125ms)
+✔ changed bytes rejected: dist/flowdesk/browser/index.html (548.011417ms)
+✔ changed bytes rejected: dist/flowdesk/browser/ngsw.json (517.315417ms)
+✔ changed bytes rejected: firebase.json (521.750417ms)
+✔ receipt rejects required stage: failed (525.1315ms)
+✔ receipt rejects required stage: not-run (528.534375ms)
+✔ receipt rejects required stage: missing (533.524792ms)
+✔ receipt rejects required stage: duplicate (528.798792ms)
+✔ receipt rejects required stage: timeout (554.4075ms)
+✔ receipt rejects required stage: unadmitted (521.207083ms)
+✔ stale passed specification report rejected (523.465125ms)
+✔ missing evidence omits receipt identity and missing build omits build identity (546.542167ms)
+✔ changed receipt attachment changes composite receipt identity (727.364083ms)
+✔ strict target cannot self-upgrade readiness (520.210208ms)
+✔ symlink evidence is rejected, without reading its target (525.698833ms)
+✔ CLI writes blocked candidate and returns one (690.9785ms)
+✔ corrupt JSON is blocked and raw secret input is absent from diagnostics (634.400083ms)
+✔ report write failure returns one without an eligible message (425.1135ms)
+✔ CLI rejects escaping or symbolic report paths and readiness overrides (702.936708ms)
+✔ complete installed snapshot passes six bounded rules without source mutation (299.976292ms)
+✔ equal snapshots at different absolute roots have identical identities (504.353625ms)
+✔ malformed YAML produces non-secret diagnostics and still checks independent documents (343.382208ms)
+✔ duplicate YAML keys are rejected (247.512375ms)
+✔ unknown YAML tags are rejected without exposing their payload (265.305292ms)
+✔ cyclic and excessive aliases fail while existing acyclic alias Flows pass (344.447375ms)
+✔ unknown roots and nested declaration fields fail strict shape checking (359.504917ms)
+✔ duplicate specification kind/ID and nested field identifiers are rejected (233.823417ms)
+✔ semver checks reject malformed explicit versions and accept declared optional omission (350.943458ms)
+✔ Artifact array-item references resolve and nonexistent paths fail (383.089167ms)
+✔ empty enums and arrays without item declarations fail (230.250125ms)
+✔ enabled Flow cycles and missing token sources cannot be accepted (293.040084ms)
+✔ disabled producers and duplicate enabled producers are rejected (379.96075ms)
+✔ Flow dependencies are evaluated independently of document order (245.824375ms)
+✔ critical Flow steps cannot warn and continue (232.960208ms)
+✔ triggers require current actions, Flows and exact input names (241.247791ms)
+✔ context mappings are explicitly scoped to their Interface (229.906542ms)
+✔ Behavior contract and non-contract boundaries both require reference resolution (233.468083ms)
+✔ current outputs must exist while missing planned files are recorded (355.188625ms)
+✔ planned output owners may remain unresolved but cannot be reported as ready (249.266292ms)
+✔ duplicate or escaping Workspace paths fail even when planned (240.024667ms)
+✔ Workspace source kind and strategy ownership must match declarations (256.510584ms)
+✔ unknown Policy actions and wrong profile values fail (334.789333ms)
+✔ Policy target compatibility and numerical limits are enforced (330.113875ms)
+✔ registry cannot silently remove rules, exclusions or known strategy ownership (137.146709ms)
+✔ changed profile bytes and changed specification bytes invalidate their respective digests (435.7315ms)
+✔ missing required profile sources fail without a complete identity (237.948208ms)
+✔ symlinked specification inputs and Workspace references are rejected (343.391ms)
+✔ pinned historical snapshot cannot change under a general compatibility exception (236.821083ms)
+✔ CLI exit and retained report agree for passed and failed input (585.896792ms)
+✔ CLI rejects source report paths and symlinked destinations without modifying source (405.117166ms)
+✔ report-write failure returns one on stderr without claiming success (219.6095ms)
+✔ prototype property spellings are unknown strategies, not inherited vocabulary (248.729166ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29571.839417
+Checking formatting...
+All matched files use Prettier code style!
+❯ Building...
+✔ Building...
+Initial chunk files                                           | Names                                                      |  Raw size
+chunk-ERL7PCAX.js                                             | -                                                          | 149.76 kB | 
+chunk-NZ2CLYD6.js                                             | -                                                          |  51.04 kB | 
+chunk-HKVL33BF.js                                             | -                                                          |  30.88 kB | 
+chunk-6XF6QEUN.js                                             | -                                                          |  23.45 kB | 
+chunk-D2PFIAP2.js                                             | -                                                          |  22.93 kB | 
+chunk-IETBVYMP.js                                             | -                                                          |  19.37 kB | 
+chunk-DA7IJIFB.js                                             | -                                                          |  19.21 kB | 
+chunk-N4LGEUSG.js                                             | -                                                          |  16.83 kB | 
+spec-app-workflow-editor-infrastructure-integration.js        | spec-app-workflow-editor-infrastructure-integration        |  15.35 kB | 
+spec-app-workflow-editor-state-editor-service-context.js      | spec-app-workflow-editor-state-editor-service-context      |  14.00 kB | 
+spec-app-workflow-editor-state-editor-history-recovery.js     | spec-app-workflow-editor-state-editor-history-recovery     |  13.92 kB | 
+spec-app-workflow-editor-workflow-graph.js                    | spec-app-workflow-editor-workflow-graph                    |  13.14 kB | 
+spec-app-desktop-pwa-desktop-draft.js                         | spec-app-desktop-pwa-desktop-draft                         |  11.70 kB | 
+spec-app-workflow-editor-service-backed-editor.js             | spec-app-workflow-editor-service-backed-editor             |  10.96 kB | 
+spec-app-desktop-pwa-desktop-delivery.js                      | spec-app-desktop-pwa-desktop-delivery                      |  10.96 kB | 
+chunk-NMNRLLX3.js                                             | -                                                          |  10.78 kB | 
+chunk-JGW6OTPI.js                                             | -                                                          |  10.00 kB | 
+spec-app-workspace-access-workspace-access.js                 | spec-app-workspace-access-workspace-access                 |   9.97 kB | 
+spec-app-workflow-editor-state-editor-state-core.js           | spec-app-workflow-editor-state-editor-state-core           |   9.01 kB | 
+spec-app-workflow-editor-persona-editor.js                    | spec-app-workflow-editor-persona-editor                    |   8.08 kB | 
+spec-app-workflow-editor-runs-run-services.js                 | spec-app-workflow-editor-runs-run-services                 |   6.36 kB | 
+spec-app-workflow-editor-persistence-persistence-services.js  | spec-app-workflow-editor-persistence-persistence-services  |   6.23 kB | 
+spec-app-workflow-editor-feedback-service-feedback.js         | spec-app-workflow-editor-feedback-service-feedback         |   5.62 kB | 
+spec-app-workflow-editor-workflow-editor.js                   | spec-app-workflow-editor-workflow-editor                   |   5.21 kB | 
+chunk-JBWBLPNK.js                                             | -                                                          |   5.19 kB | 
+spec-app-task-dashboard-task-dashboard-loading.js             | spec-app-task-dashboard-task-dashboard-loading             |   5.11 kB | 
+chunk-XRYVWSK4.js                                             | -                                                          |   4.82 kB | 
+chunk-5YU3ERIW.js                                             | -                                                          |   4.80 kB | 
+chunk-IVVXXUXS.js                                             | -                                                          |   4.68 kB | 
+spec-app-workflow-editor-runs-adk-run-contracts.js            | spec-app-workflow-editor-runs-adk-run-contracts            |   4.15 kB | 
+chunk-O4RTENIG.js                                             | -                                                          |   3.86 kB | 
+spec-app-workflow-editor-runs-run-contracts.js                | spec-app-workflow-editor-runs-run-contracts                |   3.67 kB | 
+chunk-BVTXP5DO.js                                             | -                                                          |   3.52 kB | 
+spec-app-workflow-editor-persistence-persistence-contracts.js | spec-app-workflow-editor-persistence-persistence-contracts |   3.48 kB | 
+chunk-KXKBT2NG.js                                             | -                                                          |   3.43 kB | 
+spec-app-task-ingest-task-ingest.js                           | spec-app-task-ingest-task-ingest                           |   3.10 kB | 
+spec-app-workflow-editor-runs-workflow-run-retry.js           | spec-app-workflow-editor-runs-workflow-run-retry           |   2.30 kB | 
+chunk-6WFVN6WY.js                                             | -                                                          |   2.03 kB | 
+spec-app-task-dashboard-task-dashboard.js                     | spec-app-task-dashboard-task-dashboard                     |   1.84 kB | 
+spec-app-app.js                                               | spec-app-app                                               |   1.60 kB | 
+chunk-ILD7S2JF.js                                             | -                                                          |   1.45 kB | 
+spec-app-dashboard-dashboard.js                               | spec-app-dashboard-dashboard                               |   1.39 kB | 
+chunk-NIGB7DGT.js                                             | -                                                          |   1.37 kB | 
+chunk-JOQNC527.js                                             | -                                                          |   1.32 kB | 
+chunk-73HZHVIB.js                                             | -                                                          |   1.25 kB | 
+init-testbed.js                                               | init-testbed                                               |   1.21 kB | 
+chunk-S7IFKGK7.js                                             | -                                                          |   1.18 kB | 
+chunk-XVVQWQ6U.js                                             | -                                                          |   1.13 kB | 
+vitest-mock-patch.js                                          | vitest-mock-patch                                          | 974 bytes | 
+chunk-77ASSNAR.js                                             | -                                                          | 892 bytes | 
+chunk-HSSSA7V6.js                                             | -                                                          | 368 bytes | 
+styles.css                                                    | styles                                                     |  57 bytes | 
+
+                                                              | Initial total                                              | 564.91 kB
+
+Lazy chunk files                                              | Names                                                      |  Raw size
+chunk-OBNSTURT.js                                             | workflow-editor                                            | 668 bytes | 
+chunk-KZPYODLS.js                                             | desktop-local-workspace                                    | 442 bytes | 
+chunk-6CW6653M.js                                             | workflow-routes                                            | 390 bytes | 
+chunk-TBUG342A.js                                             | workspace-access-page                                      | 198 bytes | 
+chunk-MTP5AI2N.js                                             | task-dashboard                                             | 156 bytes | 
+chunk-6EITQ6HI.js                                             | dashboard                                                  | 148 bytes | 
+
+Application bundle generation complete. [2.731 seconds] - 2026-12-06T12:51:19.431Z
+
+
+ RUN  v4.1.11 /Users/andrei/Documents/AngularMCP_Book/book/.worktrees/flowdesk-ch18-portability
+
+
+ Test Files  23 passed (23)
+      Tests  201 passed (201)
+   Start at  13:51:19
+   Duration  3.57s (transform 1.16s, setup 2.18s, import 3.01s, tests 7.43s, environment 20.99s)
+
+✔ missing and malformed runtime credentials fail closed without echoing values (0.689291ms)
+✔ standalone startup rejects missing access config before touching data (70.826583ms)
+✔ missing or invalid grants deny every protected endpoint before repository calls (30.652292ms)
+✔ reader direct writes and submissions are forbidden even without browser restrictions (9.330167ms)
+✔ metadata and read permissions are server derived with no credential response fields (4.5465ms)
+✔ an authenticated invalid body is still rejected without writing (2.686125ms)
+✔ role spoofing and query credentials cannot authenticate or upgrade a reader (1.808458ms)
+✔ Claude profile follows identities and ports, independent of labels and array order (0.793542ms)
+✔ unsupported temperature/provider/model/topology create no record, binding or dispatch (18.153334ms)
+✔ missing Claude binary fails admission without educational fallback or a new binding (2.543917ms)
+✔ captured Claude run persists, replays after runtime change and survives restart without redispatch (9.201417ms)
+✔ malformed, extra-key and oversized model outputs fail once with no fabricated plan (13.985792ms)
+✔ review may not replace the accepted plan, which remains stored unchanged (3.467583ms)
+✔ provider failure is a recorded domain result and leaks no exception details (3.256542ms)
+✔ node timeout retains accepted earlier nodes, skips unfinished nodes and settles before persistence (3.415416ms)
+✔ conditional runtime metadata and per-Agent model metadata are enforced on retained records (0.838459ms)
+✔ actual runtime host receives an allowlisted environment and removes its private directory (57.295208ms)
+✔ a candidate message cannot bypass a hung host and its termination deadline (434.52875ms)
+✔ deadline terminates a real TERM-resistant descendant before returning (597.665958ms)
+✔ real ADK and Kitana use the restricted CLI transport with a controlled completion (1324.8785ms)
+✔ unconfirmed local settlement keeps capacity and the original pending binding (5.725334ms)
+✔ an adapter cannot replace captured executor/runtime identity (6.211ms)
+✔ mapping routes the validated approved review and preserves every payload (0.673209ms)
+✔ mapping routes the validated revision review and preserves every payload (0.356625ms)
+✔ mapping executes renamed identities with reversed node, connection and persona arrays (0.533916ms)
+✔ mapping resolves each captured persona by reference and passes only the operation input (0.411ms)
+✔ mapping rejects nonboolean and extra-key reviews before activating any branch (0.735542ms)
+✔ mapping retains the accepted plan when Reviewer ends with provider (5.378875ms)
+✔ mapping retains the accepted plan when Reviewer ends with timeout (3.758125ms)
+✔ retained schema rejects forged connected inputs, branch choices and output payloads (0.84525ms)
+✔ persistent EPERM group probes cannot accept even a valid exited-host candidate (162.50725ms)
+✔ persistent EIO group probes cannot accept even a valid exited-host candidate (138.097458ms)
+✔ denied TERM and KILL after deadline return bounded settlement uncertainty without uncaught callbacks (326.493542ms)
+✔ a denied TERM still escalates to KILL and accepts timeout only after confirmed local absence (276.9635ms)
+✔ output overflow with denied TERM is contained until KILL and confirmed exit (139.530083ms)
+✔ OS probe uncertainty propagates through the graph adapter and repository without terminal write or capacity release (148.281458ms)
+✔ AgentRuntime returns domain output without mutating capture; cancellation settles an owned worker (107.053583ms)
+✔ API-key completion uses the real ADK/Kitana API transport under a controlled HTTP response (542.866ms)
+✔ cancellation settles the API host process and deletes its temporary directory (138.094542ms)
+✔ backend configuration defaults to local CLI and validates explicit host/port/runtime (5.383833ms)
+✔ API-key mode fails closed without a key and reports actual metadata without a CLI version (3.164209ms)
+✔ terminal duplicate replays original receipt before revision checks and survives index rebuild (37.38525ms)
+✔ concurrent duplicate is pending; changed payload conflicts; unrelated work sees capacity without new records (16.226208ms)
+✔ Unicode normalized limits admit 4000 code points and reject 4001 without binding; missing UUID is invalid (62.703958ms)
+✔ durable registration precedes dispatch and initial-write failure leaves no binding or execution (9.09975ms)
+✔ CPU-bound worker terminates while API stays responsive; terminal timeout releases capacity and cannot change later (5008.009292ms)
+ℹ {"deadlineMs":5000,"observedMs":5005}
+✔ worker empty environment and sanitized crash do not expose configured sentinels (33.909625ms)
+✔ worker message before a hung exit cannot bypass the termination deadline (102.105291ms)
+✔ startup interruption replays a failed receipt without execution and conflicting bindings fail recovery (6.532042ms)
+✔ terminal persistence failure retains capacity and registered binding until recovery, without redispatch (5.122834ms)
+✔ node and connection admission bounds create no run or binding (6.9255ms)
+✔ controlled provider failure is a recorded terminal outcome, not a transport error (4.177291ms)
+✔ size rejection leaves zero records, bindings and dispatches and does not consume the submission identity (34.731375ms)
+✔ changed workflow, revision and idea under a bound identity cannot mutate or redispatch the original run (18.732ms)
+✔ worker settles before timeout commit and capacity stays occupied until terminal rename completes (116.029417ms)
+✔ configured sentinels stay out of stored records, responses and captured worker diagnostics (108.2775ms)
+✔ conflicting durable submission bindings fail an actual startup before the server listens (132.968709ms)
+✔ health is public and minimal; API access remains required (21.350833ms)
+✔ SIGTERM: real process stops work, persists interrupted and flushes before exit (1132.102417ms)
+✔ SIGINT: real process stops work, persists interrupted and flushes before exit (1149.76575ms)
+✔ shared persona/draft fixtures and nonfinite temperatures (0.94625ms)
+✔ concurrent saves, replacement revision, and persona upsert (8.57575ms)
+✔ pre-rename failure preserves exact bytes and does not poison the queue (3.398833ms)
+✔ corrupt and contract-invalid stored data cannot be silently overwritten (1.850375ms)
+✔ HTTP rejects malformed, mismatched, unknown, and oversized requests without writing (36.216042ms)
+✔ HTTP storage failure is sanitized and corrupt libraries fail visibly (8.928875ms)
+✔ saved persona references survive a real backend process restart (174.830084ms)
+✔ common no-store boundary covers metadata, library, saved definitions and run success replies (32.973208ms)
+✔ no-store is retained on authorization, validation, admission, conflict, missing route and storage rejections (25.368125ms)
+✔ repeated and conditional library GET requests reach the repository instead of a response reuse path (1.98725ms)
+✔ generated backend contracts are synchronized with pure TypeScript sources (50.785458ms)
+✔ shared fixtures validate and match executor output, with explicit educational outcomes (6.462583ms)
+✔ HTTP submits/retrieves approved, revision, and failed runs with distinct identities (243.896584ms)
+✔ stale, missing-persona, invalid-graph, and malformed requests create no run (25.881583ms)
+✔ server readiness rejects cycles, occupied inputs, absent ports and disconnected nodes (0.482958ms)
+✔ execution uses edges rather than labels/order, supports fan-out and Unicode code points (0.96375ms)
+✔ snapshot remains unchanged after workflow/persona edits and uses current persona settings (56.093375ms)
+✔ capture and registration hold the same queue as library writes (67.524541ms)
+✔ unexpected node failure preserves prior results and stops subsequent nodes (0.363917ms)
+✔ terminal-write failure returns no receipt and recovery never replays execution (54.380791ms)
+✔ an adapter exception retains valid partial results without changing the snapshot (3.669042ms)
+✔ real process restart retains terminal outcomes and fails interrupted records without replay (271.462625ms)
+✔ invalid stored runs fail startup instead of being reset (80.157417ms)
+✔ failed recovery preserves the running file and rejects rather than claiming readiness (3.702042ms)
+✔ corrupt or mismatched stored identity never yields a trusted GET result (6.227833ms)
+✔ JsonStore: missing reads/listing, exact roundtrip and atomic failure (6.209125ms)
+✔ JsonStore: serialized updates do not lose writes and rejected work does not poison queue (9.072166ms)
+✔ JsonStore: flush waits for admitted transactions and writes; keys cannot escape (1.871625ms)
+✔ domain repositories accept a Store with no filesystem directory and replay durable bindings (37.172667ms)
+ℹ tests 89
+ℹ suites 0
+ℹ pass 89
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14774.220208
+❯ Building...
+✔ Building...
+Initial chunk files | Names                   |  Raw size | Estimated transfer size
+chunk-A43GIURD.js   | -                       | 545.70 kB |                99.37 kB
+chunk-R64QTTGX.js   | -                       | 146.03 kB |                43.05 kB
+chunk-TS4NHH7I.js   | -                       |  20.28 kB |                 5.74 kB
+chunk-GOEFO63F.js   | -                       |   8.36 kB |                 2.62 kB
+main-OXFLMNZH.js    | main                    |   1.52 kB |               758 bytes
+chunk-Q7L6LLAK.js   | -                       | 687 bytes |               687 bytes
+styles-5INURTSO.css | styles                  |   0 bytes |                 0 bytes
+
+                    | Initial total           | 722.58 kB |               152.22 kB
+
+Lazy chunk files    | Names                   |  Raw size | Estimated transfer size
+chunk-6WA3365Y.js   | workflow-editor         |  79.96 kB |                19.48 kB
+chunk-JQP44HFM.js   | -                       |  35.27 kB |                 7.46 kB
+chunk-XY66VZBX.js   | -                       |  23.99 kB |                 6.74 kB
+chunk-WVZYBXAJ.js   | desktop-local-workspace |  18.31 kB |                 5.19 kB
+chunk-SAVN5FYP.js   | task-dashboard          |   7.25 kB |                 2.04 kB
+chunk-ZQXAI6AH.js   | dashboard               |   6.35 kB |                 1.77 kB
+chunk-4GGKHLEU.js   | workspace-access-page   |   3.97 kB |                 1.59 kB
+chunk-IDYILBNF.js   | workflow-routes         | 225 bytes |               225 bytes
+
+Application bundle generation complete. [4.414 seconds] - 2026-12-06T12:51:43.018Z
+
+Output location: /Users/andrei/Documents/AngularMCP_Book/book/.worktrees/flowdesk-ch18-portability/dist/flowdesk
+
+
+Running 6 tests using 1 worker
+
+  ✓  1 e2e/workflow-regression.spec.ts:163:7 › approved-saved-result (3.0s)
+  ✓  2 e2e/workflow-regression.spec.ts:163:7 › revision-saved-result (879ms)
+  ✓  3 e2e/workflow-regression.spec.ts:218:5 › recorded-node-failure (950ms)
+  ✓  4 e2e/workflow-regression.spec.ts:254:5 › invalid-connection-preserves-draft (681ms)
+  ✓  5 e2e/workflow-regression.spec.ts:292:5 › invalid-persona-preserves-library (640ms)
+  ✓  6 e2e/workflow-regression.spec.ts:322:5 › restore-scoped-applied-draft (1.0s)
+
+  6 passed (7.9s)
+{"status":"passed","checks":["complete-versioned-shell","same-origin-api-forwarding-and-rejections","navigation-exclusions","chromium-installability-and-manifest","fresh-page-with-delivery-host-stopped","offline-shell-without-api-or-legacy-data-fallback","cache-and-credential-isolation"]}
+{"status":"passed","checks":["verified-operator-ui-opt-in","local-name-and-node-edit-without-api","fresh-browser-process-restores-applied-frame","reader-scope-rejected-before-library","explicit-revision-review-without-save","verified-editor-handoff-preserves-local-frame","explicit-save-only-and-cache-credential-isolation"]}
+{"status":"passed","checks":["real-version-ready-and-continue-preserves-input","cancelled-discard-keeps-input-and-version","controlled-storage-failure-blocks-reload","local-frame-restored-on-new-version-without-api","verified-v2-recovery-requires-fresh-access-without-local-opt-in","latest-worker-manifest-and-no-domain-writes"]}
+{"status":"passed","checks":["strict-declaration-and-unverified-target","api-root-subtree-query-and-controlled-post","static-assets-and-spa-navigation","native-angular-api-unavailable-feedback","worker-resource-cache-distinct-from-http-no-store","cached-fresh-page-and-local-route-after-host-stop"],"modelCalls":0,"publicationStatus":"not-published"}
+Verification: passed / ci-artifacts/summary.json

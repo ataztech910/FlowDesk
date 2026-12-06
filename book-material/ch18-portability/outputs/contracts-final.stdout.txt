@@ -1,0 +1,20 @@
+✔ AgentRuntime returns domain output without mutating capture; cancellation settles an owned worker (139.594041ms)
+✔ API-key completion uses the real ADK/Kitana API transport under a controlled HTTP response (1060.509625ms)
+✔ cancellation settles the API host process and deletes its temporary directory (135.823291ms)
+✔ backend configuration defaults to local CLI and validates explicit host/port/runtime (5.435458ms)
+✔ API-key mode fails closed without a key and reports actual metadata without a CLI version (3.190458ms)
+✔ health is public and minimal; API access remains required (27.044167ms)
+✔ SIGTERM: real process rejects a pending-body write, interrupts work and flushes before exit (1145.576667ms)
+✔ SIGINT: real process rejects a pending-body write, interrupts work and flushes before exit (1161.220125ms)
+✔ JsonStore: missing reads/listing, exact roundtrip and atomic failure (6.961125ms)
+✔ JsonStore: serialized updates do not lose writes and rejected work does not poison queue (9.097375ms)
+✔ JsonStore: flush waits for admitted transactions and writes; keys cannot escape (1.959458ms)
+✔ domain repositories accept a Store with no filesystem directory and replay durable bindings (36.952166ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4002.484625

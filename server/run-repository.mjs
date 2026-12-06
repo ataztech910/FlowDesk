@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
+import { withAgentRuntime } from './agent-runtime.mjs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -23,9 +23,12 @@ export class RunRepository {
     { beforeRename = async () => {}, execute, runtime = runtimeFromEnvironment() } = {},
   ) {
     this.library = library;
-    this.directory = join(library.directory, 'runs');
+    this.directory = library.directory ? join(library.directory, 'runs') : undefined;
     this.beforeRename = beforeRename;
-    this.runtime = runtime;
+    this.runtime = withAgentRuntime(runtime);
+    this.store = library.store;
+    this.closed = false;
+    this.inflight = new Map();
     this.execute = execute ?? runtime.execute;
     this.bindings = new Map();
     this.replays = new WeakSet();
@@ -34,15 +37,17 @@ export class RunRepository {
   path(id) {
     if (!z.uuid().safeParse(id).success)
       throw new RunError(400, 'invalid-input', 'Provide a valid run UUID.');
-    return join(this.directory, `${id}.json`);
+    return `runs/${id}.json`;
   }
   async read(id) {
     const path = this.path(id);
     let raw;
     try {
-      raw = await readFile(path, 'utf8');
+      raw = await this.store.read(path);
+      if (raw === null) throw new RunError(404, 'not-found', 'The run was not found.');
     } catch (error) {
-      if (error.code === 'ENOENT') throw new RunError(404, 'not-found', 'The run was not found.');
+      if (error instanceof RunError || error.code === 'ENOENT')
+        throw new RunError(404, 'not-found', 'The run was not found.');
       throw new RepositoryError('storage-failure', 'The run could not be read.');
     }
     try {
@@ -56,16 +61,12 @@ export class RunRepository {
   async write(value) {
     const run = workflowRunSchema.parse(value);
     const path = this.path(run.id);
-    const temporary = join(this.directory, `.${run.id}-${randomUUID()}.tmp`);
     try {
-      await mkdir(this.directory, { recursive: true });
-      await writeFile(temporary, JSON.stringify(run, null, 2), { flag: 'wx', mode: 0o600 });
-      await this.beforeRename(run);
-      await rename(temporary, path);
+      await this.store.write(path, JSON.stringify(run, null, 2), {
+        beforeCommit: () => this.beforeRename(run),
+      });
     } catch {
       throw new RepositoryError('storage-failure', 'The run could not be saved.');
-    } finally {
-      await unlink(temporary).catch(() => {});
     }
   }
   wasReplay(receipt) {
@@ -78,6 +79,7 @@ export class RunRepository {
     return { runId: run.id, executor: run.executor, status: run.status };
   }
   async submit(value, context) {
+    this.assertAccepting();
     if (!context?.canRun || !context.workspaceId || context.principalId !== 'local-operator')
       throw new RunError(403, 'forbidden', 'An operator grant is required.');
     const parsed = workflowRunRequestSchema.safeParse(value);
@@ -92,6 +94,9 @@ export class RunRepository {
     const key = this.bindingKey(submission);
     // Capture and initial registration share the library-save lock. Execution does not.
     const initial = await this.library.exclusive(async () => {
+      this.assertAccepting();
+      // The Store transaction, rather than a process-local cache, is authoritative.
+      const persistedActive = await this.refreshBindings();
       const bound = this.bindings.get(key);
       if (bound) {
         const run = await this.read(bound);
@@ -131,7 +136,7 @@ export class RunRepository {
           'execution-limit',
           'Execution permits at most 32 nodes and 64 connections.',
         );
-      if (this.active >= 1)
+      if (this.active >= 1 || persistedActive >= 1)
         throw new RunError(
           429,
           'execution-capacity',
@@ -154,6 +159,7 @@ export class RunRepository {
           throw new RunError(error.status, error.code, error.message);
         throw error;
       }
+      this.assertAccepting();
       const run = workflowRunSchema.parse({
         id: randomUUID(),
         executor: this.runtime.executor,
@@ -166,6 +172,7 @@ export class RunRepository {
       await this.write(run);
       this.bindings.set(key, run.id);
       this.active++;
+      this.inflight.set(run.id, { initial: run, handle: null });
       return run;
     });
     if (initial.replay) {
@@ -173,11 +180,17 @@ export class RunRepository {
       this.replays.add(receipt);
       return receipt;
     }
+    if (this.closed) {
+      await this.shutdownPromise;
+      return this.receipt(await this.read(initial.id));
+    }
     let terminal;
     const attempt = structuredClone(initial);
     try {
       // The adapter receives a copy, so an unexpected exception cannot mutate the capture.
-      terminal = workflowRunSchema.parse(await this.execute(attempt));
+      const handle = this.runtime.start(attempt, this.execute);
+      this.inflight.get(initial.id).handle = handle;
+      terminal = workflowRunSchema.parse(await handle.result);
       if (
         terminal.id !== initial.id ||
         terminal.executor !== initial.executor ||
@@ -219,16 +232,73 @@ export class RunRepository {
         ],
       };
     }
+    if (this.closed) {
+      await this.shutdownPromise;
+      return this.receipt(await this.read(initial.id));
+    }
     await this.write(terminal);
+    this.inflight.delete(initial.id);
     this.active--;
     return this.receipt(terminal);
+  }
+  async refreshBindings() {
+    this.bindings.clear();
+    let running = 0;
+    for (const key of await this.store.list('runs/')) {
+      const run = await this.read(key.slice(5, -5));
+      if (run.status === 'running') running++;
+      if (!run.submission) continue;
+      const binding = this.bindingKey(run.submission);
+      if (this.bindings.has(binding))
+        throw new RepositoryError('invalid-stored-data', 'Conflicting stored submission bindings.');
+      this.bindings.set(binding, run.id);
+    }
+    return running;
+  }
+  assertAccepting() {
+    if (this.closed)
+      throw new RunError(503, 'runtime-unavailable', 'The backend is shutting down.');
+  }
+  interrupt(run) {
+    const recorded = new Set(run.nodeResults.map((result) => result.nodeId));
+    run.status = 'failed';
+    run.error = {
+      code: 'interrupted',
+      message: 'The backend stopped before the run was confirmed.',
+    };
+    for (const node of run.snapshot.workflow.draft.nodes)
+      if (!recorded.has(node.id))
+        run.nodeResults.push({ nodeId: node.id, status: 'skipped', reason: 'interrupted' });
+  }
+  shutdown() {
+    if (this.shutdownPromise) return this.shutdownPromise;
+    this.closed = true;
+    this.shutdownPromise = (async () => {
+      await this.library.exclusive(async () => {});
+      const entries = [...this.inflight.values()];
+      const cancelled = await Promise.allSettled(entries.map((entry) => entry.handle?.cancel()));
+      await this.store.flush();
+      for (const { initial } of entries) {
+        const run = await this.read(initial.id);
+        if (run.status === 'running') {
+          this.interrupt(run);
+          await this.write(run);
+        }
+      }
+      await this.store.flush();
+      this.inflight.clear();
+      this.active = 0;
+      if (cancelled.some((result) => result.status === 'rejected'))
+        throw Error('Execution did not settle.');
+    })();
+    return this.shutdownPromise;
   }
   async recover() {
     this.bindings.clear();
     this.active = 0;
     let files;
     try {
-      files = await readdir(this.directory);
+      files = (await this.store.list('runs/', { recovery: true })).map((key) => key.slice(5));
     } catch (error) {
       if (error.code === 'ENOENT') return;
       throw new RepositoryError('storage-failure', 'Run recovery could not read stored records.');
@@ -248,15 +318,7 @@ export class RunRepository {
         this.bindings.set(key, run.id);
       }
       if (run.status !== 'running') continue;
-      const recorded = new Set(run.nodeResults.map((result) => result.nodeId));
-      run.status = 'failed';
-      run.error = {
-        code: 'interrupted',
-        message: 'The backend stopped before the run was confirmed.',
-      };
-      for (const node of run.snapshot.workflow.draft.nodes)
-        if (!recorded.has(node.id))
-          run.nodeResults.push({ nodeId: node.id, status: 'skipped', reason: 'interrupted' });
+      this.interrupt(run);
       await this.write(run);
     }
   }

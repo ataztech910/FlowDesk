@@ -1,0 +1,15 @@
+✔ health is public and minimal; API access remains required (35.212166ms)
+✔ SIGTERM: real process stops work, persists interrupted and flushes before exit (1145.066875ms)
+✔ SIGINT: real process stops work, persists interrupted and flushes before exit (1125.814208ms)
+✔ JsonStore: missing reads/listing, exact roundtrip and atomic failure (7.465334ms)
+✔ JsonStore: serialized updates do not lose writes and rejected work does not poison queue (9.779459ms)
+✔ JsonStore: flush waits for admitted transactions and writes; keys cannot escape (1.894042ms)
+✔ domain repositories accept a Store with no filesystem directory and replay durable bindings (38.468875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2551.092875

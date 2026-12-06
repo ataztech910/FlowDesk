@@ -1,0 +1,76 @@
+behavior:
+  id: backend-portability
+  description: Local acceptance of replaceable backend adapters and bounded termination.
+  version: 1.0.0
+  covers:
+    - kind: flow
+      ref: operate-portable-backend
+    - kind: flow
+      ref: submit-workflow-run
+    - kind: policy
+      ref: require-workflow-api-access
+  scenarios:
+    - id: validated-configuration
+      title: validated configuration
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value: Invalid HOST, PORT or runtime selection fails startup without reporting secret values.
+    - id: store-contract
+      title: store contract
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value:
+            JSON and future Store adapters share contained read, atomic write, listing, serialized
+            transaction and flush semantics; a failed write preserves old bytes.
+    - id: runtime-selection
+      title: runtime selection
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value:
+            Local CLI is the default; explicit api-key selects Anthropic only, missing key fails
+            admission, educational execution is explicitly selected for deterministic regression.
+    - id: runtime-cancellation
+      title: runtime cancellation
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value:
+            Cancelling owned execution settles its worker or process group before capacity is released
+            and never changes captured domain inputs.
+    - id: termination
+      title: termination
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value:
+            SIGTERM or SIGINT stops new work, records active runs as failed with interrupted, flushes
+            writes and exits without replay or later overwrite.
+    - id: health-and-container
+      title: health and container
+      given:
+        - type: state
+          value: The configured local backend and controlled test adapters are available.
+      when: The selected configuration or backend operation is exercised.
+      then:
+        - type: expectation
+          value:
+            GET /healthz returns only status ok without workspace credentials; protected API routes
+            retain authentication; the non-root container accepts HOST and PORT.

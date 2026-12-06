@@ -1,0 +1,31 @@
+✔ AgentRuntime returns domain output without mutating capture; cancellation settles an owned worker (157.205833ms)
+✖ API-key completion uses the real ADK/Kitana API transport under a controlled HTTP response (1406.668291ms)
+✔ cancellation settles the API host process and deletes its temporary directory (167.814333ms)
+✔ backend configuration defaults to local CLI and validates explicit host/port/runtime (5.269291ms)
+✔ API-key mode fails closed without a key and reports actual metadata without a CLI version (3.488125ms)
+✔ health is public and minimal; API access remains required (27.309583ms)
+✔ SIGTERM: real process stops work, persists interrupted and flushes before exit (1131.852375ms)
+✔ SIGINT: real process stops work, persists interrupted and flushes before exit (1147.367083ms)
+✔ JsonStore: missing reads/listing, exact roundtrip and atomic failure (7.937292ms)
+✔ JsonStore: serialized updates do not lose writes and rejected work does not poison queue (10.019125ms)
+✔ JsonStore: flush waits for admitted transactions and writes; keys cannot escape (1.956709ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4340.732542
+
+✖ failing tests:
+
+test at server/agent-runtime.contract.test.mjs:11:1
+✖ API-key completion uses the real ADK/Kitana API transport under a controlled HTTP response (1406.668291ms)
+  Error: The selected Agent could not produce an accepted result.
+      at runAgentProcess (file:///Users/andrei/Documents/AngularMCP_Book/book/.worktrees/flowdesk-ch18-portability/server/adk-process.mjs:159:29)
+      at async TestContext.<anonymous> (file:///Users/andrei/Documents/AngularMCP_Book/book/.worktrees/flowdesk-ch18-portability/server/agent-runtime.contract.test.mjs:14:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    code: 'provider-failure'
+  }

@@ -1,0 +1,6 @@
+
+> flowdesk@0.0.0 verify:specs
+> node scripts/validate-specs.mjs
+
+Specification validation: passed / validation-artifacts/specifications.json
+Rules: 6; errors: 0; planned outputs: 14; legacy snapshots: 1

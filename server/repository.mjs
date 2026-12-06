@@ -1,18 +1,19 @@
-import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
-import { join } from 'node:path';
+import { JsonStore } from './json-store.mjs';
+import { assertStore } from './store.mjs';
 import { randomUUID } from 'node:crypto';
 import { librarySchema, RepositoryError } from './contracts.mjs';
 
 export class Repository {
-  #tail = Promise.resolve();
-  constructor(directory, { beforeRename = async () => {} } = {}) {
+  constructor(directory, { beforeRename = async () => {}, store = new JsonStore(directory) } = {}) {
     this.directory = directory;
+    this.store = assertStore(store);
     this.beforeRename = beforeRename;
   }
   async read() {
     let raw;
     try {
-      raw = await readFile(join(this.directory, 'library.json'), 'utf8');
+      raw = await this.store.read('library.json');
+      if (raw === null) return { personas: [], workflows: [] };
     } catch (error) {
       if (error.code === 'ENOENT') return { personas: [], workflows: [] };
       throw new RepositoryError('storage-failure', 'The library could not be read.');
@@ -25,25 +26,19 @@ export class Repository {
   }
   // Serialize the whole transaction; a rejected operation must not poison the queue.
   exclusive(operation) {
-    const result = this.#tail.then(operation);
-    this.#tail = result.catch(() => {});
-    return result;
+    return this.store.exclusive(operation);
   }
   transaction(update) {
     return this.exclusive(async () => {
       const library = await this.read();
       const result = update(library);
       const validated = librarySchema.parse(library);
-      const temporary = join(this.directory, `.library-${randomUUID()}.tmp`);
       try {
-        await mkdir(this.directory, { recursive: true });
-        await writeFile(temporary, JSON.stringify(validated, null, 2), { flag: 'wx', mode: 0o600 });
-        await this.beforeRename();
-        await rename(temporary, join(this.directory, 'library.json'));
+        await this.store.write('library.json', JSON.stringify(validated, null, 2), {
+          beforeCommit: this.beforeRename,
+        });
       } catch {
         throw new RepositoryError('storage-failure', 'The library could not be saved.');
-      } finally {
-        await unlink(temporary).catch(() => {});
       }
       return result;
     });

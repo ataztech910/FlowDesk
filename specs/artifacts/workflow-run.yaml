@@ -1,7 +1,6 @@
 artifact:
   id: workflow-run
-  description: Captured submission, explicit executor identity, runtime metadata and recorded
-    node outcomes.
+  description: Captured submission, explicit executor identity, runtime metadata and recorded node outcomes.
   version: 2.0.0
   fields:
     - name: id
@@ -301,7 +300,13 @@ artifact:
           required: true
         - name: claudeCliVersion
           type: string
-          required: true
+          required: false
         - name: nodeVersion
           type: string
           required: true
+        - name: transport
+          type: enum
+          required: false
+          values:
+            - local-cli
+            - api-key

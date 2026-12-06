@@ -1,0 +1,127 @@
+[
+  {
+    "name": "docker-run",
+    "args": [
+      "docker",
+      "run",
+      "--detach",
+      "--cpus=1",
+      "--memory=512m",
+      "--publish",
+      "127.0.0.1::8080",
+      "--env",
+      "HOST=0.0.0.0",
+      "--env",
+      "PORT=8080",
+      "--env",
+      "FLOWDESK_WORKSPACE_ID=portability-smoke",
+      "--env",
+      "FLOWDESK_READER_KEY=test-reader-RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+      "--env",
+      "FLOWDESK_OPERATOR_KEY=test-operator-OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+      "flowdesk-ch18-portability:local"
+    ]
+  },
+  {
+    "name": "docker-ports",
+    "args": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{json .NetworkSettings.Ports}}",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  },
+  {
+    "name": "curl-healthz",
+    "args": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--retry",
+      "10",
+      "--retry-connrefused",
+      "--retry-all-errors",
+      "--retry-delay",
+      "1",
+      "--include",
+      "http://127.0.0.1:53443/healthz"
+    ]
+  },
+  {
+    "name": "curl-protected",
+    "args": [
+      "curl",
+      "--silent",
+      "--show-error",
+      "--include",
+      "http://127.0.0.1:53443/api/workflow-library"
+    ]
+  },
+  {
+    "name": "docker-user",
+    "args": [
+      "docker",
+      "exec",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc",
+      "id",
+      "-u"
+    ]
+  },
+  {
+    "name": "docker-logs",
+    "args": [
+      "docker",
+      "logs",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  },
+  {
+    "name": "docker-stop",
+    "args": [
+      "docker",
+      "stop",
+      "--time",
+      "8",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  },
+  {
+    "name": "docker-container-exit",
+    "args": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.State.ExitCode}}",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  },
+  {
+    "name": "docker-image-id",
+    "args": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "flowdesk-ch18-portability:local"
+    ]
+  },
+  {
+    "name": "docker-final-logs",
+    "args": [
+      "docker",
+      "logs",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  },
+  {
+    "name": "docker-remove",
+    "args": [
+      "docker",
+      "rm",
+      "--force",
+      "769acf3bfb01533e61c2f9f9552ed04302ac2bde5153d1f336293a7517ca5cdc"
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+import { backendConfig } from './backend-config.mjs';
+import { installShutdown } from './lifecycle.mjs';
 import { AccessError, workspaceAccessFromEnvironment } from './access.mjs';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +50,13 @@ export function createApi(
   runs = new RunRepository(repository),
   access = workspaceAccessFromEnvironment(),
 ) {
-  return createServer(async (request, response) => {
+  async function acceptedBody(request) {
+    const value = await body(request);
+    if (server.acceptingWork === false)
+      throw new RunError(503, 'runtime-unavailable', 'The backend is shutting down.');
+    return value;
+  }
+  const server = createServer(async (request, response) => {
     const reply = (status, data) => {
       response.writeHead(status, {
         'Content-Type': 'application/json',
@@ -58,6 +66,15 @@ export function createApi(
     };
     try {
       const path = new URL(request.url, 'http://localhost').pathname;
+      if (server.acceptingWork === false) {
+        reply(503, { code: 'runtime-unavailable', message: 'The backend is shutting down.' });
+        return;
+      }
+      if (path === '/healthz') {
+        if (request.method !== 'GET') throw new RequestError(405, 'Method not allowed.');
+        reply(200, { status: 'ok' });
+        return;
+      }
       const context = path.startsWith('/api/')
         ? access.verify(request.headers.authorization, request.method)
         : null;
@@ -70,7 +87,7 @@ export function createApi(
       const runMatch = /^\/api\/workflow-runs\/([^/]+)$/.exec(path);
       if (path === '/api/workflow-runs') {
         if (request.method !== 'POST') throw new RequestError(405, 'Method not allowed.');
-        const receipt = await runs.submit(await body(request), context);
+        const receipt = await runs.submit(await acceptedBody(request), context);
         reply(runs.wasReplay?.(receipt) ? 200 : 201, receipt);
       } else if (runMatch) {
         if (request.method !== 'GET') throw new RequestError(405, 'Method not allowed.');
@@ -87,7 +104,7 @@ export function createApi(
           throw new RequestError(400, 'Invalid record identifier.');
         }
         const parsed = (match[1] === 'personas' ? personaSchema : draftSchema).safeParse(
-          await body(request),
+          await acceptedBody(request),
         );
         if (!parsed.success || parsed.data.id !== id)
           throw new RequestError(400, 'Invalid record or mismatched identifier.');
@@ -126,17 +143,21 @@ export function createApi(
       );
     }
   });
+  return server;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const directory = process.env['FLOWDESK_DATA_DIR']
     ? resolve(process.env['FLOWDESK_DATA_DIR'])
     : resolve(root, '.flowdesk-data');
-  let access;
+  let access, config;
   try {
+    config = backendConfig();
     access = workspaceAccessFromEnvironment();
   } catch {
-    console.error('FlowDesk startup failed: workspace access configuration is missing or invalid.');
+    console.error(
+      'FlowDesk startup failed: backend or workspace access configuration is missing or invalid.',
+    );
     process.exit(1);
   }
   const repository = new Repository(directory);
@@ -150,8 +171,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(1);
   }
   const server = createApi(repository, runs, access);
-  server.listen(Number(process.env['PORT'] ?? 4312), '127.0.0.1', () => {
-    console.log(`FlowDesk API listening on http://127.0.0.1:${server.address().port}`);
+  server.listen(config.port, config.host, () => {
+    console.log(`FlowDesk API listening on http://${config.host}:${server.address().port}`);
   });
-  process.on('SIGTERM', () => server.close(() => process.exit(0)));
+  installShutdown({ server, runs, store: repository.store });
 }

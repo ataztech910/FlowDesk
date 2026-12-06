@@ -340,3 +340,59 @@ confirmation and record/storage failures separately, preserving applied work.
 A validated recorded execution failure is displayed as a stored outcome.
 The new feedback metadata is not included in local draft recovery. No response
 cache, offline queue, automatic retry or new dependency is introduced.
+
+## Chapter 18 portability adapters
+
+| Setting                            | Meaning                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `HOST`                             | Listener hostname/IP; default `127.0.0.1`. Set `0.0.0.0` in a container.               |
+| `PORT`                             | Decimal port 0–65535; default 4312. Port 0 is useful in local tests.                   |
+| `AGENT_RUNTIME`                    | `local-cli` (default) or `api-key` (Anthropic through Kitana).                         |
+| `FLOWDESK_CLAUDE_BIN`              | Absolute installed Claude CLI path for local-cli admission.                            |
+| `ANTHROPIC_API_KEY`                | Externally injected secret required for api-key admission.                             |
+| `FLOWDESK_EXECUTOR=educational-v1` | Explicit deterministic test executor; takes precedence over production auth transport. |
+
+`Repository` and `RunRepository` share one injected `Store`; they no longer
+perform filesystem I/O. `JsonStore` retains the JSON layout, atomic rename,
+private file modes and serialization within one instance. That guarantee does
+not cover separate JSON instances/processes. The reusable contract suite is
+`registerStoreContract` in `server/store.contract.test.mjs`.
+
+A distributed Store must implement shared transaction serialization, refreshable
+durable submission bindings and lease-aware recovery listings. Admission reads
+durable records inside the Store transaction; recovery uses the recovery flag
+to avoid interrupting another live owner's work. The JSON adapter assumes one
+owner. Its methods and flush semantics are defined in `server/store.mjs`.
+
+`AgentRuntime` is defined in `server/agent-runtime.mjs`. It admits the existing
+graph/profile, reports available runtime metadata and returns a cancellable
+execution handle. CLI and API transports reuse ADK/Kitana, domain output schemas
+and owned process boundaries. API keys are passed in memory/IPC, not stored in
+run records or process environment. Required CI uses controlled fixtures; a
+live provider check is separately selected through the existing opt-in command:
+
+```sh
+AGENT_RUNTIME=api-key FLOWDESK_EXECUTOR=adk-kitana-claude-v1 FLOWDESK_ADK_LIVE=1 npm run verify:adk:live
+```
+
+Inject `ANTHROPIC_API_KEY` through the CI secret mechanism, not the command text.
+The required regression workflow sets the authentication transport to api-key;
+its deterministic scenarios explicitly select the educational executor and the
+API contract tests supply a controlled HTTP response. No key is required for
+those tests. They do not establish live provider availability.
+
+Both termination signals stop HTTP/work admissions, cancel owned execution,
+record still-running work as failed/interrupted, flush storage and close the
+server. The total shutdown deadline is five seconds; failure to settle or flush
+exits nonzero. A pending HTTP connection is closed after one second. Completed
+records are retained; late execution cannot overwrite interrupted records.
+
+`GET /healthz` returns only `200 {"status":"ok"}` outside `/api/**`.
+All protected API paths retain workspace authorization. Container startup still
+requires the existing workspace access variables. The image does not install
+or authenticate the Claude CLI; choose api-key for an API-based runtime.
+
+The Dockerfile follows the official [Node container guidance](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md)
+and uses the [Node 26 LTS line](https://nodejs.org/en/about/previous-releases).
+All release-profile prerequisites remain unverified; local adapter/container
+checks are not observations of a Firebase or Cloud Run deployment.

@@ -18,6 +18,8 @@ const rootFiles = [
   '.gitignore',
   'firebase.json',
   'release-profile.json',
+  'Dockerfile',
+  '.dockerignore',
 ];
 const sourceDirectories = [
   'src',
