@@ -18,6 +18,7 @@ interface:
     - id: update-checking
     - id: update-deferred
     - id: update-recovery-required
+    - id: invalid-description
   actions:
     - id: open-local-record
       parameters:
@@ -69,6 +70,17 @@ interface:
         - name: request
           type: object
           required: true
+    - id: apply-workflow-description
+      parameters:
+        - name: editingSession
+          type: object
+          required: true
+        - name: description
+          type: string
+          required: true
+        - name: inputDecision
+          type: object
+          required: true
   components:
     - id: local-record-list
     - id: browser-profile-consent
@@ -77,6 +89,7 @@ interface:
     - id: reconnection-panel
     - id: update-decision
     - id: application-update-decision
+    - id: workflow-description-form
   triggers:
     - action: open-local-record
       flow: open-desktop-local-draft
@@ -110,3 +123,9 @@ interface:
       flow: apply-desktop-update
       inputs:
         request: action.request
+    - action: apply-workflow-description
+      flow: apply-workflow-description
+      inputs:
+        editingSession: action.editingSession
+        description: action.description
+        inputDecision: action.inputDecision

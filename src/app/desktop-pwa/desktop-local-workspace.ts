@@ -1,3 +1,6 @@
+import { applyWorkflowDescription } from '../workflow-editor/state/apply-workflow-description';
+import { normalizeWorkflowDescription } from '../workflow-editor/workflow-description.schema';
+import type { EditingDecision } from '../workflow-editor/state/workflow-editing-transitions';
 import { DesktopDelivery } from './desktop-delivery';
 import { DesktopUpdateBanner } from './desktop-update-banner';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -47,6 +50,8 @@ export class DesktopLocalWorkspace {
   protected readonly notice = signal('');
   protected readonly protectedLocally = signal(false);
   protected readonly review = signal<{ epoch: number; message: string } | null>(null);
+  protected readonly descriptionControl = new FormControl('', { nonNullable: true });
+  protected readonly descriptionError = signal('');
   protected readonly nameControl = new FormControl('', { nonNullable: true });
   protected readonly labelControl = new FormControl('', { nonNullable: true });
   protected readonly credential = new FormControl('', { nonNullable: true });
@@ -81,15 +86,19 @@ export class DesktopLocalWorkspace {
   }
   private resetInputs(): void {
     this.nameControl.setValue(this.session().frame?.draft.name ?? '');
+    this.descriptionControl.setValue(this.session().frame?.draft.description ?? '');
+    this.descriptionError.set('');
     this.labelControl.setValue(this.selected()?.label ?? '');
     this.sourceControl.setValue('');
     this.targetControl.setValue('');
   }
-  private resolveInput(except: 'name' | 'label' | 'ports' | null = null): boolean {
+  private resolveInput(except: 'name' | 'description' | 'label' | 'ports' | null = null): boolean {
     const frame = this.session().frame;
     const dirty =
       !!frame &&
-      ((except !== 'name' && this.nameControl.value !== frame.draft.name) ||
+      ((except !== 'description' &&
+        this.descriptionControl.value !== (frame.draft.description ?? '')) ||
+        (except !== 'name' && this.nameControl.value !== frame.draft.name) ||
         (except !== 'label' &&
           !!this.selected() &&
           this.labelControl.value !== this.selected()?.label) ||
@@ -145,7 +154,9 @@ export class DesktopLocalWorkspace {
   }
   private apply(edit: WorkflowEdit): void {
     if (this.blocked()) return;
-    const outcome = applyWorkflowEdit(this.session(), edit);
+    this.commitOutcome(applyWorkflowEdit(this.session(), edit));
+  }
+  private commitOutcome(outcome: EditingDecision): void {
     if (outcome.kind === 'rejected') {
       this.error.set(outcome.message);
       return;
@@ -155,6 +166,18 @@ export class DesktopLocalWorkspace {
       this.protect();
     }
     this.resetInputs();
+  }
+  protected describe(): void {
+    if (this.blocked()) return;
+    const raw = this.descriptionControl.value,
+      normalized = normalizeWorkflowDescription(raw);
+    if (!normalized.ok) {
+      this.descriptionError.set(normalized.message);
+      return;
+    }
+    if (!this.resolveInput('description')) return;
+    this.descriptionControl.setValue(raw);
+    this.commitOutcome(applyWorkflowDescription(this.session(), raw, { resolved: true }));
   }
   protected rename(): void {
     const name = this.nameControl.value;
@@ -243,7 +266,8 @@ export class DesktopLocalWorkspace {
     const frame = this.session().frame;
     const unapplied =
       !!frame &&
-      (this.nameControl.value !== frame.draft.name ||
+      (this.descriptionControl.value !== (frame.draft.description ?? '') ||
+        this.nameControl.value !== frame.draft.name ||
         (!!this.selected() && this.labelControl.value !== this.selected()?.label) ||
         !!this.sourceControl.value ||
         !!this.targetControl.value ||

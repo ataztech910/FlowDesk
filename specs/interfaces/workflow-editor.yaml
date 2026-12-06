@@ -43,6 +43,7 @@ interface:
     - id: update-checking
     - id: update-deferred
     - id: update-recovery-required
+    - id: invalid-description
   actions:
     - id: create-workflow
     - id: open-persona-editor
@@ -189,6 +190,11 @@ interface:
         - name: request
           type: object
           required: true
+    - id: apply-workflow-description
+      parameters:
+        - name: description
+          type: string
+          required: true
   components:
     - id: workflow-editor
       children:
@@ -210,6 +216,7 @@ interface:
     - id: editing-history
     - id: recovery-panel
     - id: application-update-decision
+    - id: workflow-description-form
   triggers:
     - action: load-library
       flow: load-workflow-library
@@ -305,3 +312,9 @@ interface:
       flow: apply-desktop-update
       inputs:
         request: action.request
+    - action: apply-workflow-description
+      flow: apply-workflow-description
+      inputs:
+        editingSession: context.editingSession
+        description: action.description
+        inputDecision: context.inputDecision

@@ -54,10 +54,12 @@ h2 {
   min-width: 0;
 }
 label,
+textarea,
 input,
 select {
   display: block;
 }
+textarea,
 input,
 select {
   box-sizing: border-box;
@@ -88,6 +90,7 @@ a {
 }
 button:focus-visible,
 a:focus-visible,
+textarea:focus-visible,
 input:focus-visible,
 select:focus-visible {
   outline: 3px solid #916710;

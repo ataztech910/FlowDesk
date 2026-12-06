@@ -1,32 +1,67 @@
 artifact:
   id: workflow-draft
   description: Session workflow nodes and explicit port connections.
-  version: 0.1.0
+  version: 0.2.0
   fields:
-    - { name: id, type: string, required: true }
-    - { name: name, type: string, required: true }
+    - name: id
+      type: string
+      required: true
+    - name: name
+      type: string
+      required: true
+    - name: description
+      type: string
+      required: false
     - name: nodes
       type: array
       required: true
       items:
         type: object
         fields:
-          - { name: id, type: string, required: true }
-          - { name: label, type: string, required: true }
-          - { name: kind, type: enum, required: true, values: [input, agent, condition, output] }
-          - { name: operation, type: enum, required: false, values: [plan, review] }
+          - name: id
+            type: string
+            required: true
+          - name: label
+            type: string
+            required: true
+          - name: kind
+            type: enum
+            required: true
+            values:
+              - input
+              - agent
+              - condition
+              - output
+          - name: operation
+            type: enum
+            required: false
+            values:
+              - plan
+              - review
           - name: personaId
             type: reference
             required: false
-            references: { artifact: agent-persona, field: id }
+            references:
+              artifact: agent-persona
+              field: id
     - name: connections
       type: array
       required: true
       items:
         type: object
         fields:
-          - { name: id, type: string, required: true }
-          - { name: sourceNodeId, type: string, required: true }
-          - { name: sourcePort, type: string, required: true }
-          - { name: targetNodeId, type: string, required: true }
-          - { name: targetPort, type: string, required: true }
+          - name: id
+            type: string
+            required: true
+          - name: sourceNodeId
+            type: string
+            required: true
+          - name: sourcePort
+            type: string
+            required: true
+          - name: targetNodeId
+            type: string
+            required: true
+          - name: targetPort
+            type: string
+            required: true

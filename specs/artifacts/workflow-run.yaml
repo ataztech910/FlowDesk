@@ -1,8 +1,7 @@
 artifact:
   id: workflow-run
-  description: Captured submission, explicit executor identity, runtime metadata and recorded
-    node outcomes.
-  version: 2.0.0
+  description: Captured submission, explicit executor identity, runtime metadata and recorded node outcomes.
+  version: 2.1.0
   fields:
     - name: id
       type: string
@@ -38,6 +37,9 @@ artifact:
                 - name: name
                   type: string
                   required: true
+                - name: description
+                  type: string
+                  required: false
                 - name: nodes
                   type: array
                   required: true

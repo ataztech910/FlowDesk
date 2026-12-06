@@ -22,6 +22,7 @@ export const requiredStages = Object.freeze([
   'desktop-local',
   'desktop-update',
   'angular-delivery',
+  'workflow-evolution',
 ]);
 export const prerequisiteIds = Object.freeze([
   'firebase-project-and-site',
@@ -89,6 +90,7 @@ const evidencePaths = Object.freeze([
   'ci-artifacts/summary.json',
   'ci-artifacts/specifications.json',
   'ci-artifacts/angular-delivery/summary.json',
+  'ci-artifacts/workflow-evolution/summary.json',
 ]);
 async function readEvidence(root, file) {
   const full = await containedPath(root, file);
@@ -227,6 +229,26 @@ export async function qualifyAngularRelease(root) {
     delivery?.runPostCount !== 0
   )
     blockers.push('delivery.evidence-invalid');
+  const evolution = parse(evidencePaths[4]);
+  const evolutionChecks = [
+    'old-reads-without-rewrite',
+    'desktop-restart-and-handoff',
+    'description-apply-history-validation',
+    'explicit-save-roundtrip',
+    'invalid-record-preservation',
+    'frozen-old-reader-and-historical-runs',
+  ];
+  if (
+    evolution?.status !== 'passed' ||
+    !equal(evolution?.checks, evolutionChecks) ||
+    evolution?.sourceManifestSha256 !== identities.sourceDigest ||
+    evolution?.buildDigest !== identities.buildDigest ||
+    evolution?.targetDigest !== identities.targetDigest ||
+    evolution?.ownedResourcesClosed !== true ||
+    evolution?.modelCalls !== 0 ||
+    evolution?.runPostCount !== 0
+  )
+    blockers.push('evolution.evidence-invalid');
   // Recheck captured inputs and receipt bytes; this does not acquire a workspace lock.
   try {
     if (source) await confirmVerificationSources(root, source);

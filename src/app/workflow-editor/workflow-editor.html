@@ -105,7 +105,9 @@
         </button>
         <button
           type="button"
-          [disabled]="blocked() || dirty() || nodeEdits() || nameEdits() || formOpen()"
+          [disabled]="
+            blocked() || dirty() || nodeEdits() || nameEdits() || descriptionEdits() || formOpen()
+          "
           (click)="loadLibrary()"
         >
           Reload Library
@@ -172,6 +174,32 @@
             (keydown.enter)="commitName(); $event.preventDefault()"
             (keydown.escape)="discardName(); $event.preventDefault()"
           />
+          <div class="workflow-description" aria-label="Workflow description editing">
+            <label for="workflow-description">Description</label>
+            <textarea
+              id="workflow-description"
+              rows="3"
+              [formControl]="descriptionControl"
+              aria-describedby="workflow-description-help"
+              [attr.aria-invalid]="descriptionError() ? 'true' : null"
+            ></textarea>
+            <p id="workflow-description-help">
+              Optional workflow notes, up to 1000 Unicode code points. Apply before saving.
+            </p>
+            <button
+              type="button"
+              (click)="commitDescription()"
+              [disabled]="blocked() || formOpen()"
+            >
+              Apply description
+            </button>
+            @if (descriptionError()) {
+              <p role="alert">{{ descriptionError() }}</p>
+            }
+            @if (descriptionEdits()) {
+              <p role="status">Description input has not been applied.</p>
+            }
+          </div>
           <p role="status">
             {{ dirty() ? 'Unsaved workflow changes.' : 'Saved workflow.' }}
             {{ nodeEdits() ? 'Apply node settings before saving or running.' : '' }}
@@ -194,6 +222,7 @@
               formOpen() ||
               nodeEdits() ||
               nameEdits() ||
+              descriptionEdits() ||
               !draft().name.trim()
             "
             (click)="saveWorkflow()"
@@ -220,7 +249,9 @@
             @for (kind of kinds; track kind) {
               <button
                 type="button"
-                [disabled]="blocked() || formOpen() || nodeEdits() || nameEdits()"
+                [disabled]="
+                  blocked() || formOpen() || nodeEdits() || nameEdits() || descriptionEdits()
+                "
                 (click)="addNode(kind)"
               >
                 Add {{ kind }}

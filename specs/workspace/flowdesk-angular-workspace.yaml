@@ -1,7 +1,7 @@
 workspace:
   id: flowdesk-angular-workspace
   description: Generated Angular file map for the FlowDesk application.
-  version: 1.14.0
+  version: 1.15.0
   structure:
     - path: src/app/workflow-editor/workflow-draft.ts
       generated_from:
@@ -9,12 +9,20 @@ workspace:
         ref: specs/artifacts/workflow-draft.yaml
       generate_with: angular-model
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-draft.schema.ts
       generated_from:
         kind: artifact
         ref: specs/artifacts/workflow-draft.yaml
       generate_with: angular-schema
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-payloads.schema.ts
       generated_from:
         kind: artifact
@@ -33,18 +41,30 @@ workspace:
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-component
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-canvas.html
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-template
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-canvas.scss
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-style
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-demo.ts
       generated_from:
         kind: behavior
@@ -63,18 +83,30 @@ workspace:
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-component
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/persona-form.html
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-template
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/persona-form.scss
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-style
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/persona-form.schema.ts
       generated_from:
         kind: behavior
@@ -102,6 +134,9 @@ workspace:
         - specs/artifacts/desktop-local-draft.yaml
         - specs/policies/protect-desktop-update-reload.yaml
         - specs/flows/apply-desktop-update.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-editor.html
       generated_from:
         kind: interface
@@ -114,18 +149,29 @@ workspace:
         - specs/artifacts/desktop-local-draft.yaml
         - specs/policies/protect-desktop-update-reload.yaml
         - specs/flows/apply-desktop-update.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-editor.scss
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-style
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow.routes.ts
       generated_from:
         kind: interface
         ref: specs/interfaces/workflow-editor.yaml
       generate_with: angular-route
       status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/workflow-editor.spec.ts
       generated_from:
         kind: behavior
@@ -295,6 +341,10 @@ workspace:
       description:
         Saved envelope and strict draft validation; workflow-persistence Behavior supplies
         identity refinements.
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/persistence/workflow-library.schema.ts
       generated_from:
         kind: artifact
@@ -303,6 +353,10 @@ workspace:
       status: current
       description: Library and persisted-persona validation; workflow-persistence Behavior supplies
         required text and unique identity rules.
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/persistence/persistence-error.schema.ts
       generated_from:
         kind: artifact
@@ -356,6 +410,10 @@ workspace:
       description:
         Snapshot and conditional result validation supporting workflow-runs and workflow-graph
         Behaviors.
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/runs/workflow-run-receipt.schema.ts
       generated_from:
         kind: artifact
@@ -429,6 +487,9 @@ workspace:
       status: current
       depends_on:
         - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/state/workflow-editing-frame.schema.ts
       generated_from:
         kind: artifact
@@ -438,6 +499,9 @@ workspace:
       depends_on:
         - src/app/workflow-editor/workflow-draft.schema.ts
         - src/app/workflow-editor/workflow-graph.rules.ts
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/state/workflow-editing-transitions.ts
       generated_from:
         kind: flow
@@ -447,6 +511,9 @@ workspace:
       depends_on:
         - src/app/workflow-editor/state/workflow-editing-frame.ts
         - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/state/workflow-editor-state.ts
       generated_from:
         kind: flow
@@ -464,6 +531,9 @@ workspace:
         - specs/artifacts/desktop-local-draft.yaml
         - specs/policies/protect-desktop-update-reload.yaml
         - specs/flows/apply-desktop-update.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
       description: 'Component-scoped shared state; explicit composite integration exception:
         apply-workflow-edit is primary, workflow-editor Interface and existing service outcomes
         supply coordinated state. History capture only in stage one. Stage-two composite integration
@@ -498,6 +568,9 @@ workspace:
       status: current
       depends_on:
         - src/app/workflow-editor/state/workflow-draft-recovery.schema.ts
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/state/workflow-draft-recovery.schema.ts
       generated_from:
         kind: artifact
@@ -507,6 +580,9 @@ workspace:
       depends_on:
         - src/app/workflow-editor/state/workflow-editing-frame.schema.ts
         - src/app/workflow-editor/persistence/saved-workflow.schema.ts
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/workflow-editor/state/workflow-history-transitions.ts
       generated_from:
         kind: flow
@@ -788,6 +864,9 @@ workspace:
         - specs/behaviors/angular-delivery-acceptance.yaml
         - firebase.json
         - release-profile.json
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: .github/workflows/verification.yml
       generated_from:
         kind: behavior
@@ -803,6 +882,9 @@ workspace:
       depends_on:
         - specs/behaviors/specification-ci-acceptance.yaml
         - specs/flows/verify-specification-ci-evidence.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: server/run-repository.mjs
       generated_from:
         kind: flow
@@ -821,6 +903,10 @@ workspace:
       description:
         Existing previously unmapped shared schemas with workflow-run as primary owner; also
         reconcile receipt and service-error snapshots.
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: server/adk-runtime.mjs
       generated_from:
         kind: flow
@@ -964,6 +1050,9 @@ workspace:
         - specs/flows/handoff-desktop-local-draft.yaml
         - specs/policies/protect-desktop-update-reload.yaml
         - specs/flows/apply-desktop-update.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-local-workspace.html
       generated_from:
         kind: interface
@@ -978,6 +1067,9 @@ workspace:
         - specs/flows/handoff-desktop-local-draft.yaml
         - specs/policies/protect-desktop-update-reload.yaml
         - specs/flows/apply-desktop-update.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-local-workspace.scss
       generated_from:
         kind: interface
@@ -990,6 +1082,9 @@ workspace:
         - specs/flows/open-desktop-local-draft.yaml
         - specs/flows/discard-desktop-local-draft.yaml
         - specs/flows/handoff-desktop-local-draft.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-draft.ts
       generated_from:
         kind: artifact
@@ -998,6 +1093,9 @@ workspace:
       status: current
       depends_on:
         - specs/flows/prepare-desktop-local-draft.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-draft.schema.ts
       generated_from:
         kind: artifact
@@ -1006,6 +1104,9 @@ workspace:
       status: current
       depends_on:
         - specs/flows/prepare-desktop-local-draft.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-draft-storage.ts
       generated_from:
         kind: artifact
@@ -1014,6 +1115,9 @@ workspace:
       status: current
       depends_on:
         - specs/flows/prepare-desktop-local-draft.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: src/app/desktop-pwa/desktop-draft-reconnect.ts
       generated_from:
         kind: flow
@@ -1130,6 +1234,9 @@ workspace:
       status: current
       depends_on:
         - .ai/contracts/ch18-validation-release.md
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: firebase.json
       generated_from:
         kind: policy
@@ -1196,6 +1303,9 @@ workspace:
       depends_on:
         - .ai/contracts/ch18-validation-release.md
         - specs/artifacts/angular-release-candidate.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: scripts/release-contract.test.mjs
       generated_from:
         kind: behavior
@@ -1205,6 +1315,9 @@ workspace:
       depends_on:
         - .ai/contracts/ch18-validation-release.md
         - specs/artifacts/angular-release-candidate.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
     - path: docs/release-qualification.md
       generated_from:
         kind: policy
@@ -1214,3 +1327,51 @@ workspace:
       depends_on:
         - .ai/contracts/ch18-validation-release.md
         - specs/artifacts/angular-release-candidate.yaml
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/flows/apply-workflow-description.yaml
+        - specs/behaviors/workflow-description-evolution.yaml
+    - path: src/app/workflow-editor/workflow-description.schema.ts
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft.yaml
+      generate_with: angular-schema
+      status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/behaviors/workflow-description-evolution.yaml
+    - path: src/app/workflow-editor/state/apply-workflow-description.ts
+      generated_from:
+        kind: flow
+        ref: specs/flows/apply-workflow-description.yaml
+      generate_with: angular-service
+      status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/behaviors/workflow-description-evolution.yaml
+    - path: src/app/workflow-editor/state/workflow-description.spec.ts
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-description-evolution.yaml
+      generate_with: angular-unit-test
+      status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/behaviors/workflow-description-evolution.yaml
+    - path: scripts/verify-workflow-evolution.mjs
+      generated_from:
+        kind: behavior
+        ref: specs/behaviors/workflow-description-evolution.yaml
+      generate_with: verification-command
+      status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/behaviors/workflow-description-evolution.yaml
+    - path: server/contracts.mjs
+      generated_from:
+        kind: artifact
+        ref: specs/artifacts/workflow-draft.yaml
+      generate_with: server-module
+      status: current
+      depends_on:
+        - .ai/contracts/ch19-workflow-description.md
+        - specs/behaviors/workflow-description-evolution.yaml

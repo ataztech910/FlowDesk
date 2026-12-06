@@ -21,7 +21,8 @@
     "test:specs": "node --test --test-concurrency=1 scripts/spec-validation.test.mjs scripts/ci-specification-gate.test.mjs scripts/angular-delivery.test.mjs scripts/release-contract.test.mjs",
     "verify:delivery": "node scripts/verify-angular-delivery.mjs",
     "hosting:rehearse": "node scripts/angular-delivery.mjs",
-    "release:qualify": "node scripts/qualify-release.mjs"
+    "release:qualify": "node scripts/qualify-release.mjs",
+    "verify:evolution": "node scripts/verify-workflow-evolution.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",

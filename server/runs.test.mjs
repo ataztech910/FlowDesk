@@ -520,3 +520,17 @@ test('corrupt or mismatched stored identity never yields a trusted GET result', 
     assert.equal((await response.json()).code, 'invalid-stored-data');
   }
 });
+
+test('description: old and descriptive historical run snapshots read without execution', () => {
+  const old = structuredClone(fixtures.approved),
+    raw = JSON.stringify(old);
+  assert(!Object.hasOwn(workflowRunSchema.parse(old).snapshot.workflow.draft, 'description'));
+  assert.equal(JSON.stringify(old), raw);
+  const updated = structuredClone(old);
+  updated.snapshot.workflow.draft.description = 'Recorded purpose';
+  assert.equal(
+    workflowRunSchema.parse(updated).snapshot.workflow.draft.description,
+    'Recorded purpose',
+  );
+  assert.deepEqual(updated.nodeResults, old.nodeResults);
+});

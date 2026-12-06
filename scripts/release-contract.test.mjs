@@ -99,6 +99,23 @@ async function fixture(t) {
     modelCalls: 0,
     runPostCount: 0,
   });
+  await put(r, 'ci-artifacts/workflow-evolution/summary.json', {
+    status: 'passed',
+    sourceManifestSha256: sourceDigest,
+    buildDigest: build.digest,
+    targetDigest: target.targetDigest,
+    ownedResourcesClosed: true,
+    modelCalls: 0,
+    runPostCount: 0,
+    checks: [
+      'old-reads-without-rewrite',
+      'desktop-restart-and-handoff',
+      'description-apply-history-validation',
+      'explicit-save-roundtrip',
+      'invalid-record-preservation',
+      'frozen-old-reader-and-historical-runs',
+    ],
+  });
   return r;
 }
 const cli = (r, args = []) =>
@@ -297,4 +314,19 @@ test('CLI rejects escaping or symbolic report paths and readiness overrides', as
     assert.equal(cli(r, args).status, 1);
   await symlink(join(r, 'ci-artifacts'), join(r, 'release-artifacts'));
   assert.equal(cli(r).status, 1);
+});
+
+test('missing evolution evidence prevents a complete release receipt', async (t) => {
+  const r = await fixture(t);
+  await rm(join(r, 'ci-artifacts/workflow-evolution/summary.json'));
+  const candidate = await qualifyAngularRelease(r);
+  assert(candidate.blockers.includes('evolution.evidence-invalid'));
+  assert(!Object.hasOwn(candidate, 'implementationReceiptDigest'));
+});
+test('stale evolution build identity is rejected even with a passing stage', async (t) => {
+  const r = await fixture(t),
+    e = await get(r, 'ci-artifacts/workflow-evolution/summary.json');
+  e.buildDigest = '0'.repeat(64);
+  await put(r, 'ci-artifacts/workflow-evolution/summary.json', e);
+  assert((await qualifyAngularRelease(r)).blockers.includes('evolution.evidence-invalid'));
 });

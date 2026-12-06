@@ -57,7 +57,7 @@ async function assertStopped(root, result, childExit) {
   assert.equal(result.status, 1, result.stderr);
   const summary = JSON.parse(await readFile(join(root, 'ci-artifacts/summary.json'), 'utf8'));
   assert.equal(summary.status, 'failed');
-  assert.equal(summary.steps.length, 12);
+  assert.equal(summary.steps.length, 13);
   assert.equal(summary.steps[0].id, 'specifications');
   assert.equal(summary.steps[0].status, 'failed');
   assert.equal(summary.steps[0].exitCode, childExit);

@@ -19,7 +19,7 @@ Required checks run sequentially: specification validation and report admission,
 focused specification/gate tests, selected verification-source formatting,
 strict E2E types, all Angular tests, all backend tests, production build, all six
 browser acceptance scenarios, desktop shell, local draft and update coordination.
-All twelve stages are required; angular-delivery follows the earlier eleven. Specification validation writes
+All thirteen stages are required; angular-delivery follows the earlier eleven. Specification validation writes
 `ci-artifacts/specifications.json`. A zero child exit alone is insufficient:
 the runner compares the complete report with fresh bounded validation and checks
 the captured source inventory/bytes before and after that comparison. Admission
@@ -28,7 +28,7 @@ corrupt, stale, failed or mismatched evidence fails the stage and leaves every
 later stage not-run, including the focused tests. Report-admission errors are
 retained in the specification-stage log. This comparison is a bounded check,
 not an atomic workspace lock; do not edit inputs during verification. After
-all twelve stages, a final source comparison must still match before aggregate
+all thirteen stages, a final source comparison must still match before aggregate
 success is recorded.
 
 The second stage runs `scripts/spec-validation.test.mjs` and
@@ -80,8 +80,15 @@ test-owned loopback API substitution and a native production Angular browser
 journey; it is not Firebase emulation or hosted acceptance. Cloud account access
 and publication are explicitly prohibited by the author. See release-delivery.md.
 
-The spec-tests stage also exercises release qualification. After all twelve
+The spec-tests stage also exercises release qualification. After all thirteen
 stages, `npm run release:qualify` separately evaluates the exact retained source,
 build and evidence. Current unverified target prerequisites intentionally block
 release; qualification does not run as a required passing CI stage. See
 [release qualification](release-qualification.md).
+
+The workflow-evolution stage uses the actual production build with test-owned local
+API, library and browser profile. It checks description Apply/history, old-shape
+reads without writes, browser-process restart, verified handoff, explicit saving,
+unsupported-record preservation and frozen-reader/run-schema compatibility.
+Its summary binds source/build/target and retains native screenshots. No workflow
+run or provider call is needed. Earlier stage counts describe historical increments.
