@@ -388,8 +388,9 @@ exits nonzero. A pending HTTP connection is closed after one second. Completed
 records are retained; late execution cannot overwrite interrupted records.
 
 `GET /healthz` returns only `200 {"status":"ok"}` outside `/api/**`.
-All protected API paths retain workspace authorization. Container startup still
-requires the existing workspace access variables. The image does not install
+All protected API paths retain workspace authorization. Container defaults are `HOST=0.0.0.0` and `AGENT_RUNTIME=api-key`; native
+non-container defaults remain `127.0.0.1` and `local-cli`. Container startup
+still requires the existing workspace access variables. The image does not install
 or authenticate the Claude CLI; choose api-key for an API-based runtime.
 
 The Dockerfile follows the official [Node container guidance](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md)

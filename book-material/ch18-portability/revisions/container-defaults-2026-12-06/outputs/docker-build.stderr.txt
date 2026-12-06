@@ -1,0 +1,45 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 459B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:26-bookworm-slim
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 137B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+#4 resolve docker.io/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 25.39kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] COPY --chown=node:node package.json package-lock.json ./
+#7 CACHED
+
+#8 [4/6] RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
+#8 CACHED
+
+#9 [5/6] COPY --chown=node:node server ./server
+#9 DONE 0.0s
+
+#10 [6/6] RUN mkdir -p /app/.flowdesk-data && chown node:node /app/.flowdesk-data
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:987166802f1129f2afb6cee2d1e4c443983820fd9eed9e2f831cad7665005bff done
+#11 exporting config sha256:19a5ad8aa60e7b6cd158ebc28dc330d422f83e32d7c39c74fb1f26667fa85b67 done
+#11 exporting attestation manifest sha256:835d2094964db9a7bf40bc8fc9580b59ac4c56756cc044228742c8fe14994672 done
+#11 exporting manifest list sha256:ef3534ae0257453a6fa0a1016a4a31f9ba5635de6b284c24a67062ae65657d1e done
+#11 naming to docker.io/library/flowdesk-ch18-container-defaults:local done
+#11 unpacking to docker.io/library/flowdesk-ch18-container-defaults:local 0.0s done
+#11 DONE 0.1s

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "image": "sha256:ef3534ae0257453a6fa0a1016a4a31f9ba5635de6b284c24a67062ae65657d1e",
+  "origin": "http://127.0.0.1:54278",
+  "containerPort": 8080,
+  "hostBinding": "0.0.0.0",
+  "agentRuntime": "api-key",
+  "hostOverridePassed": false,
+  "runtimeOverridePassed": false,
+  "processUid": "1000",
+  "healthStatus": 200,
+  "unauthenticatedApiStatus": 401,
+  "shutdownExit": 0,
+  "accessValues": "explicit non-secret test fixtures",
+  "providerInvoked": false
+}

@@ -13,3 +13,5 @@ GET /healthz is outside the protected /api/** namespace and exposes only {status
 All six release prerequisites stay unverified. Local interface and container acceptance does not measure a deployed environment. Live Anthropic acceptance is separate from local contract tests.
 
 Admission refreshes durable submission bindings inside the Store transaction; its process cache is not authoritative. Recovery lists must exclude live leased work owned elsewhere. JSON recovery assumes a single owner; a future distributed Store must implement lease-aware recovery and shared serialization before multi-instance operation.
+
+Container-specific defaults are HOST=0.0.0.0 and AGENT_RUNTIME=api-key. Native non-container startup retains HOST=127.0.0.1 and AGENT_RUNTIME=local-cli. A container smoke test must omit both HOST and AGENT_RUNTIME overrides so it exercises the image defaults; PORT may be supplied by the platform. API-key selection requires a key only when admitting Agent execution, not for the minimal liveness endpoint.

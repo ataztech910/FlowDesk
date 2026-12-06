@@ -1,0 +1,18 @@
+{
+  "implementationReceiptDigest": "c7bbff352cfc3649965e3005bd5f61590a53f111ca848aa5ffbe932279d8f7c0",
+  "sourceDigest": "9a0a62994a57f6960173bf05f39dc5b36b755698e750acf073139fc9cbd65360",
+  "specificationDigest": "114aff1476f87338423513eadbd377ee51f28968e7e7a8841e814cd428e9a4a7",
+  "validationProfileDigest": "170059213452cafdd210e3838cb3648f896271a20f97c598619efb26197c1ec0",
+  "buildDigest": "c3a60337843fc1c174eaa2d8e5990541ad597648245fb5404dd3541400c79b8e",
+  "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+  "status": "blocked",
+  "blockers": [
+    "target.unverified:api-routing-and-access",
+    "target.unverified:claude-runtime-and-authentication",
+    "target.unverified:cloud-run-ingress",
+    "target.unverified:durable-data-and-concurrency",
+    "target.unverified:firebase-project-and-site",
+    "target.unverified:restart-and-termination"
+  ],
+  "publicationStatus": "not-published"
+}

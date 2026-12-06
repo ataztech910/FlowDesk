@@ -1,5 +1,9 @@
 # Chapter 18 backend portability — local material
 
+Latest correction: [container defaults revision](revisions/container-defaults-2026-12-06/README.md).
+Use its corrected Dockerfile and new outputs for the chapter. The original
+outputs/excerpts below retain the preceding acceptance and are preserved.
+
 Implementation branch: `chapter-18-portability`, based on `chapter-18` commit
 `8ac1030`. This directory contains engineering material, not manuscript prose.
 
