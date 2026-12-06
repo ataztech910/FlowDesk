@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-26",
+  "scope": "Author-side local acceptance rehearsal, not an installed release command or authenticated CI receipt",
+  "sourcePaths": 316,
+  "buildFiles": 25,
+  "requiredStages": 12,
+  "retainedRoot": "/private/tmp/flowdesk-ch18-delivery-epd3kd99/flowdesk",
+  "mainSourceMatched": true,
+  "retainedSourceMatched": true,
+  "observations": [
+    {
+      "id": "accepted-local-evidence",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "changed-source",
+      "expected": "source.identity-mismatch",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a08d83a864e1a637975aa2ac8e6e88e18434c6a93b79ce9ce50920b4b253c6c8",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "receipt.source-mismatch",
+          "source.identity-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "changed-specification",
+      "expected": "specifications.failed-or-stale",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "963380d327a553690879cb5fc4410617808e8a54c846918040f13c9ef9d49659",
+        "specificationDigest": "b9658591a966e6d4bf914c3a0e01408aea9581cb904b74795d632eaae0bce97a",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "receipt.source-mismatch",
+          "receipt.specification-mismatch",
+          "source.identity-mismatch",
+          "specifications.failed-or-stale",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "changed-build",
+      "expected": "build.identity-mismatch",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "5f7dd8cbe0dce259d9b692adf1fcee43084cf0eb8d6cee1c11f7dc72350d6037",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "build.identity-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "changed-worker-metadata",
+      "expected": "build.identity-mismatch",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "0318c588e5e79fcf1cff1a79cce4fe2de5fd03532af23e55f1d2ee50852f31ce",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "build.identity-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "changed-target",
+      "expected": "target.identity-mismatch",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "afd92d71433a0c2d009788c09e45aca90e933feb410407ad09b16d86adb7209c",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "1be98288ef8153a40e7d645f4329bd832c780eeb6178dbd8871c9298aa906e53",
+        "blockers": [
+          "receipt.source-mismatch",
+          "source.identity-mismatch",
+          "target.identity-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "failed-stage",
+      "expected": "receipt.required-stages",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "ff79e2acc57b9a71b1b3c96b2d16872d541a6e63473a9e2eae8f3622510fb322",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "receipt.required-stages",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "skipped-stage",
+      "expected": "receipt.required-stages",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "ec2ddb64b7fcd3a86dd4b78bcd2862c7e97feda2704607abbca8fd043102b4a3",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "receipt.required-stages",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "missing-stage",
+      "expected": "receipt.required-stages",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "87deea8099fe9e818f78057ef4d044a4da10b6833db4efd0ebff7c24160445ab",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "receipt.required-stages",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    },
+    {
+      "id": "restored-fixture",
+      "candidate": {
+        "publicationStatus": "not-published",
+        "sourceDigest": "a1e572e1eb0ab0f619639bf6be33c9bede908b585f3a929588a994715638ed31",
+        "specificationDigest": "d46e77af0eb57753f12ac0a3be62807d028e527f3e034072df6ef5331b0f5f55",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "implementationReceiptDigest": "766fa8b336d60506c48c9dcbaff9fe20b82772ba53a8b1326adb79a29b037fa5",
+        "buildDigest": "6333c033f8425858595f3e051b6a6bd4053b63c718ea9bbc60ed13aa2ddbfe63",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "blockers": [
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "status": "blocked"
+      }
+    }
+  ],
+  "fixtureRemoved": true,
+  "cloudAccess": false,
+  "modelCalls": 0,
+  "publicationStatus": "not-published",
+  "eligibleBranch": "Not observed: strict real target profile permits only unverified prerequisites. No readiness override or positive cloud claim."
+}

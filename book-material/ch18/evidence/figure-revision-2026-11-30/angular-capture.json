@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "scope": "Real Chapter 18 Angular build served locally; controlled API JSON 503; no application or DOM changes",
+  "sourcePaths": 324,
+  "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+  "buildDigest": "fdcb37f167fdf54a2a58dbbcb61900e9fa9b70b12a806dfdace708af42f969f9",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/workspace-access",
+      "status": 503
+    }
+  ],
+  "fixtureValue": "rehearsal-non-secret",
+  "captures": [
+    {
+      "file": "../../figures/angular-api-503-before.png",
+      "condition": "Before submit: non-secret test value filled (masked by the password input); button enabled; no error.",
+      "sha256": "31a1b5506d9c9b36dfe1473c3b0b83d46b6bf5f9d0c2b2980635435d3021815c"
+    },
+    {
+      "file": "../../figures/angular-api-503-after.png",
+      "condition": "After actual API response 503: application cleared the field on submit and displays request failure; no blank-field validation was triggered.",
+      "sha256": "df41548336979c574282c090c90f453bc798d01661b5e312621dff023fd2f087"
+    }
+  ],
+  "origin": "http://127.0.0.1:54275",
+  "browser": "158.0.8127.37",
+  "response": {
+    "method": "GET",
+    "path": "/api/workspace-access",
+    "status": 503,
+    "contentType": "application/json",
+    "body": {
+      "error": "Controlled local API unavailable."
+    }
+  },
+  "visibleError": "Access could not be verified. Check the credential and local API availability.",
+  "fieldClearedByApplicationOnSubmit": true,
+  "status": "passed",
+  "ownedResourcesClosed": true
+}

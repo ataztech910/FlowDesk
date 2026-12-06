@@ -1,0 +1,444 @@
+{
+  "date": "2026-11-26",
+  "scope": "Two controlled local invocations of the real required runner; not hosted GitHub Actions or Angular UI",
+  "modelCalls": 0,
+  "cases": [
+    {
+      "name": "invalid-trigger",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/verify-ci.mjs"
+      ],
+      "aggregateExit": 1,
+      "childExit": 1,
+      "summary": {
+        "startedAt": "2026-11-26T02:21:18.157Z",
+        "status": "failed",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "node": "v26.8.1",
+        "gitHead": null,
+        "sourceManifestSha256": "4d0f9d4a4d765a5560e70c6a6b72078a4d748ccd2829edefd9d83d2fb838c212",
+        "lockfileSha256": "fb30289286faa839843cafc838f641781e788ccf00d589744a6b73bdb4155281",
+        "browserChannel": "bundled-chromium",
+        "steps": [
+          {
+            "id": "specifications",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/validate-specs.mjs",
+              "--report",
+              "ci-artifacts/specifications.json"
+            ],
+            "timeoutMs": 30000,
+            "status": "failed",
+            "log": "specifications.log",
+            "exitCode": 1,
+            "signal": null,
+            "timedOut": false,
+            "durationMs": 200
+          },
+          {
+            "id": "spec-tests",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "--test",
+              "scripts/spec-validation.test.mjs",
+              "scripts/ci-specification-gate.test.mjs"
+            ],
+            "timeoutMs": 90000,
+            "status": "not-run",
+            "log": "spec-tests.log"
+          },
+          {
+            "id": "format",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/prettier/bin/prettier.cjs",
+              "--check",
+              "package.json",
+              "package-lock.json",
+              "angular.json",
+              "ngsw-config.json",
+              "public/manifest.webmanifest",
+              "src/app/app.config.ts",
+              "src/index.html",
+              "scripts/serve-desktop.mjs",
+              "scripts/verify-desktop-shell.mjs",
+              "scripts/verify-desktop-local.mjs",
+              "scripts/verify-desktop-update.mjs",
+              "src/app/app.ts",
+              "src/app/desktop-pwa",
+              "src/app/app.routes.ts",
+              "src/app/workspace-access/workspace-access.ts",
+              "src/app/workspace-access/workspace-access-page.ts",
+              "src/app/workflow-editor/state/workflow-editor-state.ts",
+              "src/app/workflow-editor/workflow-editor.ts",
+              "src/app/workflow-editor/workflow-editor.html",
+              "src/app/workflow-editor/workflow-editor.scss",
+              "src/app/workflow-editor/workflow-editor.spec.ts",
+              "docs/desktop-pwa.md",
+              ".github/workflows/verification.yml",
+              "scripts/verify-ci.mjs",
+              "scripts/validate-specs.mjs",
+              "scripts/spec-validation.mjs",
+              "scripts/spec-validation.test.mjs",
+              "scripts/ci-specification-gate.mjs",
+              "scripts/ci-specification-gate.test.mjs",
+              "docs/specification-validation.md",
+              "specs/flows/verify-specification-ci-evidence.yaml",
+              "specs/behaviors/specification-ci-acceptance.yaml",
+              "specs/workspace/flowdesk-angular-workspace.yaml",
+              "docs/verification-ci.md",
+              "playwright.config.ts",
+              "e2e/fixtures.ts",
+              "e2e/server.mjs",
+              "e2e/workflow-regression.spec.ts",
+              "e2e/tsconfig.json",
+              "scripts/test-angular.mjs",
+              "scripts/verify-adk-live.mjs",
+              "server/adk-process.mjs",
+              "server/adk-runtime.mjs",
+              "server/adk-runtime.test.mjs",
+              "server/runtime-configuration.mjs",
+              "docs/adk-runtime.md",
+              "src/app/workflow-editor/runs/adk-run-contracts.spec.ts"
+            ],
+            "timeoutMs": 30000,
+            "status": "not-run",
+            "log": "format.log"
+          },
+          {
+            "id": "types",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/typescript/bin/tsc",
+              "-p",
+              "e2e/tsconfig.json"
+            ],
+            "timeoutMs": 30000,
+            "status": "not-run",
+            "log": "types.log"
+          },
+          {
+            "id": "angular",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/test-angular.mjs",
+              "--watch=false"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "angular.log"
+          },
+          {
+            "id": "backend",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "--test",
+              "--test-concurrency=1",
+              "server/access.test.mjs",
+              "server/adk-runtime.test.mjs",
+              "server/execution-policy.test.mjs",
+              "server/infrastructure-integration.test.mjs",
+              "server/persistence.test.mjs",
+              "server/response-policy.test.mjs",
+              "server/runs.test.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "backend.log"
+          },
+          {
+            "id": "build",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/@angular/cli/bin/ng.js",
+              "build",
+              "--configuration=production"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "build.log"
+          },
+          {
+            "id": "browser",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/@playwright/test/cli.js",
+              "test"
+            ],
+            "timeoutMs": 240000,
+            "status": "not-run",
+            "log": "browser.log"
+          },
+          {
+            "id": "desktop-shell",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-shell.mjs"
+            ],
+            "timeoutMs": 120000,
+            "status": "not-run",
+            "log": "desktop-shell.log"
+          },
+          {
+            "id": "desktop-local",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-local.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "desktop-local.log"
+          },
+          {
+            "id": "desktop-update",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-update.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "desktop-update.log"
+          }
+        ],
+        "error": "Required check failed: specifications",
+        "finishedAt": "2026-11-26T02:21:18.361Z"
+      },
+      "reportExists": true,
+      "log": "Specification validation: failed / ci-artifacts/specifications.json\nRules: 6; errors: 1; planned outputs: 3; legacy snapshots: 1\nspecs/interfaces/workflow-editor.yaml /interface/triggers/0/flow [trigger.flow] Trigger Flow must exist and be unambiguous.\n"
+    },
+    {
+      "name": "zero-exit-no-report",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/verify-ci.mjs"
+      ],
+      "aggregateExit": 1,
+      "childExit": 0,
+      "summary": {
+        "startedAt": "2026-11-26T02:21:18.487Z",
+        "status": "failed",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "node": "v26.8.1",
+        "gitHead": null,
+        "sourceManifestSha256": "43a7e9bf66fc9be278a80691699a5dc4e9549c6b55f22ad19cf12d52499d20a4",
+        "lockfileSha256": "fb30289286faa839843cafc838f641781e788ccf00d589744a6b73bdb4155281",
+        "browserChannel": "bundled-chromium",
+        "steps": [
+          {
+            "id": "specifications",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/validate-specs.mjs",
+              "--report",
+              "ci-artifacts/specifications.json"
+            ],
+            "timeoutMs": 30000,
+            "status": "failed",
+            "log": "specifications.log",
+            "exitCode": 0,
+            "signal": null,
+            "timedOut": false,
+            "durationMs": 30,
+            "evidenceAccepted": false
+          },
+          {
+            "id": "spec-tests",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "--test",
+              "scripts/spec-validation.test.mjs",
+              "scripts/ci-specification-gate.test.mjs"
+            ],
+            "timeoutMs": 90000,
+            "status": "not-run",
+            "log": "spec-tests.log"
+          },
+          {
+            "id": "format",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/prettier/bin/prettier.cjs",
+              "--check",
+              "package.json",
+              "package-lock.json",
+              "angular.json",
+              "ngsw-config.json",
+              "public/manifest.webmanifest",
+              "src/app/app.config.ts",
+              "src/index.html",
+              "scripts/serve-desktop.mjs",
+              "scripts/verify-desktop-shell.mjs",
+              "scripts/verify-desktop-local.mjs",
+              "scripts/verify-desktop-update.mjs",
+              "src/app/app.ts",
+              "src/app/desktop-pwa",
+              "src/app/app.routes.ts",
+              "src/app/workspace-access/workspace-access.ts",
+              "src/app/workspace-access/workspace-access-page.ts",
+              "src/app/workflow-editor/state/workflow-editor-state.ts",
+              "src/app/workflow-editor/workflow-editor.ts",
+              "src/app/workflow-editor/workflow-editor.html",
+              "src/app/workflow-editor/workflow-editor.scss",
+              "src/app/workflow-editor/workflow-editor.spec.ts",
+              "docs/desktop-pwa.md",
+              ".github/workflows/verification.yml",
+              "scripts/verify-ci.mjs",
+              "scripts/validate-specs.mjs",
+              "scripts/spec-validation.mjs",
+              "scripts/spec-validation.test.mjs",
+              "scripts/ci-specification-gate.mjs",
+              "scripts/ci-specification-gate.test.mjs",
+              "docs/specification-validation.md",
+              "specs/flows/verify-specification-ci-evidence.yaml",
+              "specs/behaviors/specification-ci-acceptance.yaml",
+              "specs/workspace/flowdesk-angular-workspace.yaml",
+              "docs/verification-ci.md",
+              "playwright.config.ts",
+              "e2e/fixtures.ts",
+              "e2e/server.mjs",
+              "e2e/workflow-regression.spec.ts",
+              "e2e/tsconfig.json",
+              "scripts/test-angular.mjs",
+              "scripts/verify-adk-live.mjs",
+              "server/adk-process.mjs",
+              "server/adk-runtime.mjs",
+              "server/adk-runtime.test.mjs",
+              "server/runtime-configuration.mjs",
+              "docs/adk-runtime.md",
+              "src/app/workflow-editor/runs/adk-run-contracts.spec.ts"
+            ],
+            "timeoutMs": 30000,
+            "status": "not-run",
+            "log": "format.log"
+          },
+          {
+            "id": "types",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/typescript/bin/tsc",
+              "-p",
+              "e2e/tsconfig.json"
+            ],
+            "timeoutMs": 30000,
+            "status": "not-run",
+            "log": "types.log"
+          },
+          {
+            "id": "angular",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/test-angular.mjs",
+              "--watch=false"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "angular.log"
+          },
+          {
+            "id": "backend",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "--test",
+              "--test-concurrency=1",
+              "server/access.test.mjs",
+              "server/adk-runtime.test.mjs",
+              "server/execution-policy.test.mjs",
+              "server/infrastructure-integration.test.mjs",
+              "server/persistence.test.mjs",
+              "server/response-policy.test.mjs",
+              "server/runs.test.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "backend.log"
+          },
+          {
+            "id": "build",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/@angular/cli/bin/ng.js",
+              "build",
+              "--configuration=production"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "build.log"
+          },
+          {
+            "id": "browser",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "node_modules/@playwright/test/cli.js",
+              "test"
+            ],
+            "timeoutMs": 240000,
+            "status": "not-run",
+            "log": "browser.log"
+          },
+          {
+            "id": "desktop-shell",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-shell.mjs"
+            ],
+            "timeoutMs": 120000,
+            "status": "not-run",
+            "log": "desktop-shell.log"
+          },
+          {
+            "id": "desktop-local",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-local.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "desktop-local.log"
+          },
+          {
+            "id": "desktop-update",
+            "command": [
+              "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+              "scripts/verify-desktop-update.mjs"
+            ],
+            "timeoutMs": 180000,
+            "status": "not-run",
+            "log": "desktop-update.log"
+          }
+        ],
+        "error": "Specification report admission failed: missing, invalid, stale or mismatched evidence.",
+        "finishedAt": "2026-11-26T02:21:18.519Z"
+      },
+      "reportExists": false,
+      "log": "Controlled zero-exit fixture: no report emitted\nSpecification report admission failed: missing, invalid, stale or mismatched evidence.\n"
+    }
+  ],
+  "originalHashes": {
+    "workflow": "72042d3b1c28ef088a45fee1711e02e117165ed6c3009a4c51455bf84d02f8fe",
+    "command": "2e47d63110c14bf910b8aed5b28e587ce95af168e18287cb59bba3cedb89f4dc"
+  },
+  "restoredSourcePaths": 306,
+  "sourceBytesRestored": true,
+  "restoredHashes": {
+    "workflow": "72042d3b1c28ef088a45fee1711e02e117165ed6c3009a4c51455bf84d02f8fe",
+    "command": "2e47d63110c14bf910b8aed5b28e587ce95af168e18287cb59bba3cedb89f4dc"
+  },
+  "temporaryFixtureRemoved": true,
+  "separateAcceptedRun": {
+    "status": "passed",
+    "requiredStages": 11,
+    "sourceUnchanged": true,
+    "sourceManifestSha256": "4466605b4fb2c86d03e0fa056e1e85ad6eeafc466243b0bc0b0b9bcad5d2293d"
+  },
+  "browserVersion": "158.0.8127.37",
+  "screenshot": {
+    "path": "../../figures/figure-18-4.png",
+    "sha256": "4f4f4ef39ad52ec33b63b32b905fd0115e5c7f8a0904f9d9240a64026e2042f9",
+    "kind": "Native Chrome screenshot of a labeled local evidence view from actual runner summary/log data; not terminal, hosted CI or product UI"
+  },
+  "status": "passed"
+}

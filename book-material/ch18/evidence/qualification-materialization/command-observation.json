@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-26",
+  "sourcePaths": 324,
+  "buildFiles": 25,
+  "observations": [
+    {
+      "id": "actual-unverified-target",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/qualify-release.mjs",
+        "--root",
+        "<workspace>"
+      ],
+      "exitCode": 1,
+      "stdout": "Angular release qualification: blocked / release-artifacts/candidate.json\ntarget.unverified:api-routing-and-access\ntarget.unverified:claude-runtime-and-authentication\ntarget.unverified:cloud-run-ingress\ntarget.unverified:durable-data-and-concurrency\ntarget.unverified:firebase-project-and-site\ntarget.unverified:restart-and-termination\nPublication: not-published\n",
+      "stderr": "",
+      "candidate": {
+        "implementationReceiptDigest": "4df214e74366ac7fe6457f9767a14d60b22b71ecd0d63f1a00d92dc7eb5ed1eb",
+        "sourceDigest": "0a386ece9eafc4aa13831cd6688b29a1e0388011783de030b94f7ce172127b3b",
+        "specificationDigest": "70dedaf82ef35ac8662a8a15ec281210712b73b6f224f44eec268d0dd9c262a5",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "buildDigest": "993663b81aa451463eaf7bd69203e1509e62d1d83ffcf1bf540f2636799d725b",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "status": "blocked",
+        "blockers": [
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "publicationStatus": "not-published"
+      }
+    },
+    {
+      "id": "changed-worker-metadata",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/qualify-release.mjs",
+        "--root",
+        "<workspace>"
+      ],
+      "exitCode": 1,
+      "stdout": "Angular release qualification: blocked / release-artifacts/candidate.json\nbuild.identity-mismatch\ntarget.unverified:api-routing-and-access\ntarget.unverified:claude-runtime-and-authentication\ntarget.unverified:cloud-run-ingress\ntarget.unverified:durable-data-and-concurrency\ntarget.unverified:firebase-project-and-site\ntarget.unverified:restart-and-termination\nPublication: not-published\n",
+      "stderr": "",
+      "candidate": {
+        "implementationReceiptDigest": "4df214e74366ac7fe6457f9767a14d60b22b71ecd0d63f1a00d92dc7eb5ed1eb",
+        "sourceDigest": "0a386ece9eafc4aa13831cd6688b29a1e0388011783de030b94f7ce172127b3b",
+        "specificationDigest": "70dedaf82ef35ac8662a8a15ec281210712b73b6f224f44eec268d0dd9c262a5",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "buildDigest": "ed228b9e50a54e223ac64e472492e1cdb0c353cb949e2ab91eee250c7c6c5ae5",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "status": "blocked",
+        "blockers": [
+          "build.identity-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "publicationStatus": "not-published"
+      }
+    },
+    {
+      "id": "malformed-receipt",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/qualify-release.mjs",
+        "--root",
+        "<workspace>"
+      ],
+      "exitCode": 1,
+      "stdout": "Angular release qualification: blocked / release-artifacts/candidate.json\nevidence.invalid-json:ci-artifacts/summary.json\nreceipt.lock-mismatch\nreceipt.not-passed\nreceipt.required-stages\nreceipt.source-mismatch\nreceipt.specification-admission\nreceipt.specification-mismatch\ntarget.unverified:api-routing-and-access\ntarget.unverified:claude-runtime-and-authentication\ntarget.unverified:cloud-run-ingress\ntarget.unverified:durable-data-and-concurrency\ntarget.unverified:firebase-project-and-site\ntarget.unverified:restart-and-termination\nPublication: not-published\n",
+      "stderr": "",
+      "candidate": {
+        "implementationReceiptDigest": "6e30010acfb23d94fc3e8553db7ac03fdc81b3cd41294ba57a6b884896d183cb",
+        "sourceDigest": "0a386ece9eafc4aa13831cd6688b29a1e0388011783de030b94f7ce172127b3b",
+        "specificationDigest": "70dedaf82ef35ac8662a8a15ec281210712b73b6f224f44eec268d0dd9c262a5",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "buildDigest": "993663b81aa451463eaf7bd69203e1509e62d1d83ffcf1bf540f2636799d725b",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "status": "blocked",
+        "blockers": [
+          "evidence.invalid-json:ci-artifacts/summary.json",
+          "receipt.lock-mismatch",
+          "receipt.not-passed",
+          "receipt.required-stages",
+          "receipt.source-mismatch",
+          "receipt.specification-admission",
+          "receipt.specification-mismatch",
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "publicationStatus": "not-published"
+      }
+    },
+    {
+      "id": "report-write-failure",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/qualify-release.mjs",
+        "--root",
+        "<workspace>",
+        "--report",
+        "release-artifacts/report.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "Release qualification failed: invalid arguments, unavailable inputs, or report write failure. No eligible result was recorded.\n"
+    },
+    {
+      "id": "restored-fixture",
+      "command": [
+        "<workspace>/.nvm/versions/node/v26.8.1/bin/node",
+        "<workspace>/scripts/qualify-release.mjs",
+        "--root",
+        "<workspace>"
+      ],
+      "exitCode": 1,
+      "stdout": "Angular release qualification: blocked / release-artifacts/candidate.json\ntarget.unverified:api-routing-and-access\ntarget.unverified:claude-runtime-and-authentication\ntarget.unverified:cloud-run-ingress\ntarget.unverified:durable-data-and-concurrency\ntarget.unverified:firebase-project-and-site\ntarget.unverified:restart-and-termination\nPublication: not-published\n",
+      "stderr": "",
+      "candidate": {
+        "implementationReceiptDigest": "4df214e74366ac7fe6457f9767a14d60b22b71ecd0d63f1a00d92dc7eb5ed1eb",
+        "sourceDigest": "0a386ece9eafc4aa13831cd6688b29a1e0388011783de030b94f7ce172127b3b",
+        "specificationDigest": "70dedaf82ef35ac8662a8a15ec281210712b73b6f224f44eec268d0dd9c262a5",
+        "validationProfileDigest": "bc336a9e474bb80aa310f675b35cdc450baffe06ef00eddcdf705c87984234cd",
+        "buildDigest": "993663b81aa451463eaf7bd69203e1509e62d1d83ffcf1bf540f2636799d725b",
+        "targetDigest": "83ae924b853e4497fb00debf848138f1ab87064b602735e9f397331f36c6596d",
+        "status": "blocked",
+        "blockers": [
+          "target.unverified:api-routing-and-access",
+          "target.unverified:claude-runtime-and-authentication",
+          "target.unverified:cloud-run-ingress",
+          "target.unverified:durable-data-and-concurrency",
+          "target.unverified:firebase-project-and-site",
+          "target.unverified:restart-and-termination"
+        ],
+        "publicationStatus": "not-published"
+      }
+    }
+  ],
+  "fixtureRemoved": true,
+  "retainedSourceAndBuildUnchanged": true,
+  "eligibleEvidence": "Pure unit fixture only: explicit verified facts yield eligible, always not-published; not cloud readiness or a positive CLI run",
+  "focusedTests": 88,
+  "newReleaseTests": 26,
+  "cloudAccess": false,
+  "modelCalls": 0,
+  "publicationStatus": "not-published"
+}
