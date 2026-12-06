@@ -13,7 +13,7 @@ automatically proven complete semantic coverage claim. Limits include selected
 pending-input cases, synthetic legacy claim, pure no-op assertion and selected
 invalid-data cases rather than exhaustive fault injection.
 
-The [integrity record](review-checks.json) confirms all 332 main source paths
+The integrity record confirms all 332 main source paths
 still match the accepted materialization manifest, and that source identity agrees
 with the accepted thirteen-stage CI and six-group browser receipts. Prior receipt
 hashes are retained. No new CI pass is claimed by this review.
