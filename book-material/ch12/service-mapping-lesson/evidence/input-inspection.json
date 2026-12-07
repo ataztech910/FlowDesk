@@ -1,0 +1,41 @@
+[
+  {
+    "file": "flows/save-workflow-definition.yaml",
+    "steps": 3,
+    "status": "passed",
+    "scope": "Sequential dependency and critical/error-policy inspection; not the complete specification validator"
+  },
+  {
+    "file": "flows/task-ingest.yaml",
+    "steps": 3,
+    "status": "passed",
+    "scope": "Sequential dependency and critical/error-policy inspection; not the complete specification validator"
+  },
+  {
+    "file": "artifacts/ai-result.yaml",
+    "fields": [
+      "status"
+    ],
+    "status": "passed",
+    "scope": "YAML parsing and unique field names; runtime checks exercised separately"
+  },
+  {
+    "file": "artifacts/task-draft.yaml",
+    "fields": [
+      "title"
+    ],
+    "status": "passed",
+    "scope": "YAML parsing and unique field names; runtime checks exercised separately"
+  },
+  {
+    "file": "artifacts/task.yaml",
+    "fields": [
+      "id",
+      "title",
+      "status",
+      "createdAt"
+    ],
+    "status": "passed",
+    "scope": "YAML parsing and unique field names; runtime checks exercised separately"
+  }
+]

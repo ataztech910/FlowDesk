@@ -1,0 +1,103 @@
+{
+  "scope": "Chapter 12 isolated teaching sources. Book manuscript is not published. Source and published SHA-256 values; only local paths in the test log are normalized.",
+  "files": [
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/ai-classify.service.ts",
+      "published": "overlay/src/app/ch12-service-lesson/ai-classify.service.ts",
+      "sourceSha256": "3052e053e75998f42e4a3ce99204e9f31907d4d03121a62ee85a74d10441063d",
+      "publishedSha256": "3052e053e75998f42e4a3ce99204e9f31907d4d03121a62ee85a74d10441063d",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/save-observation.ts",
+      "published": "overlay/src/app/ch12-service-lesson/save-observation.ts",
+      "sourceSha256": "e647e76f24367afb4564e720a2ac0d09b9c0dd21ce735f32172faa00d0e36004",
+      "publishedSha256": "e647e76f24367afb4564e720a2ac0d09b9c0dd21ce735f32172faa00d0e36004",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/task.service.ts",
+      "published": "overlay/src/app/ch12-service-lesson/task.service.ts",
+      "sourceSha256": "ed5b66438039c2485c48d370fc14d0077fcf33645f877c6cc4a11ac860dc3111",
+      "publishedSha256": "ed5b66438039c2485c48d370fc14d0077fcf33645f877c6cc4a11ac860dc3111",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/lesson-contracts.ts",
+      "published": "overlay/src/app/ch12-service-lesson/lesson-contracts.ts",
+      "sourceSha256": "802be1586e1ff8b381dda03c59a90dc75ebfef40135b0c3e4d165a3aa0a5267c",
+      "publishedSha256": "802be1586e1ff8b381dda03c59a90dc75ebfef40135b0c3e4d165a3aa0a5267c",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/flow-mapping-lesson.spec.ts",
+      "published": "overlay/src/app/ch12-service-lesson/flow-mapping-lesson.spec.ts",
+      "sourceSha256": "b85f55d292b8b3f2132ca4c741625866f6390a11692bd628369ff4b8e26ae31d",
+      "publishedSha256": "b85f55d292b8b3f2132ca4c741625866f6390a11692bd628369ff4b8e26ae31d",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/save-workflow-definition.ts",
+      "published": "overlay/src/app/workflow-editor/persistence/save-workflow-definition.ts",
+      "sourceSha256": "07cf66dabefc0f0e4d6b9f01f53dda0a26224a65afc9b8913693464b3b0319f0",
+      "publishedSha256": "07cf66dabefc0f0e4d6b9f01f53dda0a26224a65afc9b8913693464b3b0319f0",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/specs/artifacts/task.yaml",
+      "published": "inputs/specs/artifacts/task.yaml",
+      "sourceSha256": "fa34db194e1afe995d5c4a1e7ca5c1580c92cce58091e98ab51be51edf11787e",
+      "publishedSha256": "fa34db194e1afe995d5c4a1e7ca5c1580c92cce58091e98ab51be51edf11787e",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/specs/artifacts/task-draft.yaml",
+      "published": "inputs/specs/artifacts/task-draft.yaml",
+      "sourceSha256": "0f7aff3241f02407989d77b1985867eae07d99685fac0b824abd65288112c59f",
+      "publishedSha256": "0f7aff3241f02407989d77b1985867eae07d99685fac0b824abd65288112c59f",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/specs/artifacts/ai-result.yaml",
+      "published": "inputs/specs/artifacts/ai-result.yaml",
+      "sourceSha256": "22835015ac2a05eedffe1e0782df5338cd6b162b5f1e96dd0af61b081ab5bbdf",
+      "publishedSha256": "22835015ac2a05eedffe1e0782df5338cd6b162b5f1e96dd0af61b081ab5bbdf",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/specs/flows/task-ingest.yaml",
+      "published": "inputs/specs/flows/task-ingest.yaml",
+      "sourceSha256": "b491a561997a642da95f4ef072ca0381589f088440ce2462221e185252816ef3",
+      "publishedSha256": "b491a561997a642da95f4ef072ca0381589f088440ce2462221e185252816ef3",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/specs/flows/save-workflow-definition.yaml",
+      "published": "inputs/specs/flows/save-workflow-definition.yaml",
+      "sourceSha256": "6a24ae96ff989921bd05e7c8616c195934f9170546c2217036efb3671d61ab89",
+      "publishedSha256": "6a24ae96ff989921bd05e7c8616c195934f9170546c2217036efb3671d61ab89",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/inputs/service-mapping-lesson/materialization-request.md",
+      "published": "inputs/materialization-request.md",
+      "sourceSha256": "bc9699264ff7d9dbf9ab753fe126c94921416d4a9a6ab190f60a83783e2bb7bc",
+      "publishedSha256": "bc9699264ff7d9dbf9ab753fe126c94921416d4a9a6ab190f60a83783e2bb7bc",
+      "pathsNormalized": false
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/angular-tests.log",
+      "published": "evidence/angular-tests.log",
+      "sourceSha256": "460184198f22d07759f6d8c852eb58f51dce1b830d3d6a07fdfff4723da806e9",
+      "publishedSha256": "4fb286c6c10afe14f5204be693127582f3e81059397ce1601759bc85792276e3",
+      "pathsNormalized": true
+    },
+    {
+      "source": "drafts/ch12/evidence/outline-alignment/input-inspection.json",
+      "published": "evidence/input-inspection.json",
+      "sourceSha256": "584b1c462b6de31c9973b95ec4c64ce2f8983ae9ebce0225f1b1c44f554069f4",
+      "publishedSha256": "584b1c462b6de31c9973b95ec4c64ce2f8983ae9ebce0225f1b1c44f554069f4",
+      "pathsNormalized": false
+    }
+  ]
+}

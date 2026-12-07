@@ -1,0 +1,18 @@
+artifact:
+  id: task
+  description: Task shape from the Chapter 6 materialization example.
+  version: 0.1.0
+  fields:
+    - name: id
+      type: uuid
+      required: true
+    - name: title
+      type: string
+      required: true
+    - name: status
+      type: enum
+      required: true
+      values: [open, in-progress, completed]
+    - name: createdAt
+      type: timestamp
+      required: true

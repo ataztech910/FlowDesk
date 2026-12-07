@@ -1,0 +1,28 @@
+
+> flowdesk@0.0.0 test
+> node scripts/test-angular.mjs --watch=false --include=src/app/ch12-service-lesson/flow-mapping-lesson.spec.ts --include=src/app/workflow-editor/persistence/persistence-services.spec.ts
+
+❯ Building...
+✔ Building...
+Initial chunk files                                          | Names                                                     |  Raw size
+spec-app-ch12-service-lesson-flow-mapping-lesson.js          | spec-app-ch12-service-lesson-flow-mapping-lesson          |  10.23 kB | 
+spec-app-workflow-editor-persistence-persistence-services.js | spec-app-workflow-editor-persistence-persistence-services |  10.21 kB | 
+chunk-IRKIM45X.js                                            | -                                                         |   4.83 kB | 
+chunk-RSTWSNOR.js                                            | -                                                         |   4.75 kB | 
+init-testbed.js                                              | init-testbed                                              |   1.21 kB | 
+vitest-mock-patch.js                                         | vitest-mock-patch                                         | 974 bytes | 
+styles.css                                                   | styles                                                    |  57 bytes | 
+
+                                                             | Initial total                                             |  32.28 kB
+
+Application bundle generation complete. [4.276 seconds] - 2026-12-07T19:45:30.382Z
+
+
+ RUN  v4.1.11 <workspace>
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  20:45:30
+   Duration  1.28s (transform 110ms, setup 498ms, import 205ms, tests 115ms, environment 1.45s)
+

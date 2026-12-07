@@ -1,0 +1,9 @@
+artifact:
+  id: ai-result
+  description: Recommended initial task status in the isolated service-contract exercise.
+  version: 0.1.0
+  fields:
+    - name: status
+      type: enum
+      required: true
+      values: [open, in-progress, completed]

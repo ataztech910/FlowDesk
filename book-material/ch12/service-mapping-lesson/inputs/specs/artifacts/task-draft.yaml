@@ -1,0 +1,8 @@
+artifact:
+  id: task-draft
+  description: Title input for the isolated Chapter 12 service exercise.
+  version: 0.1.0
+  fields:
+    - name: title
+      type: string
+      required: true

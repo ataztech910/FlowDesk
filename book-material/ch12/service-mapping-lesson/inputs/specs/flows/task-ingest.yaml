@@ -1,0 +1,21 @@
+flow:
+  id: task-ingest
+  description: Validate a task title, obtain a validated status recommendation, and create the task.
+  inputs: [taskDraft]
+  outputs: [task]
+  steps:
+    - id: validate-task
+      requires: [taskDraft]
+      provides: [validatedTask]
+      critical: true
+      onError: fail
+    - id: classify-task
+      requires: [validatedTask]
+      provides: [classification]
+      critical: true
+      onError: fail
+    - id: create-task
+      requires: [validatedTask, classification]
+      provides: [task]
+      critical: true
+      onError: fail
