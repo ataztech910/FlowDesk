@@ -1,0 +1,22 @@
+
+> flowdesk@0.0.0 test
+> node scripts/test-angular.mjs --watch=false --include=src/app/policy-lesson/policy-lesson.spec.ts
+
+❯ Building...
+✔ Building...
+Application bundle generation failed. [4.060 seconds] - 2026-12-08T08:31:11.896Z
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'Age' does not exist in type '{ 'Cache-Control': string; }'. [plugin angular-compiler]
+
+    src/app/policy-lesson/policy-lesson.spec.ts:43:49:
+      43 │ ...Control':'public, max-age=10',Age:'8'});vi.advanceTimersByTime(...
+         ╵                                  ~~~
+
+
+✘ [ERROR] TS2353: Object literal may only specify known properties, and 'Vary' does not exist in type '{ 'Cache-Control': string; }'. [plugin angular-compiler]
+
+    src/app/policy-lesson/policy-lesson.spec.ts:50:29:
+      50 │   populate({...publicHeaders,Vary:'Accept-Language'});read();contr...
+         ╵                              ~~~~
+
+

@@ -1,0 +1,12 @@
+policy:
+  id: require-task-operator-lesson
+  description: Explicit role-condition variant resolved by the lesson profile.
+  version: 1.0.0
+  applies_to:
+    kind: route
+    pattern: /tasks
+  condition:
+    when: operator-grant
+  action:
+    type: require-auth
+    fallback: /

@@ -1,0 +1,14 @@
+✔ checked-in config is reproducible from policy inputs (1.084125ms)
+✔ TTL and throttle window follow changed policy values (0.241583ms)
+✔ role condition is explicit; base policy does not invent a role (0.80925ms)
+✔ unknown condition is rejected (0.353208ms)
+✔ unsupported wildcard and invalid TTL are rejected (0.187ms)
+✔ unknown throttle strategy is rejected (0.12575ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.602916

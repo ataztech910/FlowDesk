@@ -1,0 +1,7 @@
+# Chapter 14 policy lesson: materialization request
+
+Inspect the current Angular workspace, historical task policies and WorkspaceAccess contract. In a disposable checkout, create an isolated teaching overlay that generates configuration from explicit YAML policies and a lesson binding profile, then implements a functional HTTP cache interceptor, a CanActivateFn factory, and a throttled MCP tool-port orchestrator.
+
+Preserve main application routes, backend, specs and Workspace. Preserve original task policy files unchanged as references. Declare separate API-target cache and role-condition variants; do not invent a real task API or MCP runtime. Workflow API responses remain no-store and outside the cache allowlist. Cache only explicitly public fixture JSON, respect server freshness, isolate by verified workspace/principal/epoch, and reject old-context insertion. Keep authentication-only base behavior; resolve any operator condition explicitly through the lesson profile and server-verified capabilities. Materialize the 750 ms policy window with leading-only throttleTime and prevent overlapping invocation.
+
+Use deterministic tool/HTTP fixtures, TestBed, HttpTestingController, and fake time. Test TTL and throttle boundaries, exclusions, access changes, guard branches, observer multiplicity, failure and teardown. Check reproducible configuration from policy inputs. Retain all command outputs, including failures, with separate filenames. Publish only the companion lesson, inputs and path-normalized evidence; chapter prose remains in the book repository.

@@ -1,0 +1,12 @@
+policy:
+  id: cache-task-dashboard-data
+  description: Cache task dashboard data reads for short-lived dashboard refreshes.
+  version: 0.1.0
+  applies_to:
+    kind: service
+    name: TaskDashboardData.loadTasks
+  condition:
+    environment: browser
+  action:
+    type: cache-response
+    ttl_seconds: 30

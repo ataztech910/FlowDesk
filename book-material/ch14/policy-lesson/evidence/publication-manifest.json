@@ -1,0 +1,35 @@
+{
+  "baseCommit": "cff16ca52025276b2eaea012ff1d9aed0cc1b87a",
+  "files": [
+    {
+      "path": "evidence/angular-attempt-1.log",
+      "sourceSha256": "31719fea81150b7b51dcc23712f64927bcef648ee3272a42c481fd1a888bc5e9",
+      "publishedSha256": "31719fea81150b7b51dcc23712f64927bcef648ee3272a42c481fd1a888bc5e9",
+      "workspaceNormalized": false
+    },
+    {
+      "path": "evidence/angular-attempt-2.log",
+      "sourceSha256": "21cfe23650f6ebcb1f4b769f054b6ca1f0bb5ee187197af6b1da13187235d383",
+      "publishedSha256": "cce0d985e84106685265a33aacb937ef7a99d8b8b5e3da209790f8b537f22661",
+      "workspaceNormalized": true
+    },
+    {
+      "path": "evidence/format-attempt-1.log",
+      "sourceSha256": "5080841cfd9065d48eda2139719e72bba1b7b708eb05facce7b9a3dd5a0cf397",
+      "publishedSha256": "5080841cfd9065d48eda2139719e72bba1b7b708eb05facce7b9a3dd5a0cf397",
+      "workspaceNormalized": false
+    },
+    {
+      "path": "evidence/generator-attempt-1.log",
+      "sourceSha256": "6cc9412ef59432cffdc2d9fb9b672cd401e605e00817a8a5f632848fcbda7a6e",
+      "publishedSha256": "6cc9412ef59432cffdc2d9fb9b672cd401e605e00817a8a5f632848fcbda7a6e",
+      "workspaceNormalized": false
+    },
+    {
+      "path": "evidence/generator-final.log",
+      "sourceSha256": "8b0206fd91e1608622e9dac1e8b2571b459a4d3d02028bd2b74b67ae52e41489",
+      "publishedSha256": "8b0206fd91e1608622e9dac1e8b2571b459a4d3d02028bd2b74b67ae52e41489",
+      "workspaceNormalized": false
+    }
+  ]
+}

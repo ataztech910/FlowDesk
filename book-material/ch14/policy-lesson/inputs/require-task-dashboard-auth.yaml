@@ -1,0 +1,10 @@
+policy:
+  id: require-task-dashboard-auth
+  description: Require an authenticated user before the task dashboard route is activated.
+  version: 0.1.0
+  applies_to:
+    kind: route
+    pattern: /tasks
+  action:
+    type: require-auth
+    fallback: /

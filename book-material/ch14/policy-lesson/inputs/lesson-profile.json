@@ -1,0 +1,22 @@
+{
+  "id": "ch14-policy-lesson-v1",
+  "origin": "http://localhost",
+  "cache": {
+    "allowedPaths": [
+      "/api/tasks"
+    ],
+    "maxEntries": 32
+  },
+  "conditions": {
+    "operator-grant": [
+      "operator"
+    ]
+  },
+  "toolBindings": {
+    "TaskIngest.ingest": "task_ingest"
+  },
+  "throttle": {
+    "leading": true,
+    "trailing": false
+  }
+}

@@ -1,0 +1,26 @@
+
+> flowdesk@0.0.0 test
+> node scripts/test-angular.mjs --watch=false --include=src/app/policy-lesson/policy-lesson.spec.ts
+
+❯ Building...
+✔ Building...
+Initial chunk files                     | Names                                |  Raw size
+spec-app-policy-lesson-policy-lesson.js | spec-app-policy-lesson-policy-lesson |  19.46 kB | 
+chunk-RSTWSNOR.js                       | -                                    |   4.75 kB | 
+init-testbed.js                         | init-testbed                         |   1.21 kB | 
+vitest-mock-patch.js                    | vitest-mock-patch                    | 974 bytes | 
+styles.css                              | styles                               |  57 bytes | 
+
+                                        | Initial total                        |  26.46 kB
+
+Application bundle generation complete. [4.130 seconds] - 2026-12-08T08:31:40.087Z
+
+
+ RUN  v4.1.11 <workspace>
+
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  09:31:40
+   Duration  1.18s (transform 62ms, setup 228ms, import 126ms, tests 68ms, environment 613ms)
+

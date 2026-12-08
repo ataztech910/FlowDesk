@@ -1,0 +1,12 @@
+policy:
+  id: cache-task-api-lesson
+  description: Explicit API-target variant for the isolated Chapter 14 exercise.
+  version: 1.0.0
+  applies_to:
+    kind: api
+    pattern: GET /api/*
+  condition:
+    environment: browser
+  action:
+    type: cache-response
+    ttl_seconds: 30

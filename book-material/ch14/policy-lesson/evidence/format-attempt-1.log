@@ -1,0 +1,7 @@
+book-material/ch14/policy-lesson/overlay/src/app/policy-lesson/auth-guard.ts 43ms
+book-material/ch14/policy-lesson/overlay/src/app/policy-lesson/cache-interceptor.ts 27ms
+book-material/ch14/policy-lesson/overlay/src/app/policy-lesson/generated-policy-config.ts 5ms
+book-material/ch14/policy-lesson/overlay/src/app/policy-lesson/mcp-orchestrator.ts 7ms
+book-material/ch14/policy-lesson/overlay/src/app/policy-lesson/policy-lesson.spec.ts 34ms
+book-material/ch14/policy-lesson/tools/generate.mjs 21ms
+book-material/ch14/policy-lesson/tools/generate.test.mjs 5ms
